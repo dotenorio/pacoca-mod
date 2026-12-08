@@ -33,5 +33,9 @@
   "advancements.pacoca.lenda.fogo_na_panela.title": "Fogo na Panela",
   "advancements.pacoca.lenda.fogo_na_panela.description": "Fabrique uma Panela de Doces",
   "advancements.pacoca.lenda.mestre_pacoqueiro.title": "Mestre Paçoqueiro",
-  "advancements.pacoca.lenda.mestre_pacoqueiro.description": "Coma a Paçoca Dourada do Mestre Doceiro"
+  "advancements.pacoca.lenda.mestre_pacoqueiro.description": "Coma a Paçoca Dourada do Mestre Doceiro",
+  "item.pacoca.mapa_da_doceria": "Mapa da Doceria",
+  "item.pacoca.mapa_da_doceria.lore": "\"Siga o X para achar os doces.\"",
+  "pacoca.mapa_da_doceria.ganhou": "Você ganhou o Mapa da Doceria e umas paçocas para a viagem. Siga o X!",
+  "pacoca.mapa_da_doceria.nao_achou": "Não há nenhuma Doceria por perto... procure uma vila nas planícies."
 }

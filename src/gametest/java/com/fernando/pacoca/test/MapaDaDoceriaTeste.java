@@ -1,0 +1,61 @@
+package com.fernando.pacoca.test;
+
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+
+/**
+ * Testa o Mapa da Doceria: cria um mundo plano COM estruturas (vilas), entra nele e confere
+ * se o jogador ganhou o mapa. Também tira um print do jogador segurando o mapa.
+ */
+public class MapaDaDoceriaTeste implements FabricClientGameTest {
+
+	@Override
+	public void runTest(ClientGameTestContext context) {
+		context.getInput().resizeWindow(1280, 720);
+
+		// O mundo de teste padrão vem sem estruturas: ligamos para as vilas (e a Doceria) nascerem.
+		try (TestSingleplayerContext world = context.worldBuilder().adjustSettings(s -> s.setGenerateStructures(true)).create()) {
+			TestServerContext server = world.getServer();
+
+			// Espera até 10 s pelo mapa (a busca roda no tick seguinte à entrada).
+			server.waitFor(s -> temMapa(s.getPlayerList().getPlayers().getFirst()), 200);
+
+			String resumo = server.computeOnServer(s -> {
+				ServerPlayer player = s.getPlayerList().getPlayers().getFirst();
+				ItemStack mapa = acharMapa(player);
+				return "nome=" + mapa.get(DataComponents.ITEM_NAME) + " paçocas=" + player.getInventory().countItem(com.fernando.pacoca.ModItems.PACOCA);
+			});
+			System.out.println("[MapaDaDoceriaTeste] " + resumo);
+
+			// Sair e entrar de novo não pode dar um segundo mapa: conferimos que só existe um.
+			int mapas = server.computeOnServer(s -> s.getPlayerList().getPlayers().getFirst().getInventory().countItem(Items.FILLED_MAP));
+			if (mapas != 1) {
+				throw new AssertionError("Esperava 1 mapa, achei " + mapas);
+			}
+
+			server.runCommand("time set noon");
+			server.runCommand("tp @a ~ ~ ~ 0 30"); // olha um pouco para baixo, para o mapa ficar em destaque
+			context.waitTicks(60); // tempo para o cliente receber o desenho do mapa
+			context.takeScreenshot("07-mapa-da-doceria");
+		}
+	}
+
+	private static boolean temMapa(ServerPlayer player) {
+		return !acharMapa(player).isEmpty();
+	}
+
+	private static ItemStack acharMapa(ServerPlayer player) {
+		for (ItemStack stack : player.getInventory()) {
+			if (stack.is(Items.FILLED_MAP)) {
+				return stack;
+			}
+		}
+		return ItemStack.EMPTY;
+	}
+}

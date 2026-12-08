@@ -33,5 +33,9 @@
   "advancements.pacoca.lenda.fogo_na_panela.title": "Fire Under the Pot",
   "advancements.pacoca.lenda.fogo_na_panela.description": "Craft a Candy Pot",
   "advancements.pacoca.lenda.mestre_pacoqueiro.title": "Paçoca Master",
-  "advancements.pacoca.lenda.mestre_pacoqueiro.description": "Eat the Master Candy Maker's Golden Paçoca"
+  "advancements.pacoca.lenda.mestre_pacoqueiro.description": "Eat the Master Candy Maker's Golden Paçoca",
+  "item.pacoca.mapa_da_doceria": "Sweet Shop Map",
+  "item.pacoca.mapa_da_doceria.lore": "\"Follow the X to find the sweets.\"",
+  "pacoca.mapa_da_doceria.ganhou": "You got the Sweet Shop Map and some paçocas for the trip. Follow the X!",
+  "pacoca.mapa_da_doceria.nao_achou": "There is no Sweet Shop nearby... look for a village in the plains."
 }
