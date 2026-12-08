@@ -1,5 +1,6 @@
 package com.fernando.pacoca;
 
+import java.util.Map;
 import java.util.function.Function;
 
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
@@ -8,6 +9,14 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
@@ -105,6 +114,34 @@ public final class ModItems {
 			Item::new,
 			new Item.Properties().food(BRIGADEIRO_FOOD, BRIGADEIRO_CONSUMABLE));
 
+	/**
+	 * Tênis de Corrida (Maldição do Açúcar, passo 5): uma bota que conta como armadura de couro
+	 * (1 de proteção), deixa 10% mais rápido e faz a corrida queimar 50% a mais de peso
+	 * (essa parte fica no PesoDoJogador, que olha se o jogador está com ele nos pés).
+	 *
+	 * ArmorMaterial é a "ficha técnica" de um tipo de armadura: durabilidade, proteção de cada peça,
+	 * som ao vestir, com o que conserta e qual desenho usar no corpo do jogador (o "equipment asset").
+	 */
+	private static final ArmorMaterial TENIS_MATERIAL = new ArmorMaterial(
+			13,                                              // durabilidade (multiplicada pelo tipo de peça)
+			Map.of(ArmorType.BOOTS, 1, ArmorType.LEGGINGS, 2, ArmorType.CHESTPLATE, 3, ArmorType.HELMET, 1, ArmorType.BODY, 3),
+			15,                                              // facilidade de encantar
+			SoundEvents.ARMOR_EQUIP_LEATHER,
+			0f, 0f,                                          // resistência extra e resistência a empurrão
+			ItemTags.REPAIRS_LEATHER_ARMOR,                  // conserta com couro na bigorna
+			ResourceKey.create(EquipmentAssets.ROOT_ID, PacocaMod.id("tenis_de_corrida"))); // assets/pacoca/equipment/tenis_de_corrida.json
+
+	public static final Item TENIS_DE_CORRIDA = register(
+			"tenis_de_corrida",
+			Item::new,
+			new Item.Properties()
+					.humanoidArmor(TENIS_MATERIAL, ArmorType.BOOTS)
+					// humanoidArmor já põe a proteção; somamos a velocidade por cima.
+					.attributes(TENIS_MATERIAL.createAttributes(ArmorType.BOOTS).withModifierAdded(
+							Attributes.MOVEMENT_SPEED,
+							new AttributeModifier(PacocaMod.id("tenis_de_corrida"), 0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+							EquipmentSlotGroup.FEET)));
+
 	public static final ReceitaDaVovoItem RECEITA_DA_VOVO = register(
 			"receita_da_vovo",
 			ReceitaDaVovoItem::new,
@@ -135,5 +172,7 @@ public final class ModItems {
 					output.accept(PE_DE_MOLEQUE);
 					output.accept(BRIGADEIRO);
 				});
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT)
+				.register(output -> output.accept(TENIS_DE_CORRIDA));
 	}
 }

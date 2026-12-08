@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "I I",
+    "CCC",
+    "IRI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:black_carpet",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "pacoca:esteira",
+    "count": 1
+  }
+}

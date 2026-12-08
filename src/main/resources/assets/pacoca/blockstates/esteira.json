@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "pacoca:block/esteira"
+    },
+    "facing=east": {
+      "model": "pacoca:block/esteira",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "pacoca:block/esteira",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "pacoca:block/esteira",
+      "y": 270
+    }
+  }
+}

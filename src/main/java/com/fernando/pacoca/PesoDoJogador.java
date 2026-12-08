@@ -14,6 +14,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.ServerStatsCounter;
 import net.minecraft.stats.Stats;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -69,6 +70,13 @@ public final class PesoDoJogador {
 	private static final double QUEIMA_POR_CM_NADADO = 1.0 / (25 * 100);
 	/** Pular: 40 pulos = 1 de peso. */
 	private static final double QUEIMA_POR_PULO = 1.0 / 40;
+	/**
+	 * Correr na esteira: a mesma conta da corrida (correndo se faz 0,28 bloco por tick), com 50% de bônus
+	 * por ser treino. Dá 1 de peso a cada ~5 segundos.
+	 */
+	private static final double QUEIMA_POR_TICK_NA_ESTEIRA = 0.28 * 100 * QUEIMA_POR_CM_CORRIDO * 1.5;
+	/** Com o Tênis de Corrida, correr (na rua ou na esteira) queima 50% a mais. */
+	private static final double BONUS_DO_TENIS = 1.5;
 
 	/**
 	 * Para não mandar um pacote para o cliente a cada tick de corrida, juntamos o que foi queimado
@@ -141,8 +149,17 @@ public final class PesoDoJogador {
 			return;
 		}
 
+		double corrida = (corridos - antes.cmCorridos()) * QUEIMA_POR_CM_CORRIDO;
+		if (player.isSprinting() && EsteiraBlock.estaNaEsteira(player)) {
+			corrida += QUEIMA_POR_TICK_NA_ESTEIRA;
+		}
+		// getItemBySlot(FEET) = o que está nos pés. "is" compara com um item, como um ===.
+		if (player.getItemBySlot(EquipmentSlot.FEET).is(ModItems.TENIS_DE_CORRIDA)) {
+			corrida *= BONUS_DO_TENIS;
+		}
+
 		double queima = antes.queimaAcumulada()
-				+ (corridos - antes.cmCorridos()) * QUEIMA_POR_CM_CORRIDO
+				+ corrida
 				+ (nadados - antes.cmNadados()) * QUEIMA_POR_CM_NADADO
 				+ (pulos - antes.pulos()) * QUEIMA_POR_PULO;
 

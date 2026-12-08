@@ -51,5 +51,7 @@
   "pacoca.peso.faixa.muito_acima.efeito": "bem lento, cansando rápido e quebrando vidro ao cair",
   "gamerule.pacoca.maldicao_do_acucar": "Maldição do Açúcar",
   "gamerule.pacoca.maldicao_do_acucar.description": "Os jogadores só comem doces, engordam e precisam treinar (modo do mod Paçoca)",
-  "pacoca.maldicao.so_doces": "A maldição não deixa: só doces!"
+  "pacoca.maldicao.so_doces": "A maldição não deixa: só doces!",
+  "block.pacoca.esteira": "Esteira",
+  "item.pacoca.tenis_de_corrida": "Tênis de Corrida"
 }

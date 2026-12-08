@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "S S",
+    "L L",
+    "B B"
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "L": "minecraft:leather",
+    "B": "minecraft:slime_ball"
+  },
+  "result": {
+    "id": "pacoca:tenis_de_corrida",
+    "count": 1
+  }
+}

@@ -46,6 +46,16 @@ public final class ModBlocks {
 					.noOcclusion()             // não é um cubo cheio: não esconder as faces dos vizinhos
 					.lightLevel(state -> 6)); // brilho fraquinho do doce quente
 
+	// Esteira da Maldição do Açúcar: correr em cima dela queima peso sem sair do lugar.
+	public static final Block ESTEIRA = register(
+			"esteira",
+			EsteiraBlock::new,
+			BlockBehaviour.Properties.of()
+					.mapColor(MapColor.COLOR_GRAY)
+					.strength(2.5f)
+					.sound(SoundType.METAL)
+					.noOcclusion());
+
 	private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {
 		ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, PacocaMod.id(name));
 		Block block = factory.apply(properties.setId(blockKey));
@@ -64,6 +74,9 @@ public final class ModBlocks {
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS)
 				.register(output -> output.accept(PACOCA_BLOCK));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS)
-				.register(output -> output.accept(PANELA_DE_DOCES));
+				.register(output -> {
+					output.accept(PANELA_DE_DOCES);
+					output.accept(ESTEIRA);
+				});
 	}
 }
