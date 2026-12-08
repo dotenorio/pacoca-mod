@@ -40,12 +40,32 @@ public class MapaDaDoceriaTeste implements FabricClientGameTest {
 			}
 
 			server.runCommand("time set noon");
-			server.runCommand("tp @a ~ ~ ~ 0 30"); // olha um pouco para baixo, para o mapa ficar em destaque
+			server.runCommand("tp @a ~ ~ ~ 0 45"); // olha para baixo, para o mapa ficar em destaque
 			context.waitTicks(60); // tempo para o cliente receber o desenho do mapa
 			// Ganhar as paçocas completa a conquista "Consiga uma paçoca", que abre o capítulo 1 da lenda.
 			// Fechamos essa tela para o mapa aparecer no print.
 			context.setScreen(() -> null);
-			context.waitTicks(5);
+			context.runOnClient(mc -> {
+				// Os testes rodam um depois do outro no MESMO jogo aberto. Se um teste anterior escondeu o
+				// HUD (F1), ele continua escondido aqui, e sem HUD o jogo também não desenha a mão nem o mapa.
+				if (mc.gui.hud.isHidden()) {
+					mc.gui.hud.toggle();
+				}
+				// Seleciona na barra o slot onde o mapa caiu (é o item que aparece na mão).
+				var inventario = mc.player.getInventory();
+				for (int slot = 0; slot < 9; slot++) {
+					if (inventario.getItem(slot).is(Items.FILLED_MAP)) {
+						inventario.setSelectedSlot(slot);
+					}
+				}
+			});
+			// Trocar o item da mão tem uma animação (a mão desce e sobe). Esperamos ela terminar.
+			context.waitTicks(40);
+			context.runOnClient(mc -> {
+				mc.gui.hud.getChat().clearMessages(false); // o chat cobriria o mapa
+				mc.gui.toastManager().clear();             // e o aviso "Há novas receitas!" também
+			});
+			context.waitTicks(2);
 			context.takeScreenshot("07-mapa-da-doceria");
 		}
 	}

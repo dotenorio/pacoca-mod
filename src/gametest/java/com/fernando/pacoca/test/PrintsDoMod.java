@@ -89,6 +89,12 @@ public class PrintsDoMod implements FabricClientGameTest {
 			context.waitTicks(20);
 			context.takeScreenshot("06-conquistas");
 			context.setScreen(() -> null);
+			// Deixa o HUD como achamos: o próximo teste roda neste mesmo jogo aberto.
+			context.runOnClient(mc -> {
+				if (mc.gui.hud.isHidden()) {
+					mc.gui.hud.toggle();
+				}
+			});
 		}
 	}
 
