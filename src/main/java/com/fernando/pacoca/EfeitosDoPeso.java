@@ -101,19 +101,21 @@ public final class EfeitosDoPeso {
 	}
 
 	private static void tick(ServerPlayer player) {
-		FaixaDePeso faixa = FaixaDePeso.de(PesoDoJogador.get(player));
+		boolean amaldicoado = Maldicao.estaAmaldicoado(player);
+		// Sem a maldição, contamos como "Leve", a faixa que não muda nada.
+		FaixaDePeso faixa = amaldicoado ? FaixaDePeso.de(PesoDoJogador.get(player)) : FaixaDePeso.LEVE;
 		FaixaDePeso antes = player.getAttached(FAIXA_APLICADA);
 
 		if (faixa != antes) {
 			aplicarModificadores(player, faixa);
 			player.setAttached(FAIXA_APLICADA, faixa);
-			// Avisa só quando muda de verdade (não na hora de entrar no mundo).
-			if (antes != null) {
+			// Avisa só quando muda de verdade (não na hora de entrar no mundo) e só com a maldição.
+			if (antes != null && amaldicoado) {
 				avisar(player, faixa);
 			}
 		}
 
-		if (!player.isAlive()) {
+		if (!amaldicoado || !player.isAlive()) {
 			return;
 		}
 		if (faixa == FaixaDePeso.PESO_IDEAL && player.tickCount % TICKS_ENTRE_CURAS == 0
@@ -158,7 +160,7 @@ public final class EfeitosDoPeso {
 	 * e caiu de pelo menos 2 blocos em cima de vidro, gelo e afins, o bloco quebra.
 	 */
 	public static void caiu(ServerPlayer player, double alturaDaQueda) {
-		if (alturaDaQueda < QUEDA_QUE_QUEBRA || FaixaDePeso.de(PesoDoJogador.get(player)) != FaixaDePeso.MUITO_ACIMA) {
+		if (alturaDaQueda < QUEDA_QUE_QUEBRA || !Maldicao.estaAmaldicoado(player) || FaixaDePeso.de(PesoDoJogador.get(player)) != FaixaDePeso.MUITO_ACIMA) {
 			return;
 		}
 		ServerLevel level = player.level();

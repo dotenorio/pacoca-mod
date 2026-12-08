@@ -1,0 +1,93 @@
+package com.fernando.pacoca;
+
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.gamerules.GameRule;
+import net.minecraft.world.level.gamerules.GameRuleCategory;
+
+/**
+ * A Maldição do Açúcar (passo 4): um modo opcional, ligado pela regra de jogo
+ * /gamerule pacoca:maldicao_do_acucar true (ou em "Mais opções" ao criar o mundo).
+ *
+ * Com a maldição:
+ *  - o jogador só consegue comer doces (itens da tag pacoca:doces);
+ *  - o peso, a barra de peso e os efeitos das faixas passam a valer;
+ *  - na primeira vez, o jogador ganha o Mapa da Doceria.
+ * Sem ela, o mod continua como antes: paçocas, Doceria e Dona Benedita.
+ */
+public final class Maldicao {
+	private Maldicao() {
+	}
+
+	/**
+	 * A regra de jogo. Desligada por padrão. Fica na categoria "Jogador" da tela de regras.
+	 * O nome aparece traduzido pela chave gamerule.pacoca.maldicao_do_acucar.
+	 */
+	public static final GameRule<Boolean> MALDICAO_DO_ACUCAR = GameRuleBuilder.forBoolean(false)
+			.category(GameRuleCategory.PLAYER)
+			.buildAndRegister(PacocaMod.id("maldicao_do_acucar"));
+
+	/** Os doces que a maldição deixa comer: data/pacoca/tags/item/doces.json. */
+	public static final TagKey<Item> DOCES = TagKey.create(Registries.ITEM, PacocaMod.id("doces"));
+
+	/**
+	 * Se ESTE jogador está amaldiçoado. O cliente não enxerga as regras de jogo do servidor, então
+	 * o servidor copia o valor para cada jogador neste attachment, que vai junto para o cliente
+	 * (a barra de peso e o bloqueio da comida precisam saber disso lá).
+	 *
+	 * Ser por jogador também deixa a porta aberta para a "Paçoca Amaldiçoada" do design,
+	 * que amaldiçoaria só quem comer, mesmo com a regra desligada.
+	 */
+	private static final AttachmentType<Boolean> AMALDICOADO = AttachmentRegistry.create(PacocaMod.id("amaldicoado"), builder -> builder
+			.initializer(() -> false)
+			.syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.targetOnly()));
+
+	public static void initialize() {
+		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			boolean ligada = server.getGameRules().get(MALDICAO_DO_ACUCAR);
+			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+				if (estaAmaldicoado(player) != ligada) {
+					player.setAttached(AMALDICOADO, ligada);
+					if (ligada) {
+						// Acabou de ser amaldiçoado (entrou no mundo com a regra ligada, ou alguém ligou a regra).
+						MapaDaDoceria.darMapaSeForNovo(player);
+					}
+				}
+			}
+		});
+	}
+
+	/** Funciona dos dois lados: no cliente, lê a cópia que o servidor mandou. */
+	public static boolean estaAmaldicoado(Player player) {
+		return player.getAttachedOrElse(AMALDICOADO, false);
+	}
+
+	/**
+	 * Pode comer isto? Sem maldição, tudo. Com maldição, só doce. O que não é comida
+	 * (poção, leite...) continua liberado: a maldição é com a comida.
+	 */
+	public static boolean podeComer(Player player, ItemStack stack) {
+		return !estaAmaldicoado(player) || stack.is(DOCES) || !stack.has(DataComponents.FOOD);
+	}
+
+	/** Chamado pelo ConsumableMixin quando o jogador tenta comer algo que a maldição não deixa. */
+	public static void recusouComida(Player player) {
+		// Só o servidor avisa; o cliente também cancela a mordida, mas ficaria com a mensagem repetida.
+		if (player instanceof ServerPlayer serverPlayer) {
+			serverPlayer.sendOverlayMessage(Component.translatable("pacoca.maldicao.so_doces").withStyle(ChatFormatting.LIGHT_PURPLE));
+		}
+	}
+}

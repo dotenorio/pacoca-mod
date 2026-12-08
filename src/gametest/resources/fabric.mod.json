@@ -9,7 +9,8 @@
 			"com.fernando.pacoca.test.PrintsDoMod",
 			"com.fernando.pacoca.test.MapaDaDoceriaTeste",
 			"com.fernando.pacoca.test.PesoTeste",
-			"com.fernando.pacoca.test.EfeitosDoPesoTeste"
+			"com.fernando.pacoca.test.EfeitosDoPesoTeste",
+			"com.fernando.pacoca.test.MaldicaoTeste"
 		]
 	},
 	"depends": {

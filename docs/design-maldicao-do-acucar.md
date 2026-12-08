@@ -13,7 +13,7 @@ por comida fit de vez.
 
 A maldição muda o jogo inteiro, então ela só vale quando o jogador escolhe:
 
-- Uma opção de mundo (gamerule `pacoca:maldicaoDoAcucar`, desligada por padrão), **ou**
+- Uma opção de mundo (gamerule `pacoca:maldicao_do_acucar`, desligada por padrão), **ou**
 - Um item da lenda que o jogador decide usar (ex.: comer a "Paçoca Amaldiçoada").
 
 Sem a maldição, o mod continua como hoje: paçocas, Doceria, Dona Benedita.

@@ -22,8 +22,10 @@ public class MapaDaDoceriaTeste implements FabricClientGameTest {
 		// O mundo de teste padrão vem sem estruturas: ligamos para as vilas (e a Doceria) nascerem.
 		try (TestSingleplayerContext world = context.worldBuilder().adjustSettings(s -> s.setGenerateStructures(true)).create()) {
 			TestServerContext server = world.getServer();
+			// O mapa é o presente da maldição: ligamos a regra e ele chega no tick seguinte.
+			server.runCommand("gamerule pacoca:maldicao_do_acucar true");
 
-			// Espera até 10 s pelo mapa (a busca roda no tick seguinte à entrada).
+			// Espera até 10 s pelo mapa.
 			server.waitFor(s -> temMapa(s.getPlayerList().getPlayers().getFirst()), 200);
 
 			String resumo = server.computeOnServer(s -> {
@@ -33,7 +35,7 @@ public class MapaDaDoceriaTeste implements FabricClientGameTest {
 			});
 			System.out.println("[MapaDaDoceriaTeste] " + resumo);
 
-			// Sair e entrar de novo não pode dar um segundo mapa: conferimos que só existe um.
+			// O mapa é dado uma vez só (a marca no jogador impede um segundo): conferimos que só existe um.
 			int mapas = server.computeOnServer(s -> s.getPlayerList().getPlayers().getFirst().getInventory().countItem(Items.FILLED_MAP));
 			if (mapas != 1) {
 				throw new AssertionError("Esperava 1 mapa, achei " + mapas);

@@ -26,6 +26,7 @@ public class PesoTeste implements FabricClientGameTest {
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			TestServerContext server = world.getServer();
 			server.runCommand("time set noon");
+			server.runCommand("gamerule pacoca:maldicao_do_acucar true"); // o peso só vale com a maldição
 			server.runCommand("tp @a ~ ~ ~ 0 -10"); // olha para o horizonte
 
 			conferir(context, server, PesoDoJogador.INICIAL, "o peso inicial");

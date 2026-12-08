@@ -48,5 +48,8 @@
   "pacoca.peso.faixa.acima_do_peso": "Overweight",
   "pacoca.peso.faixa.acima_do_peso.efeito": "slower and jumping lower",
   "pacoca.peso.faixa.muito_acima": "Very overweight",
-  "pacoca.peso.faixa.muito_acima.efeito": "very slow, tiring fast and breaking glass when falling"
+  "pacoca.peso.faixa.muito_acima.efeito": "very slow, tiring fast and breaking glass when falling",
+  "gamerule.pacoca.maldicao_do_acucar": "Sugar Curse",
+  "gamerule.pacoca.maldicao_do_acucar.description": "Players can only eat sweets, gain weight and have to work out (Paçoca mod mode)",
+  "pacoca.maldicao.so_doces": "The curse will not let you: sweets only!"
 }

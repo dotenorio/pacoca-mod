@@ -48,7 +48,8 @@ public final class PesoDoJogador {
 			.syncWith(ByteBufCodecs.DOUBLE, AttachmentSyncPredicate.targetOnly())); // só o próprio jogador recebe
 
 	/**
-	 * Quanto cada doce engorda. Map.of(...) é como um objeto literal { chave: valor } do TS, só que imutável.
+	 * Quanto cada doce engorda. Todo item daqui também deve estar na tag pacoca:doces, senão a maldição
+	 * nem deixa comer. Map.of(...) é como um objeto literal { chave: valor } do TS, só que imutável.
 	 * Item que não está aqui não muda o peso.
 	 */
 	private static final Map<Item, Double> PESO_DOS_DOCES = Map.of(
@@ -114,6 +115,9 @@ public final class PesoDoJogador {
 
 	/** Chamado pelo ConsumableMixin quando o jogador termina de comer ou beber algo. */
 	public static void comeu(ServerPlayer player, ItemStack comida) {
+		if (!Maldicao.estaAmaldicoado(player)) {
+			return; // sem a maldição, doce não engorda
+		}
 		Double ganho = PESO_DOS_DOCES.get(comida.getItem()); // Double (com D maiúsculo) pode ser null, como number | undefined
 		if (ganho != null) {
 			somar(player, ganho);
@@ -142,6 +146,11 @@ public final class PesoDoJogador {
 				+ (nadados - antes.cmNadados()) * QUEIMA_POR_CM_NADADO
 				+ (pulos - antes.pulos()) * QUEIMA_POR_PULO;
 
+		// Sem a maldição seguimos anotando os contadores (para não descontar tudo de uma vez quando ela
+		// for ligada), mas jogamos fora o que foi queimado.
+		if (!Maldicao.estaAmaldicoado(player)) {
+			queima = 0;
+		}
 		if (queima >= QUEIMA_MINIMA_PARA_APLICAR) {
 			somar(player, -queima);
 			queima = 0;

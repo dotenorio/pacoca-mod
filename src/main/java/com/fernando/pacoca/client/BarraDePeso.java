@@ -1,6 +1,7 @@
 package com.fernando.pacoca.client;
 
 import com.fernando.pacoca.FaixaDePeso;
+import com.fernando.pacoca.Maldicao;
 import com.fernando.pacoca.PacocaMod;
 import com.fernando.pacoca.PesoDoJogador;
 
@@ -52,10 +53,13 @@ public final class BarraDePeso {
 		HudElementRegistry.attachElementAfter(VanillaHudElements.FOOD_BAR, ID, BarraDePeso::desenhar);
 	}
 
-	/** Só aparece quando os corações e a fome aparecem (não aparece no Criativo nem no Espectador). */
+	/**
+	 * Só aparece com a Maldição do Açúcar, e quando os corações e a fome aparecem
+	 * (não aparece no Criativo nem no Espectador).
+	 */
 	private static boolean aparece(Player player) {
 		Minecraft mc = Minecraft.getInstance();
-		return mc.gameMode != null && mc.gameMode.canHurtPlayer() && player == mc.player;
+		return mc.gameMode != null && mc.gameMode.canHurtPlayer() && player == mc.player && Maldicao.estaAmaldicoado(player);
 	}
 
 	private static void desenhar(GuiGraphicsExtractor graphics, DeltaTracker delta) {

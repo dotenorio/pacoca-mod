@@ -5,23 +5,39 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import com.fernando.pacoca.Maldicao;
 import com.fernando.pacoca.PesoDoJogador;
 
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.level.Level;
 
 /**
- * Avisa o PesoDoJogador sempre que alguém termina de comer ou beber.
- *
- * Toda comida e bebida do jogo tem um componente Consumable, e o jogo chama Consumable.onConsume()
- * no fim da mordida. Então um único ponto de entrada pega TODOS os doces, os nossos e os do Minecraft,
- * sem precisar de uma classe própria para cada item (como fizemos com a PacocaPicanteItem).
+ * Toda comida e bebida do jogo tem um componente Consumable. Ele tem dois momentos que nos interessam:
+ *  - startConsuming(): o jogador apertou o botão direito e vai começar a comer;
+ *  - onConsume(): a mordida terminou.
+ * Mexendo só aqui, pegamos TODAS as comidas (as nossas e as do Minecraft) sem uma classe para cada item.
  */
 @Mixin(Consumable.class)
 public abstract class ConsumableMixin {
+
+	/**
+	 * A maldição: se não for doce, nem começa a comer. setReturnValue() faz o método original devolver
+	 * este valor e parar ali mesmo, como um "return" antecipado injetado no começo da função.
+	 * Roda no cliente e no servidor, então a animação de comer nem aparece.
+	 */
+	@Inject(method = "startConsuming", at = @At("HEAD"), cancellable = true)
+	private void pacoca$soDoces(LivingEntity entity, ItemStack stack, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
+		if (entity instanceof Player player && !Maldicao.podeComer(player, stack)) {
+			Maldicao.recusouComida(player);
+			cir.setReturnValue(InteractionResult.FAIL);
+		}
+	}
 
 	// HEAD = logo no começo do método, quando a pilha ainda tem o item que está sendo comido.
 	// O método original devolve um ItemStack, por isso o "callback" é CallbackInfoReturnable<ItemStack>.

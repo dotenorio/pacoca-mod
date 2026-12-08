@@ -28,6 +28,7 @@ public class EfeitosDoPesoTeste implements FabricClientGameTest {
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			TestServerContext server = world.getServer();
 			server.runCommand("time set noon");
+			server.runCommand("gamerule pacoca:maldicao_do_acucar true"); // os efeitos só valem com a maldição
 			server.runCommand("tp @a 0.5 -60 0.5 0 -10");
 			context.waitTicks(5);
 
