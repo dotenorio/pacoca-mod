@@ -42,6 +42,10 @@ public class MapaDaDoceriaTeste implements FabricClientGameTest {
 			server.runCommand("time set noon");
 			server.runCommand("tp @a ~ ~ ~ 0 30"); // olha um pouco para baixo, para o mapa ficar em destaque
 			context.waitTicks(60); // tempo para o cliente receber o desenho do mapa
+			// Ganhar as paçocas completa a conquista "Consiga uma paçoca", que abre o capítulo 1 da lenda.
+			// Fechamos essa tela para o mapa aparecer no print.
+			context.setScreen(() -> null);
+			context.waitTicks(5);
 			context.takeScreenshot("07-mapa-da-doceria");
 		}
 	}
