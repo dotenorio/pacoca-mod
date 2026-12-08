@@ -23,6 +23,7 @@ public class PacocaMod implements ModInitializer {
 		ModVillagers.initialize();
 		MapaDaDoceria.initialize();
 		PesoDoJogador.initialize();
+		EfeitosDoPeso.initialize();
 		LOGGER.info("Paçoca carregada! Bom apetite.");
 	}
 

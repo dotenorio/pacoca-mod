@@ -37,5 +37,16 @@
   "item.pacoca.mapa_da_doceria": "Mapa da Doceria",
   "item.pacoca.mapa_da_doceria.lore": "\"Siga o X para achar os doces.\"",
   "pacoca.mapa_da_doceria.ganhou": "Você ganhou o Mapa da Doceria e umas paçocas para a viagem. Siga o X!",
-  "pacoca.mapa_da_doceria.nao_achou": "Não há nenhuma Doceria por perto... procure uma vila nas planícies."
+  "pacoca.mapa_da_doceria.nao_achou": "Não há nenhuma Doceria por perto... procure uma vila nas planícies.",
+  "pacoca.peso.mudou": "%s: %s",
+  "pacoca.peso.faixa.abaixo_do_peso": "Abaixo do peso",
+  "pacoca.peso.faixa.abaixo_do_peso.efeito": "menos corações e golpes mais fracos",
+  "pacoca.peso.faixa.leve": "Leve",
+  "pacoca.peso.faixa.leve.efeito": "tudo normal",
+  "pacoca.peso.faixa.peso_ideal": "Peso ideal",
+  "pacoca.peso.faixa.peso_ideal.efeito": "mais rápido, mais forte e regenerando",
+  "pacoca.peso.faixa.acima_do_peso": "Acima do peso",
+  "pacoca.peso.faixa.acima_do_peso.efeito": "mais lento e pulando mais baixo",
+  "pacoca.peso.faixa.muito_acima": "Muito acima do peso",
+  "pacoca.peso.faixa.muito_acima.efeito": "bem lento, cansando rápido e quebrando vidro ao cair"
 }

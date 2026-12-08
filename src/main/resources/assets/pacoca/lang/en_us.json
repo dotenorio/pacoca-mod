@@ -37,5 +37,16 @@
   "item.pacoca.mapa_da_doceria": "Sweet Shop Map",
   "item.pacoca.mapa_da_doceria.lore": "\"Follow the X to find the sweets.\"",
   "pacoca.mapa_da_doceria.ganhou": "You got the Sweet Shop Map and some paçocas for the trip. Follow the X!",
-  "pacoca.mapa_da_doceria.nao_achou": "There is no Sweet Shop nearby... look for a village in the plains."
+  "pacoca.mapa_da_doceria.nao_achou": "There is no Sweet Shop nearby... look for a village in the plains.",
+  "pacoca.peso.mudou": "%s: %s",
+  "pacoca.peso.faixa.abaixo_do_peso": "Underweight",
+  "pacoca.peso.faixa.abaixo_do_peso.efeito": "fewer hearts and weaker hits",
+  "pacoca.peso.faixa.leve": "Light",
+  "pacoca.peso.faixa.leve.efeito": "all normal",
+  "pacoca.peso.faixa.peso_ideal": "Ideal weight",
+  "pacoca.peso.faixa.peso_ideal.efeito": "faster, stronger and regenerating",
+  "pacoca.peso.faixa.acima_do_peso": "Overweight",
+  "pacoca.peso.faixa.acima_do_peso.efeito": "slower and jumping lower",
+  "pacoca.peso.faixa.muito_acima": "Very overweight",
+  "pacoca.peso.faixa.muito_acima.efeito": "very slow, tiring fast and breaking glass when falling"
 }

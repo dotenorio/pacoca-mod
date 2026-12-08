@@ -1,5 +1,6 @@
 package com.fernando.pacoca.client;
 
+import com.fernando.pacoca.FaixaDePeso;
 import com.fernando.pacoca.PacocaMod;
 import com.fernando.pacoca.PesoDoJogador;
 
@@ -76,7 +77,7 @@ public final class BarraDePeso {
 		graphics.fill(esquerda, y, esquerda + LARGURA_BARRA, y + ALTURA_BARRA, COR_FUNDO);
 
 		int cheio = (int) Math.round(LARGURA_BARRA * peso / PesoDoJogador.MAXIMO);
-		graphics.fill(esquerda, y, esquerda + cheio, y + ALTURA_BARRA, corDaFaixa(peso));
+		graphics.fill(esquerda, y, esquerda + cheio, y + ALTURA_BARRA, FaixaDePeso.de(peso).corDaBarra);
 
 		// Marquinhas do peso ideal (40 e 60): um pixel mais alto que a barra, em cima e embaixo.
 		for (int marca : new int[] {40, 60}) {
@@ -88,20 +89,5 @@ public final class BarraDePeso {
 		Font font = mc.font;
 		String texto = String.valueOf((int) Math.round(peso));
 		graphics.text(font, texto, esquerda + LARGURA_TOTAL - font.width(texto), topo + 1, COR_TEXTO, true);
-	}
-
-	/** A cor de cada faixa do documento de design. */
-	static int corDaFaixa(double peso) {
-		int p = (int) Math.round(peso);
-		if (p < 20) {
-			return 0xFF5DADE2; // abaixo do peso: azul
-		} else if (p < 40) {
-			return 0xFFA8D86B; // leve: verde-claro
-		} else if (p <= 60) {
-			return 0xFF3FBF3F; // peso ideal: verde
-		} else if (p <= 80) {
-			return 0xFFF5A623; // acima do peso: laranja
-		}
-		return 0xFFE0433A;     // muito acima: vermelho
 	}
 }
