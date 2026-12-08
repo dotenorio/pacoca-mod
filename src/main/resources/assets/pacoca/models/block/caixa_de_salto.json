@@ -1,0 +1,41 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/spruce_planks",
+    "madeira": "minecraft:block/spruce_planks"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        12,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#madeira"
+        },
+        "south": {
+          "texture": "#madeira"
+        },
+        "east": {
+          "texture": "#madeira"
+        },
+        "west": {
+          "texture": "#madeira"
+        },
+        "up": {
+          "texture": "#madeira"
+        },
+        "down": {
+          "texture": "#madeira"
+        }
+      }
+    }
+  ]
+}

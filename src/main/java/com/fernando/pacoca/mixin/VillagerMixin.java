@@ -5,6 +5,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import com.fernando.pacoca.DoceriaFit;
 import com.fernando.pacoca.ModVillagers;
 
 import net.minecraft.server.level.ServerLevel;
@@ -26,7 +27,7 @@ import net.minecraft.world.level.Level;
  * o construtor privado nunca roda (a classe de mixin é "colada" dentro do Villager de verdade).
  */
 @Mixin(Villager.class)
-public abstract class VillagerMixin extends AbstractVillager {
+public abstract class VillagerMixin extends AbstractVillager implements DoceriaFit {
 	private VillagerMixin(EntityType<? extends AbstractVillager> type, Level level) {
 		super(type, level);
 	}
@@ -44,5 +45,11 @@ public abstract class VillagerMixin extends AbstractVillager {
 		}
 		// Se o nível não tiver lista fixa (ex.: nível 1), o jogo só ignora: ele já trata trade_set inexistente.
 		addOffersFromTradeSet(level, getOffers(), ModVillagers.docesFixos(data.level()));
+	}
+
+	/** Maldição do Açúcar, passo 9: a Doceria Fit. Este método passa a existir em todo Villager. */
+	@Override
+	public void pacoca$abrirDoceriaFit(ServerLevel level) {
+		addOffersFromTradeSet(level, getOffers(), ModVillagers.DOCERIA_FIT);
 	}
 }

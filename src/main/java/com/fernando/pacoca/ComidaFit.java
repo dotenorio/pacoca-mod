@@ -36,7 +36,10 @@ public final class ComidaFit {
 	private static final Map<Item, Double> SAUDE_DAS_COMIDAS = Map.of(
 			ModItems.PACOCA_FIT, 1.0,
 			ModItems.SALADA_DE_FRUTAS, 1.5,
-			ModItems.TAPIOCA, 1.5);
+			ModItems.TAPIOCA, 1.5,
+			ModItems.ACAI, 2.0,
+			ModItems.VITAMINA, 2.0,
+			ModItems.FRANGO_COM_BATATA_DOCE, 2.5);
 
 	/** Um dia do Minecraft dura 24.000 ticks (20 minutos). */
 	private static final long TICKS_POR_DIA = 24000;

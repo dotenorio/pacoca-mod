@@ -64,6 +64,9 @@ public final class ModVillagers {
 	 * Trocas que a Doceira SEMPRE oferece naquele nível (os doces da casa), além das sorteadas.
 	 * Ficam em data/pacoca/trade_set/doceiro/fixos e são adicionadas pelo VillagerMixin.
 	 */
+	/** As trocas da Doceria Fit, que o Doceiro ganha quando um jogador quebra a Maldição do Açúcar. */
+	public static final ResourceKey<TradeSet> DOCERIA_FIT = ResourceKey.create(Registries.TRADE_SET, PacocaMod.id("doceiro/fit"));
+
 	public static ResourceKey<TradeSet> docesFixos(int level) {
 		return ResourceKey.create(Registries.TRADE_SET, PacocaMod.id("doceiro/fixos/level_" + level));
 	}

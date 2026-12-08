@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "pacoca:acai",
+    "count": 1
+  }
+}

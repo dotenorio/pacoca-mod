@@ -1,0 +1,28 @@
+{
+  "parent": "pacoca:lenda/primeiro_treino",
+  "criteria": {
+    "feito": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "pacoca:rack"
+    },
+    "title": {
+      "translate": "advancements.pacoca.lenda.dia_de_perna.title"
+    },
+    "description": {
+      "translate": "advancements.pacoca.lenda.dia_de_perna.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "feito"
+    ]
+  ],
+  "rewards": {
+    "experience": 30
+  }
+}

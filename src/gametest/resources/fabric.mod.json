@@ -12,7 +12,9 @@
 			"com.fernando.pacoca.test.EfeitosDoPesoTeste",
 			"com.fernando.pacoca.test.MaldicaoTeste",
 			"com.fernando.pacoca.test.EsteiraTeste",
-			"com.fernando.pacoca.test.SaudeTeste"
+			"com.fernando.pacoca.test.SaudeTeste",
+			"com.fernando.pacoca.test.AcademiaTeste",
+			"com.fernando.pacoca.test.ProvaTeste"
 		]
 	},
 	"depends": {

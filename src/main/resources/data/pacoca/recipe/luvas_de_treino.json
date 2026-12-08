@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:leather",
+    "minecraft:leather",
+    "minecraft:string",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "pacoca:luvas_de_treino",
+    "count": 1
+  }
+}

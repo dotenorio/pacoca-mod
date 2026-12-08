@@ -1,0 +1,28 @@
+{
+  "parent": "pacoca:lenda/primeiro_treino",
+  "criteria": {
+    "feito": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "pacoca:tenis_de_corrida"
+    },
+    "title": {
+      "translate": "advancements.pacoca.lenda.maratonista.title"
+    },
+    "description": {
+      "translate": "advancements.pacoca.lenda.maratonista.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "feito"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

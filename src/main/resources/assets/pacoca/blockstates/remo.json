@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "pacoca:block/remo"
+    },
+    "facing=east": {
+      "model": "pacoca:block/remo",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "pacoca:block/remo",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "pacoca:block/remo",
+      "y": 270
+    }
+  }
+}

@@ -19,6 +19,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
+import com.fernando.pacoca.treino.ProvaHibrida;
+
 /**
  * O Nível de Saúde (passo 6 da Maldição do Açúcar): de 0% a 100%. É a "barra de progresso" do modo:
  * cada título (Formiguinha, Iniciante, Ativo...) libera receitas e equipamentos novos.
@@ -48,23 +50,64 @@ public final class SaudeDoJogador {
 	/** Treino: quanto de saúde vale cada 1 de peso queimado treinando. */
 	public static final double SAUDE_POR_PESO_TREINADO = 0.5;
 
+	/** Sem completar a Prova Híbrida, a saúde para em 99%: a prova é um dos requisitos para os 100%. */
+	private static final double MAXIMO_SEM_A_PROVA = 99;
+
 	/**
-	 * O que precisa de qual título para ser fabricado (com a maldição ligada).
-	 * Quem não está aqui é livre. Os próximos passos (academia, prova) vão acrescentando itens.
+	 * O que precisa de qual título para ser fabricado (com a maldição ligada). Quem não está aqui é livre.
+	 * Map.of só aceita até 10 pares; com mais que isso usamos Map.ofEntries(Map.entry(chave, valor), ...).
 	 */
-	private static final Map<Item, TituloDeSaude> RECEITAS_BLOQUEADAS = Map.of(
-			ModBlocks.ESTEIRA.asItem(), TituloDeSaude.INICIANTE,
-			ModItems.TENIS_DE_CORRIDA, TituloDeSaude.INICIANTE,
-			ModItems.PACOCA_FIT, TituloDeSaude.INICIANTE,
-			ModItems.SALADA_DE_FRUTAS, TituloDeSaude.INICIANTE,
-			ModItems.TAPIOCA, TituloDeSaude.INICIANTE);
+	private static final Map<Item, TituloDeSaude> RECEITAS_BLOQUEADAS = Map.ofEntries(
+			// Iniciante (20%): esteira, tênis e as primeiras receitas fit
+			Map.entry(ModBlocks.ESTEIRA.asItem(), TituloDeSaude.INICIANTE),
+			Map.entry(ModItems.TENIS_DE_CORRIDA, TituloDeSaude.INICIANTE),
+			Map.entry(ModItems.PACOCA_FIT, TituloDeSaude.INICIANTE),
+			Map.entry(ModItems.SALADA_DE_FRUTAS, TituloDeSaude.INICIANTE),
+			Map.entry(ModItems.TAPIOCA, TituloDeSaude.INICIANTE),
+			// Ativo (40%): a academia completa, a garrafinha e mais receitas fit
+			Map.entry(ModBlocks.SUPINO.asItem(), TituloDeSaude.ATIVO),
+			Map.entry(ModBlocks.BARRA_FIXA.asItem(), TituloDeSaude.ATIVO),
+			Map.entry(ModBlocks.BICICLETA.asItem(), TituloDeSaude.ATIVO),
+			Map.entry(ModBlocks.REMO.asItem(), TituloDeSaude.ATIVO),
+			Map.entry(ModBlocks.RACK.asItem(), TituloDeSaude.ATIVO),
+			Map.entry(ModItems.HALTERES, TituloDeSaude.ATIVO),
+			Map.entry(ModItems.GARRAFINHA, TituloDeSaude.ATIVO),
+			Map.entry(ModItems.ACAI, TituloDeSaude.ATIVO),
+			Map.entry(ModItems.FRANGO_COM_BATATA_DOCE, TituloDeSaude.ATIVO),
+			Map.entry(ModItems.VITAMINA, TituloDeSaude.ATIVO),
+			// Funcional (60%): o treino funcional, as luvas e o cinto
+			Map.entry(ModBlocks.CAIXA_DE_SALTO.asItem(), TituloDeSaude.FUNCIONAL),
+			Map.entry(ModBlocks.CORDA_NAVAL.asItem(), TituloDeSaude.FUNCIONAL),
+			Map.entry(ModBlocks.PNEU.asItem(), TituloDeSaude.FUNCIONAL),
+			Map.entry(ModBlocks.TRENO.asItem(), TituloDeSaude.FUNCIONAL),
+			Map.entry(ModItems.KETTLEBELL, TituloDeSaude.FUNCIONAL),
+			Map.entry(ModItems.LUVAS_DE_TREINO, TituloDeSaude.FUNCIONAL),
+			Map.entry(ModItems.CINTO_DE_LEVANTAR, TituloDeSaude.FUNCIONAL),
+			// Atleta (80%): a Prova Híbrida e o relógio
+			Map.entry(ModBlocks.PORTICO_DA_PROVA.asItem(), TituloDeSaude.ATLETA),
+			Map.entry(ModItems.RELOGIO_ESPORTIVO, TituloDeSaude.ATLETA));
+
+	/** Conquista "No Ponto": quantos ticks seguidos no peso ideal (um dia do jogo = 24.000). */
+	private static final AttachmentType<Integer> TICKS_NO_PONTO = AttachmentRegistry.create(PacocaMod.id("ticks_no_ponto"),
+			builder -> builder.persistent(Codec.INT).copyOnDeath());
+	private static final int UM_DIA = 24000;
 
 	public static void initialize() {
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-				if (player.tickCount % TICKS_POR_MINUTO == 0 && player.isAlive() && Maldicao.estaAmaldicoado(player)
-						&& FaixaDePeso.de(PesoDoJogador.get(player)) == FaixaDePeso.PESO_IDEAL) {
+				if (!player.isAlive() || !Maldicao.estaAmaldicoado(player)) {
+					continue; // "continue" pula para o próximo jogador do for
+				}
+				boolean noPesoIdeal = FaixaDePeso.de(PesoDoJogador.get(player)) == FaixaDePeso.PESO_IDEAL;
+				if (player.tickCount % TICKS_POR_MINUTO == 0 && noPesoIdeal) {
 					somar(player, SAUDE_POR_MINUTO_NO_PESO_IDEAL);
+				}
+				if (player.tickCount % 20 == 0) {
+					int ticks = noPesoIdeal ? player.getAttachedOrElse(TICKS_NO_PONTO, 0) + 20 : 0;
+					player.setAttached(TICKS_NO_PONTO, ticks);
+					if (ticks >= UM_DIA) {
+						Conquistas.dar(player, "no_ponto");
+					}
 				}
 			}
 		});
@@ -82,10 +125,14 @@ public final class SaudeDoJogador {
 	/** Muda a saúde direto (comandos e testes). Também avisa se o título mudou. */
 	public static void set(ServerPlayer player, double saude) {
 		TituloDeSaude antes = titulo(player);
-		player.setAttached(SAUDE, Mth.clamp(saude, 0, MAXIMO));
+		double maximo = ProvaHibrida.completou(player) ? MAXIMO : MAXIMO_SEM_A_PROVA;
+		player.setAttached(SAUDE, Mth.clamp(saude, 0, maximo));
 		TituloDeSaude depois = titulo(player);
 		if (depois.aPartirDe > antes.aPartirDe) {
 			subiuDeTitulo(player, depois);
+		}
+		if (depois == TituloDeSaude.SAUDAVEL) {
+			VidaNova.quebrarMaldicao(player);
 		}
 	}
 

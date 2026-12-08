@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "pacoca:block/treno"
+    },
+    "facing=east": {
+      "model": "pacoca:block/treno",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "pacoca:block/treno",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "pacoca:block/treno",
+      "y": 270
+    }
+  }
+}

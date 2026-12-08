@@ -59,9 +59,11 @@ public final class Maldicao {
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			boolean ligada = server.getGameRules().get(MALDICAO_DO_ACUCAR);
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-				if (estaAmaldicoado(player) != ligada) {
-					player.setAttached(AMALDICOADO, ligada);
-					if (ligada) {
+				// Quem chegou a 100% de saúde quebrou a maldição para sempre (passo 9), mesmo com a regra ligada.
+				boolean amaldicoado = ligada && !VidaNova.curado(player);
+				if (estaAmaldicoado(player) != amaldicoado) {
+					player.setAttached(AMALDICOADO, amaldicoado);
+					if (amaldicoado) {
 						// Acabou de ser amaldiçoado (entrou no mundo com a regra ligada, ou alguém ligou a regra).
 						MapaDaDoceria.darMapaSeForNovo(player);
 					}

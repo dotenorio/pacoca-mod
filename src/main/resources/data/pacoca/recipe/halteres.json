@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "IXI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "X": "minecraft:stick"
+  },
+  "result": {
+    "id": "pacoca:halteres",
+    "count": 1
+  }
+}

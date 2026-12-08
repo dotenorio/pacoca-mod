@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "SDS",
+    "SSS"
+  ],
+  "key": {
+    "S": "minecraft:slime_ball",
+    "D": "minecraft:black_dye"
+  },
+  "result": {
+    "id": "pacoca:pneu",
+    "count": 1
+  }
+}

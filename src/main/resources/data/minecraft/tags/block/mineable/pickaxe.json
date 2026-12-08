@@ -1,4 +1,16 @@
 {
   "replace": false,
-  "values": ["pacoca:panela_de_doces", "pacoca:esteira"]
+  "values": [
+    "pacoca:panela_de_doces",
+    "pacoca:esteira",
+    "pacoca:supino",
+    "pacoca:barra_fixa",
+    "pacoca:bicicleta",
+    "pacoca:remo",
+    "pacoca:rack",
+    "pacoca:corda_naval",
+    "pacoca:pneu",
+    "pacoca:treno",
+    "pacoca:portico_da_prova"
+  ]
 }

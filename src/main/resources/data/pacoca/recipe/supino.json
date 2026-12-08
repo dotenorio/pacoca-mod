@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    " W ",
+    "P P"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "W": "minecraft:red_wool",
+    "P": "#minecraft:planks"
+  },
+  "result": {
+    "id": "pacoca:supino",
+    "count": 1
+  }
+}

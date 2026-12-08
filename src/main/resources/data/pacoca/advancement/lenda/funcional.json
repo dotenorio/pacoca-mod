@@ -1,0 +1,28 @@
+{
+  "parent": "pacoca:lenda/primeiro_treino",
+  "criteria": {
+    "feito": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "pacoca:kettlebell"
+    },
+    "title": {
+      "translate": "advancements.pacoca.lenda.funcional.title"
+    },
+    "description": {
+      "translate": "advancements.pacoca.lenda.funcional.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "feito"
+    ]
+  ],
+  "rewards": {
+    "experience": 30
+  }
+}

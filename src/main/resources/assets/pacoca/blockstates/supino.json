@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "pacoca:block/supino"
+    },
+    "facing=east": {
+      "model": "pacoca:block/supino",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "pacoca:block/supino",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "pacoca:block/supino",
+      "y": 270
+    }
+  }
+}

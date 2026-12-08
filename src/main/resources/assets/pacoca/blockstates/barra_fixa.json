@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "pacoca:block/barra_fixa"
+    },
+    "facing=east": {
+      "model": "pacoca:block/barra_fixa",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "pacoca:block/barra_fixa",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "pacoca:block/barra_fixa",
+      "y": 270
+    }
+  }
+}

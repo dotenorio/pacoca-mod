@@ -24,6 +24,8 @@ public class ReceitaDaVovoItem extends Item {
 
 	/** As receitas fit que aparecem com o título Iniciante (chaves item.pacoca.receita_da_vovo.fit.<nome>). */
 	private static final String[] RECEITAS_FIT_INICIANTE = {"pacoca_fit", "salada_de_frutas", "tapioca"};
+	/** E as que aparecem com o título Ativo. */
+	private static final String[] RECEITAS_FIT_ATIVO = {"acai", "frango_com_batata_doce", "vitamina"};
 
 	// Referência ao diálogo data/pacoca/dialog/lenda/capitulo_2.json (diálogos ficam num "registro" como itens e blocos)
 	private static final ResourceKey<Dialog> CAPITULO = ResourceKey.create(Registries.DIALOG, PacocaMod.id("lenda/capitulo_2"));
@@ -63,6 +65,11 @@ public class ReceitaDaVovoItem extends Item {
 				tooltip.accept(Component.translatable("item.pacoca.receita_da_vovo.fit.titulo").withStyle(ChatFormatting.GREEN));
 				for (String receita : RECEITAS_FIT_INICIANTE) {
 					tooltip.accept(Component.translatable("item.pacoca.receita_da_vovo.fit." + receita).withStyle(ChatFormatting.DARK_GREEN));
+				}
+				if (SaudeDoJogador.liberou(leitor, TituloDeSaude.ATIVO)) {
+					for (String receita : RECEITAS_FIT_ATIVO) {
+						tooltip.accept(Component.translatable("item.pacoca.receita_da_vovo.fit." + receita).withStyle(ChatFormatting.DARK_GREEN));
+					}
 				}
 			} else if (Maldicao.estaAmaldicoado(leitor)) {
 				tooltip.accept(Component.translatable("item.pacoca.receita_da_vovo.fit.trancado").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));

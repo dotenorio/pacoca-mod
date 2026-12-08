@@ -1,0 +1,118 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/red_concrete",
+    "vermelho": "minecraft:block/red_concrete",
+    "faixa": "pacoca:block/faixa_chegada"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        6
+      ],
+      "to": [
+        2,
+        32,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#vermelho"
+        },
+        "south": {
+          "texture": "#vermelho"
+        },
+        "east": {
+          "texture": "#vermelho"
+        },
+        "west": {
+          "texture": "#vermelho"
+        },
+        "up": {
+          "texture": "#vermelho"
+        },
+        "down": {
+          "texture": "#vermelho"
+        }
+      }
+    },
+    {
+      "from": [
+        14,
+        0,
+        6
+      ],
+      "to": [
+        16,
+        32,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#vermelho"
+        },
+        "south": {
+          "texture": "#vermelho"
+        },
+        "east": {
+          "texture": "#vermelho"
+        },
+        "west": {
+          "texture": "#vermelho"
+        },
+        "up": {
+          "texture": "#vermelho"
+        },
+        "down": {
+          "texture": "#vermelho"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        26,
+        5
+      ],
+      "to": [
+        16,
+        32,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#faixa",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#faixa",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#vermelho"
+        },
+        "west": {
+          "texture": "#vermelho"
+        },
+        "up": {
+          "texture": "#vermelho"
+        },
+        "down": {
+          "texture": "#vermelho"
+        }
+      }
+    }
+  ]
+}

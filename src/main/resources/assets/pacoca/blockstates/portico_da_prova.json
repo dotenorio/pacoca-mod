@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "pacoca:block/portico_da_prova"
+    },
+    "facing=east": {
+      "model": "pacoca:block/portico_da_prova",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "pacoca:block/portico_da_prova",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "pacoca:block/portico_da_prova",
+      "y": 270
+    }
+  }
+}

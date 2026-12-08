@@ -1,0 +1,28 @@
+{
+  "parent": "pacoca:lenda/root",
+  "criteria": {
+    "feito": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "pacoca:brigadeiro"
+    },
+    "title": {
+      "translate": "advancements.pacoca.lenda.amaldicoado.title"
+    },
+    "description": {
+      "translate": "advancements.pacoca.lenda.amaldicoado.description"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "feito"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:notice",
+  "title": {
+    "text": "Vida Nova",
+    "color": "green",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": "Você cruza o pórtico, respira fundo e sente: o açúcar não manda mais em você.",
+      "width": 300
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": "A Maldição do Açúcar se desfaz como paçoca na boca. Você pode comer o que quiser de novo.",
+      "width": 300
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": "Dona Benedita aparece com o caderno da vovó aberto numa página nova: \"Doceria Fit\". Ela sorri: \"Doce também é cuidar da gente.\"",
+      "width": 300
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": "Fim da Maldição do Açúcar. A Doceria agora vende as receitas fit.",
+      "width": 300
+    }
+  ],
+  "action": {
+    "label": "Vida nova!",
+    "width": 250
+  }
+}

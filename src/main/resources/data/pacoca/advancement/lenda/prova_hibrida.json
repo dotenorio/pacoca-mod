@@ -1,0 +1,28 @@
+{
+  "parent": "pacoca:lenda/funcional",
+  "criteria": {
+    "feito": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "pacoca:portico_da_prova"
+    },
+    "title": {
+      "translate": "advancements.pacoca.lenda.prova_hibrida.title"
+    },
+    "description": {
+      "translate": "advancements.pacoca.lenda.prova_hibrida.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "feito"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

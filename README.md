@@ -38,6 +38,37 @@ A Panela de Doces só funciona com Doceiros: aldeões desempregados a ignoram.
 Para testar rápido no criativo: `/place template pacoca:village/plains/doceria` coloca a doceria
 na sua frente, e `/locate structure minecraft:village_plains` acha uma vila de planície.
 
+## A Maldição do Açúcar (modo opcional)
+
+Ligue com `/gamerule pacoca:maldicao_do_acucar true` (ou em "Mais opções" ao criar o mundo).
+O design completo está em [docs/design-maldicao-do-acucar.md](docs/design-maldicao-do-acucar.md).
+
+1. **Começo:** o jogador ganha o **Mapa da Doceria** (X vermelho na Doceria mais próxima) e 4 paçocas.
+2. **Só doces:** paçocas, pé de moleque, brigadeiro, biscoito, mel, torta de abóbora e bolo. O resto é recusado.
+3. **Peso (0 a 100, barra à direita, acima da fome):** doce engorda; correr, nadar e pular emagrecem.
+   Cada faixa tem efeitos: abaixo do peso perde corações, no peso ideal (40 a 60) fica mais rápido,
+   forte e regenera, acima do peso fica lento, e muito acima quebra vidro ao cair.
+4. **Saúde (0 a 100%, barra rosa à esquerda):** sobe no peso ideal, treinando e comendo comida fit.
+   Cada título libera receitas novas (a bancada recusa o que ainda está trancado):
+
+   | Título | Saúde | Libera |
+   | --- | --- | --- |
+   | Iniciante | 20% | Esteira, Tênis de Corrida, Paçoca Fit, Salada de Frutas, Tapioca |
+   | Ativo | 40% | Supino, Barra Fixa, Bicicleta, Remo, Rack, Halteres, Garrafinha, Açaí, Frango com Batata-doce, Vitamina |
+   | Funcional | 60% | Caixa de Salto, Corda Naval, Pneu, Trenó, Kettlebell, Luvas de Treino, Cinto de Levantar |
+   | Atleta | 80% | Pórtico da Prova, Relógio Esportivo |
+
+5. **Treinar:** botão direito nos aparelhos (e com halteres/kettlebell na mão). No **Rack**, fique dentro
+   dele e agache/levante (Shift). Na **Caixa de Salto**, pule em cima. Na **Esteira**, corra para a frente.
+   Comida fit: no máximo 3 por dia enquanto a maldição durar.
+6. **Prova Híbrida:** botão direito no Pórtico. Corra 100 blocos antes de cada estação (Trenó 10, Remo 15,
+   Corda Naval 20, Kettlebell 10) e volte ao pórtico, em até 8 minutos. Sem a prova a saúde para em 99%.
+7. **Vida Nova:** com 100% a maldição quebra, o capítulo final da lenda aparece e os Doceiros por perto
+   abrem a **Doceria Fit**.
+
+Para testar rápido (precisa de cheats): `/pacoca peso <0-100>` e `/pacoca saude <0-100>` mudam o peso e a
+saúde na hora, e `/give @s pacoca:supino` (etc.) pula a bancada. As barras só aparecem no modo sobrevivência.
+
 ## Pré-requisitos
 
 - JDK 25 (ex.: Eclipse Temurin 25). Se `java -version` não mostrar 25, aponte o `JAVA_HOME`:
@@ -85,7 +116,10 @@ junto com o Fabric API e abra o perfil **fabric-loader 26.3** no launcher.
 | `src/main/resources/data/pacoca/trade_set/` e `villager_trade/` | Trocas do Doceiro por nível |
 | `src/main/resources/data/pacoca/advancement/lenda/` | Árvore de conquistas da lenda |
 | `src/main/resources/data/pacoca/dialog/` e `function/` | Capítulos da história e os comandos que os mostram |
-| `tools/` | Scripts Node que geraram a Doceria, as texturas, os diálogos e as conquistas |
+| `src/main/java/com/fernando/pacoca/Maldicao.java`, `PesoDoJogador.java`, `SaudeDoJogador.java` | A Maldição do Açúcar: a regra, o peso e a saúde |
+| `src/main/java/com/fernando/pacoca/treino/` | Aparelhos, repetições, Relógio Esportivo e a Prova Híbrida |
+| `src/main/java/com/fernando/pacoca/client/` | O que só existe na tela: as barras e o relógio no HUD |
+| `tools/` | Scripts Node que geraram a Doceria, as texturas, os modelos, os diálogos e as conquistas |
 
 Para regerar a Doceria depois de editar o script:
 `node tools/gerar-doceria.js tools/nbt.js src/main/resources/data/pacoca/structure/village/plains/doceria.nbt`.

@@ -18,5 +18,6 @@ public class PacocaModClient implements ClientModInitializer {
 		PacocaMod.definirJogadorDoCliente(() -> Minecraft.getInstance().player);
 		BarraDePeso.initialize();
 		BarraDeSaude.initialize();
+		RelogioHud.initialize();
 	}
 }

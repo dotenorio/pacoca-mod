@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "pacoca:block/corda_naval"
+    },
+    "facing=east": {
+      "model": "pacoca:block/corda_naval",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "pacoca:block/corda_naval",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "pacoca:block/corda_naval",
+      "y": 270
+    }
+  }
+}

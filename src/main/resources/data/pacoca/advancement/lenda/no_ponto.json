@@ -1,0 +1,28 @@
+{
+  "parent": "pacoca:lenda/amaldicoado",
+  "criteria": {
+    "feito": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "pacoca:salada_de_frutas"
+    },
+    "title": {
+      "translate": "advancements.pacoca.lenda.no_ponto.title"
+    },
+    "description": {
+      "translate": "advancements.pacoca.lenda.no_ponto.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "feito"
+    ]
+  ],
+  "rewards": {
+    "experience": 30
+  }
+}

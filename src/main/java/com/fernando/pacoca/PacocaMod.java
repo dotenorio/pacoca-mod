@@ -2,6 +2,10 @@ package com.fernando.pacoca;
 
 import java.util.function.Supplier;
 
+import com.fernando.pacoca.treino.ProvaHibrida;
+import com.fernando.pacoca.treino.RelogioEsportivo;
+import com.fernando.pacoca.treino.Treino;
+
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.resources.Identifier;
@@ -28,6 +32,11 @@ public class PacocaMod implements ModInitializer {
 		PesoDoJogador.initialize();
 		EfeitosDoPeso.initialize();
 		SaudeDoJogador.initialize();
+		Treino.initialize();
+		RelogioEsportivo.initialize();
+		ProvaHibrida.initialize();
+		VidaNova.initialize();
+		ComandosDaMaldicao.initialize();
 		LOGGER.info("Paçoca carregada! Bom apetite.");
 	}
 

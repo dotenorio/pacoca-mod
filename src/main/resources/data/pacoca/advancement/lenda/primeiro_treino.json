@@ -1,0 +1,28 @@
+{
+  "parent": "pacoca:lenda/amaldicoado",
+  "criteria": {
+    "feito": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "pacoca:halteres"
+    },
+    "title": {
+      "translate": "advancements.pacoca.lenda.primeiro_treino.title"
+    },
+    "description": {
+      "translate": "advancements.pacoca.lenda.primeiro_treino.description"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "feito"
+    ]
+  ],
+  "rewards": {
+    "experience": 10
+  }
+}

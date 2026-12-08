@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:cooked_chicken",
+    "minecraft:baked_potato",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "pacoca:frango_com_batata_doce",
+    "count": 1
+  }
+}

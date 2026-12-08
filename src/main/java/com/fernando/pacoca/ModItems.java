@@ -3,6 +3,9 @@ package com.fernando.pacoca;
 import java.util.Map;
 import java.util.function.Function;
 
+import com.fernando.pacoca.treino.AparelhoItem;
+import com.fernando.pacoca.treino.Aparelhos;
+
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
@@ -168,6 +171,64 @@ public final class ModItems {
 							new AttributeModifier(PacocaMod.id("tenis_de_corrida"), 0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
 							EquipmentSlotGroup.FEET)));
 
+	// ---------- Mais comida fit (liberada com o título Ativo) ----------
+	public static final Item ACAI = register(
+			"acai",
+			Item::new,
+			new Item.Properties().stacksTo(1)
+					.food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6f).build())
+					.usingConvertsTo(Items.BOWL));
+
+	public static final Item FRANGO_COM_BATATA_DOCE = register(
+			"frango_com_batata_doce",
+			Item::new,
+			new Item.Properties().stacksTo(1)
+					.food(new FoodProperties.Builder().nutrition(8).saturationModifier(1.0f).build())
+					.usingConvertsTo(Items.BOWL));
+
+	// A vitamina vem num copo (garrafa de vidro) e é bebida, não mordida: Consumables.defaultDrink().
+	public static final Item VITAMINA = register(
+			"vitamina",
+			Item::new,
+			new Item.Properties().stacksTo(16)
+					.food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6f).build(), Consumables.defaultDrink().build())
+					.usingConvertsTo(Items.GLASS_BOTTLE));
+
+	// ---------- Academia e Treino Funcional (passo 7) ----------
+	// Os aparelhos de mão: botão direito = uma repetição (veja treino.AparelhoItem).
+	public static final Item HALTERES = register(
+			"halteres",
+			props -> new AparelhoItem(props, Aparelhos.HALTERES),
+			new Item.Properties().stacksTo(1));
+
+	public static final Item KETTLEBELL = register(
+			"kettlebell",
+			props -> new AparelhoItem(props, Aparelhos.KETTLEBELL),
+			new Item.Properties().stacksTo(1));
+
+	// Os acessórios não fazem nada sozinhos: o Treino olha se o jogador está com eles.
+	/** Na outra mão (Shift+F ou arrastando para o escudo): o treino gasta metade da fome. */
+	public static final Item GARRAFINHA = register("garrafinha", Item::new, new Item.Properties().stacksTo(1));
+	/** Em qualquer lugar do inventário: a academia rende 25% a mais. */
+	public static final Item LUVAS_DE_TREINO = register("luvas_de_treino", Item::new, new Item.Properties().stacksTo(1));
+	/** Em qualquer lugar do inventário: mostra batimentos, peso e saúde no canto da tela. */
+	public static final Item RELOGIO_ESPORTIVO = register("relogio_esportivo", Item::new, new Item.Properties().stacksTo(1));
+
+	/** Cinto de Levantar: veste nas calças. O Treino Funcional rende 25% a mais. */
+	private static final ArmorMaterial CINTO_MATERIAL = new ArmorMaterial(
+			15,
+			Map.of(ArmorType.BOOTS, 1, ArmorType.LEGGINGS, 2, ArmorType.CHESTPLATE, 3, ArmorType.HELMET, 1, ArmorType.BODY, 3),
+			15,
+			SoundEvents.ARMOR_EQUIP_LEATHER,
+			0f, 0f,
+			ItemTags.REPAIRS_LEATHER_ARMOR,
+			ResourceKey.create(EquipmentAssets.ROOT_ID, PacocaMod.id("cinto_de_levantar")));
+
+	public static final Item CINTO_DE_LEVANTAR = register(
+			"cinto_de_levantar",
+			Item::new,
+			new Item.Properties().humanoidArmor(CINTO_MATERIAL, ArmorType.LEGGINGS));
+
 	public static final ReceitaDaVovoItem RECEITA_DA_VOVO = register(
 			"receita_da_vovo",
 			ReceitaDaVovoItem::new,
@@ -200,8 +261,22 @@ public final class ModItems {
 					output.accept(PACOCA_FIT);
 					output.accept(SALADA_DE_FRUTAS);
 					output.accept(TAPIOCA);
+					output.accept(ACAI);
+					output.accept(FRANGO_COM_BATATA_DOCE);
+					output.accept(VITAMINA);
 				});
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT)
-				.register(output -> output.accept(TENIS_DE_CORRIDA));
+				.register(output -> {
+					output.accept(TENIS_DE_CORRIDA);
+					output.accept(CINTO_DE_LEVANTAR);
+				});
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
+				.register(output -> {
+					output.accept(HALTERES);
+					output.accept(KETTLEBELL);
+					output.accept(GARRAFINHA);
+					output.accept(LUVAS_DE_TREINO);
+					output.accept(RELOGIO_ESPORTIVO);
+				});
 	}
 }

@@ -98,6 +98,16 @@ public final class PesoDoJogador {
 	 */
 	private static final AttachmentType<Exercicio> EXERCICIO = AttachmentRegistry.create(PacocaMod.id("exercicio"));
 
+	/**
+	 * Conquista "Maratonista" (42 km). A estatística de corrida não conta a esteira (lá o jogador não sai
+	 * do lugar), então guardamos à parte quantos cm ele "correu" nela.
+	 */
+	private static final AttachmentType<Integer> CM_NA_ESTEIRA = AttachmentRegistry.create(PacocaMod.id("cm_na_esteira"),
+			builder -> builder.persistent(Codec.INT).copyOnDeath());
+	private static final int CM_DA_MARATONA = 42_000 * 100; // o "_" no número é só para ler melhor, como em JS
+	/** Quantos cm um tick de corrida na esteira vale (0,28 bloco). */
+	private static final int CM_POR_TICK_NA_ESTEIRA = 28;
+
 	public static void initialize() {
 		// Roda no fim de cada tick do servidor (20 vezes por segundo).
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
@@ -129,6 +139,7 @@ public final class PesoDoJogador {
 		Double ganho = PESO_DOS_DOCES.get(comida.getItem()); // Double (com D maiúsculo) pode ser null, como number | undefined
 		if (ganho != null) {
 			somar(player, ganho);
+			Conquistas.dar(player, "amaldicoado"); // o primeiro doce com a maldição
 		}
 	}
 
@@ -164,6 +175,12 @@ public final class PesoDoJogador {
 				+ (nadados - antes.cmNadados()) * QUEIMA_POR_CM_NADADO
 				+ (pulos - antes.pulos()) * QUEIMA_POR_PULO;
 		double treinoAcumulado = antes.treinoAcumulado() + treino;
+		if (treino > 0) {
+			player.setAttached(CM_NA_ESTEIRA, player.getAttachedOrElse(CM_NA_ESTEIRA, 0) + CM_POR_TICK_NA_ESTEIRA);
+		}
+		if (player.tickCount % 100 == 0 && corridos + player.getAttachedOrElse(CM_NA_ESTEIRA, 0) >= CM_DA_MARATONA) {
+			Conquistas.dar(player, "maratonista");
+		}
 
 		// Sem a maldição seguimos anotando os contadores (para não descontar tudo de uma vez quando ela
 		// for ligada), mas jogamos fora o que foi queimado.
