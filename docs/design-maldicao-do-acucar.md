@@ -70,6 +70,8 @@ Quatro estilos, cada um com seus blocos/máquinas:
 
 ### Academia (musculação)
 - **Banco de Supino**, **Barra Fixa**, **Bicicleta Ergométrica**, **Halteres**.
+- **Rack de Agachamento**: segure Shift (agachar) no rack para fazer as repetições; é a máquina
+  que mais queima peso na academia.
 - Clique direito para usar; cada máquina tem uma animação curta e queima peso.
 
 ### Treino Funcional (estilo CrossFit)
@@ -118,6 +120,7 @@ algumas por dia (a maldição ainda puxa para o doce).
 
 - Amaldiçoado: comer o primeiro doce com a maldição ativa
 - Primeiro Treino: usar uma máquina de academia
+- Dia de Perna: fazer 100 agachamentos no rack
 - No Ponto: ficar 1 dia inteiro no peso ideal
 - Maratonista: correr 42 km
 - Funcional: completar um Treino Funcional
