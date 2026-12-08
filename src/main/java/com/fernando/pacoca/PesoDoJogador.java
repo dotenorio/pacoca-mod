@@ -86,10 +86,10 @@ public final class PesoDoJogador {
 
 	/**
 	 * O que o servidor lembra entre um tick e outro: os contadores da última vez que olhamos
-	 * e o que já foi queimado mas ainda não aplicado. "record" é uma classe só de dados, imutável,
-	 * parecida com um type { readonly ... } do TS.
+	 * e o que já foi queimado mas ainda não aplicado (no total, e a parte que foi treino).
+	 * "record" é uma classe só de dados, imutável, parecida com um type { readonly ... } do TS.
 	 */
-	private record Exercicio(int cmCorridos, int cmNadados, int pulos, double queimaAcumulada) {
+	private record Exercicio(int cmCorridos, int cmNadados, int pulos, double queimaAcumulada, double treinoAcumulado) {
 	}
 
 	/**
@@ -145,33 +145,38 @@ public final class PesoDoJogador {
 		Exercicio antes = player.getAttached(EXERCICIO);
 		if (antes == null) {
 			// Primeira vez desde que entrou: só anota os números de agora.
-			player.setAttached(EXERCICIO, new Exercicio(corridos, nadados, pulos, 0));
+			player.setAttached(EXERCICIO, new Exercicio(corridos, nadados, pulos, 0, 0));
 			return;
 		}
 
 		double corrida = (corridos - antes.cmCorridos()) * QUEIMA_POR_CM_CORRIDO;
-		if (player.isSprinting() && EsteiraBlock.estaNaEsteira(player)) {
-			corrida += QUEIMA_POR_TICK_NA_ESTEIRA;
-		}
+		// "Treino" é o exercício feito numa máquina. Além de queimar peso, ele dá saúde.
+		double treino = player.isSprinting() && EsteiraBlock.estaNaEsteira(player) ? QUEIMA_POR_TICK_NA_ESTEIRA : 0;
 		// getItemBySlot(FEET) = o que está nos pés. "is" compara com um item, como um ===.
 		if (player.getItemBySlot(EquipmentSlot.FEET).is(ModItems.TENIS_DE_CORRIDA)) {
 			corrida *= BONUS_DO_TENIS;
+			treino *= BONUS_DO_TENIS;
 		}
 
 		double queima = antes.queimaAcumulada()
 				+ corrida
+				+ treino
 				+ (nadados - antes.cmNadados()) * QUEIMA_POR_CM_NADADO
 				+ (pulos - antes.pulos()) * QUEIMA_POR_PULO;
+		double treinoAcumulado = antes.treinoAcumulado() + treino;
 
 		// Sem a maldição seguimos anotando os contadores (para não descontar tudo de uma vez quando ela
 		// for ligada), mas jogamos fora o que foi queimado.
 		if (!Maldicao.estaAmaldicoado(player)) {
 			queima = 0;
+			treinoAcumulado = 0;
 		}
 		if (queima >= QUEIMA_MINIMA_PARA_APLICAR) {
 			somar(player, -queima);
+			SaudeDoJogador.treinou(player, treinoAcumulado);
 			queima = 0;
+			treinoAcumulado = 0;
 		}
-		player.setAttached(EXERCICIO, new Exercicio(corridos, nadados, pulos, queima));
+		player.setAttached(EXERCICIO, new Exercicio(corridos, nadados, pulos, queima, treinoAcumulado));
 	}
 }

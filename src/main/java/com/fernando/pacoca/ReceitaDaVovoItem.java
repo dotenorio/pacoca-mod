@@ -22,6 +22,9 @@ import net.minecraft.world.level.Level;
 public class ReceitaDaVovoItem extends Item {
 	private static final int LINHAS = 4;
 
+	/** As receitas fit que aparecem com o título Iniciante (chaves item.pacoca.receita_da_vovo.fit.<nome>). */
+	private static final String[] RECEITAS_FIT_INICIANTE = {"pacoca_fit", "salada_de_frutas", "tapioca"};
+
 	// Referência ao diálogo data/pacoca/dialog/lenda/capitulo_2.json (diálogos ficam num "registro" como itens e blocos)
 	private static final ResourceKey<Dialog> CAPITULO = ResourceKey.create(Registries.DIALOG, PacocaMod.id("lenda/capitulo_2"));
 
@@ -48,6 +51,22 @@ public class ReceitaDaVovoItem extends Item {
 		for (int i = 1; i <= LINHAS; i++) {
 			tooltip.accept(Component.translatable("item.pacoca.receita_da_vovo.tooltip." + i)
 					.withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+		}
+
+		// Maldição do Açúcar: as receitas fit vão aparecendo no caderno conforme a saúde sobe.
+		// O tooltip é montado no cliente, que sabe a saúde porque o servidor manda (SaudeDoJogador).
+		// Minecraft.getInstance() não pode ser usado aqui (esta classe também roda no servidor), então
+		// pegamos o jogador pelo PacocaMod, que só o cliente preenche.
+		Player leitor = PacocaMod.jogadorDoCliente();
+		if (leitor != null) {
+			if (SaudeDoJogador.liberou(leitor, TituloDeSaude.INICIANTE)) {
+				tooltip.accept(Component.translatable("item.pacoca.receita_da_vovo.fit.titulo").withStyle(ChatFormatting.GREEN));
+				for (String receita : RECEITAS_FIT_INICIANTE) {
+					tooltip.accept(Component.translatable("item.pacoca.receita_da_vovo.fit." + receita).withStyle(ChatFormatting.DARK_GREEN));
+				}
+			} else if (Maldicao.estaAmaldicoado(leitor)) {
+				tooltip.accept(Component.translatable("item.pacoca.receita_da_vovo.fit.trancado").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+			}
 		}
 		tooltip.accept(Component.translatable("item.pacoca.receita_da_vovo.usar").withStyle(ChatFormatting.YELLOW));
 	}

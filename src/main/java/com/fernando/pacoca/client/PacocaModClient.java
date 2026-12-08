@@ -1,6 +1,9 @@
 package com.fernando.pacoca.client;
 
+import com.fernando.pacoca.PacocaMod;
+
 import net.fabricmc.api.ClientModInitializer;
+import net.minecraft.client.Minecraft;
 
 /**
  * Ponto de entrada do lado do CLIENTE (a tela do jogador).
@@ -12,6 +15,8 @@ import net.fabricmc.api.ClientModInitializer;
 public class PacocaModClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		PacocaMod.definirJogadorDoCliente(() -> Minecraft.getInstance().player);
 		BarraDePeso.initialize();
+		BarraDeSaude.initialize();
 	}
 }

@@ -2,6 +2,7 @@ package com.fernando.pacoca.test;
 
 import com.fernando.pacoca.ModItems;
 import com.fernando.pacoca.PesoDoJogador;
+import com.fernando.pacoca.SaudeDoJogador;
 
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -41,6 +42,13 @@ public class EsteiraTeste implements FabricClientGameTest {
 			System.out.println("[EsteiraTeste] queimou sem tênis: " + semTenis);
 			if (semTenis < 0.5) {
 				throw new AssertionError("Correr 5 s na esteira devia queimar pelo menos 0,5 de peso, queimou " + semTenis);
+			}
+
+			// Treinar na esteira também dá saúde (0,5% para cada 1 de peso queimado nela).
+			double saude = server.computeOnServer(s -> SaudeDoJogador.get(jogador(s)));
+			System.out.println("[EsteiraTeste] saúde depois do treino: " + saude);
+			if (saude < 0.2) {
+				throw new AssertionError("Treinar na esteira devia dar saúde, deu " + saude);
 			}
 
 			// Rodada 2: de tênis.

@@ -76,18 +76,22 @@ public final class Maldicao {
 	}
 
 	/**
-	 * Pode comer isto? Sem maldição, tudo. Com maldição, só doce. O que não é comida
-	 * (poção, leite...) continua liberado: a maldição é com a comida.
+	 * Pode comer isto? Sem maldição, tudo. Com maldição: doce sempre, comida fit só algumas por dia,
+	 * e o resto não. O que não é comida (poção, leite...) continua liberado: a maldição é com a comida.
 	 */
 	public static boolean podeComer(Player player, ItemStack stack) {
-		return !estaAmaldicoado(player) || stack.is(DOCES) || !stack.has(DataComponents.FOOD);
+		if (!estaAmaldicoado(player) || stack.is(DOCES) || !stack.has(DataComponents.FOOD)) {
+			return true;
+		}
+		return ComidaFit.eComidaFit(stack) && ComidaFit.podeComerHoje(player);
 	}
 
 	/** Chamado pelo ConsumableMixin quando o jogador tenta comer algo que a maldição não deixa. */
-	public static void recusouComida(Player player) {
+	public static void recusouComida(Player player, ItemStack stack) {
 		// Só o servidor avisa; o cliente também cancela a mordida, mas ficaria com a mensagem repetida.
 		if (player instanceof ServerPlayer serverPlayer) {
-			serverPlayer.sendOverlayMessage(Component.translatable("pacoca.maldicao.so_doces").withStyle(ChatFormatting.LIGHT_PURPLE));
+			String chave = ComidaFit.eComidaFit(stack) ? "pacoca.maldicao.chega_de_fit" : "pacoca.maldicao.so_doces";
+			serverPlayer.sendOverlayMessage(Component.translatable(chave, ComidaFit.POR_DIA).withStyle(ChatFormatting.LIGHT_PURPLE));
 		}
 	}
 }

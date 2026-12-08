@@ -1,6 +1,6 @@
 # A Maldição do Açúcar — documento de design
 
-Rascunho da próxima grande parte do mod. Nada disso está implementado ainda.
+A próxima grande parte do mod. Os passos 1 a 6 da "Ordem de implementação" (no fim) já estão no jogo.
 
 ## A ideia em uma frase
 

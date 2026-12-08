@@ -22,6 +22,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
@@ -114,6 +115,31 @@ public final class ModItems {
 			Item::new,
 			new Item.Properties().food(BRIGADEIRO_FOOD, BRIGADEIRO_CONSUMABLE));
 
+	// ---------- Comida fit (Maldição do Açúcar, passo 6) ----------
+	// Matam a fome sem engordar e dão um pouco de saúde (isso fica no ComidaFit).
+	// Com a maldição, só dá para comer algumas por dia.
+
+	// Paçoca Fit: a paçoca sem açúcar. Alimenta como a paçoca, mas sacia mais e não dá o "pico" de Velocidade.
+	public static final Item PACOCA_FIT = register(
+			"pacoca_fit",
+			Item::new,
+			new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.6f).build()));
+
+	// Salada de Frutas: vem numa tigela, que volta para o inventário quando você termina (usingConvertsTo).
+	public static final Item SALADA_DE_FRUTAS = register(
+			"salada_de_frutas",
+			Item::new,
+			new Item.Properties()
+					.stacksTo(1)
+					.food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6f).build())
+					.usingConvertsTo(Items.BOWL));
+
+	// Tapioca: enche bem. Recheio de ovo.
+	public static final Item TAPIOCA = register(
+			"tapioca",
+			Item::new,
+			new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.8f).build()));
+
 	/**
 	 * Tênis de Corrida (Maldição do Açúcar, passo 5): uma bota que conta como armadura de couro
 	 * (1 de proteção), deixa 10% mais rápido e faz a corrida queimar 50% a mais de peso
@@ -171,6 +197,9 @@ public final class ModItems {
 					output.accept(PACOCA_DOURADA);
 					output.accept(PE_DE_MOLEQUE);
 					output.accept(BRIGADEIRO);
+					output.accept(PACOCA_FIT);
+					output.accept(SALADA_DE_FRUTAS);
+					output.accept(TAPIOCA);
 				});
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT)
 				.register(output -> output.accept(TENIS_DE_CORRIDA));

@@ -21,7 +21,8 @@ import net.minecraft.world.entity.player.Player;
  *   [██████████░░░░░░░░]  50
  *
  * A cor muda conforme a faixa de peso do documento de design, e duas marquinhas mostram
- * onde começa e termina o peso ideal (40 a 60).
+ * onde começa e termina o peso ideal (40 a 60). O desenho da barra em si (desenharBarra) também
+ * é usado pela BarraDeSaude.
  */
 public final class BarraDePeso {
 	private BarraDePeso() {
@@ -31,16 +32,16 @@ public final class BarraDePeso {
 
 	/** Mesma largura da barra de fome: 10 coxinhas de 8 px, encostadas (81 px). */
 	private static final int LARGURA_TOTAL = 81;
-	/** Espaço que sobra à direita para o número (cabe "100"). */
-	private static final int LARGURA_BARRA = 62;
+	/** Espaço que sobra à direita para o número (cabe "100%"). */
+	private static final int LARGURA_BARRA = 58;
 	private static final int ALTURA_BARRA = 5;
 	/** Cada linha de barras do HUD (corações, fome, ar...) ocupa 10 px de altura. */
-	private static final int ALTURA_DA_LINHA = 10;
+	static final int ALTURA_DA_LINHA = 10;
 
 	// Cores em hexadecimal no formato 0xAARRGGBB (AA = opacidade; FF = opaco). Igual a "#RRGGBB" no CSS, com alfa na frente.
 	private static final int COR_FUNDO = 0xFF2B2B2B;
 	private static final int COR_BORDA = 0xFF000000;
-	private static final int COR_MARCA_IDEAL = 0xFFFFFFFF;
+	private static final int COR_MARCA = 0xFFFFFFFF;
 	private static final int COR_TEXTO = 0xFFFFFFFF;
 
 	public static void initialize() {
@@ -49,7 +50,7 @@ public final class BarraDePeso {
 		// as bolhas de ar aparecem e a nossa barra sobe uma linha.
 		HudStatusBarHeightRegistry.addRight(ID, player -> aparece(player) ? ALTURA_DA_LINHA : 0);
 
-		// E registra o desenho, logo depois da barra de fome. O "(graphics, delta) -> ..." é uma arrow function.
+		// E registra o desenho, logo depois da barra de fome. "BarraDePeso::desenhar" passa o método como função.
 		HudElementRegistry.attachElementAfter(VanillaHudElements.FOOD_BAR, ID, BarraDePeso::desenhar);
 	}
 
@@ -57,41 +58,46 @@ public final class BarraDePeso {
 	 * Só aparece com a Maldição do Açúcar, e quando os corações e a fome aparecem
 	 * (não aparece no Criativo nem no Espectador).
 	 */
-	private static boolean aparece(Player player) {
+	static boolean aparece(Player player) {
 		Minecraft mc = Minecraft.getInstance();
 		return mc.gameMode != null && mc.gameMode.canHurtPlayer() && player == mc.player && Maldicao.estaAmaldicoado(player);
 	}
 
 	private static void desenhar(GuiGraphicsExtractor graphics, DeltaTracker delta) {
-		Minecraft mc = Minecraft.getInstance();
-		Player player = mc.player;
+		Player player = Minecraft.getInstance().player;
 		if (player == null || !aparece(player)) {
 			return;
 		}
-
 		double peso = PesoDoJogador.get(player);
+		desenharBarra(graphics, ID, true, peso / PesoDoJogador.MAXIMO, FaixaDePeso.de(peso).corDaBarra,
+				String.valueOf(Math.round(peso)), 40, 60);
+	}
 
-		// getHeight devolve a que altura (contando de baixo da tela) fica a nossa linha.
-		int topo = graphics.guiHeight() - HudStatusBarHeightRegistry.getHeight(ID);
-		int esquerda = graphics.guiWidth() / 2 + 91 - LARGURA_TOTAL; // a barra de fome termina em "meio + 91"
+	/**
+	 * Desenha uma barra na linha "id" de uma das pilhas: a da direita (fome) ou a da esquerda (corações).
+	 * "int... marcas" é um parâmetro que aceita quantos números você quiser, como (...marcas: number[]) no TS.
+	 */
+	static void desenharBarra(GuiGraphicsExtractor graphics, Identifier id, boolean naDireita, double fracao, int cor, String texto, int... marcas) {
+		// getHeight devolve a que altura (contando de baixo da tela) fica esta linha.
+		int topo = graphics.guiHeight() - HudStatusBarHeightRegistry.getHeight(id);
+		// A barra de fome termina em "meio + 91"; a de corações começa em "meio - 91".
+		int esquerda = naDireita ? graphics.guiWidth() / 2 + 91 - LARGURA_TOTAL : graphics.guiWidth() / 2 - 91;
 		int y = topo + 2; // centraliza os 5 px da barra na linha de 9 px
 
 		// fill(x1, y1, x2, y2, cor) pinta um retângulo. x2/y2 NÃO entram (como slice(início, fim) no JS).
 		graphics.fill(esquerda - 1, y - 1, esquerda + LARGURA_BARRA + 1, y + ALTURA_BARRA + 1, COR_BORDA);
 		graphics.fill(esquerda, y, esquerda + LARGURA_BARRA, y + ALTURA_BARRA, COR_FUNDO);
+		int cheio = (int) Math.round(LARGURA_BARRA * Math.clamp(fracao, 0, 1));
+		graphics.fill(esquerda, y, esquerda + cheio, y + ALTURA_BARRA, cor);
 
-		int cheio = (int) Math.round(LARGURA_BARRA * peso / PesoDoJogador.MAXIMO);
-		graphics.fill(esquerda, y, esquerda + cheio, y + ALTURA_BARRA, FaixaDePeso.de(peso).corDaBarra);
-
-		// Marquinhas do peso ideal (40 e 60): um pixel mais alto que a barra, em cima e embaixo.
-		for (int marca : new int[] {40, 60}) {
+		// Marquinhas: um pixel mais alto que a barra, em cima e embaixo.
+		for (int marca : marcas) {
 			int x = esquerda + LARGURA_BARRA * marca / 100;
-			graphics.fill(x, y - 1, x + 1, y + ALTURA_BARRA + 1, COR_MARCA_IDEAL);
+			graphics.fill(x, y - 1, x + 1, y + ALTURA_BARRA + 1, COR_MARCA);
 		}
 
-		// O número, encostado à direita. O "true" no fim desenha com sombra, como os números do HUD.
-		Font font = mc.font;
-		String texto = String.valueOf((int) Math.round(peso));
+		// O texto, encostado à direita. O "true" no fim desenha com sombra, como os números do HUD.
+		Font font = Minecraft.getInstance().font;
 		graphics.text(font, texto, esquerda + LARGURA_TOTAL - font.width(texto), topo + 1, COR_TEXTO, true);
 	}
 }

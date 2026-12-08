@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:apple",
+    "minecraft:sweet_berries",
+    "minecraft:melon_slice",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "pacoca:salada_de_frutas",
+    "count": 1
+  }
+}

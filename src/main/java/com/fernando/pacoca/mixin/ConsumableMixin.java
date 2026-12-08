@@ -5,6 +5,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import com.fernando.pacoca.ComidaFit;
 import com.fernando.pacoca.Maldicao;
 import com.fernando.pacoca.PesoDoJogador;
 
@@ -34,7 +35,7 @@ public abstract class ConsumableMixin {
 	@Inject(method = "startConsuming", at = @At("HEAD"), cancellable = true)
 	private void pacoca$soDoces(LivingEntity entity, ItemStack stack, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
 		if (entity instanceof Player player && !Maldicao.podeComer(player, stack)) {
-			Maldicao.recusouComida(player);
+			Maldicao.recusouComida(player, stack);
 			cir.setReturnValue(InteractionResult.FAIL);
 		}
 	}
@@ -45,6 +46,7 @@ public abstract class ConsumableMixin {
 	private void pacoca$contarPeso(Level level, LivingEntity entity, ItemStack stack, CallbackInfoReturnable<ItemStack> cir) {
 		if (!level.isClientSide() && entity instanceof ServerPlayer player) {
 			PesoDoJogador.comeu(player, stack);
+			ComidaFit.comeu(player, stack);
 		}
 	}
 }
