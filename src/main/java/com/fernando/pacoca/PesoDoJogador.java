@@ -1,0 +1,151 @@
+package com.fernando.pacoca;
+
+import java.util.Map;
+
+import com.mojang.serialization.Codec;
+
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.ServerStatsCounter;
+import net.minecraft.stats.Stats;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+
+/**
+ * O peso do jogador (passo 2 da Maldição do Açúcar): um número de 0 a 100.
+ * Doce faz subir; correr, nadar e pular fazem descer.
+ *
+ * Onde o número mora: num "attachment" do Fabric. É um jeito de pendurar um dado nosso em qualquer
+ * entidade, como se a classe Player ganhasse um campo novo, sem precisar mexer nela com mixin.
+ * Pense num WeakMap<Player, number> do TypeScript, só que o Fabric também salva no disco e manda
+ * para o cliente por nós.
+ */
+public final class PesoDoJogador {
+	private PesoDoJogador() {
+	}
+
+	public static final double MINIMO = 0;
+	public static final double MAXIMO = 100;
+	/** Todo jogador começa no meio do peso ideal (40 a 60). */
+	public static final double INICIAL = 50;
+
+	/**
+	 * O peso em si. "double" e não "int" porque o exercício tira pedacinhos (0,025 por pulo, por exemplo).
+	 * Na tela mostramos arredondado.
+	 */
+	public static final AttachmentType<Double> PESO = AttachmentRegistry.create(PacocaMod.id("peso"), builder -> builder
+			.initializer(() -> INICIAL)
+			.persistent(Codec.DOUBLE)                                       // salva no arquivo do jogador
+			.copyOnDeath()                                                  // morrer não emagrece ninguém
+			.syncWith(ByteBufCodecs.DOUBLE, AttachmentSyncPredicate.targetOnly())); // só o próprio jogador recebe
+
+	/**
+	 * Quanto cada doce engorda. Map.of(...) é como um objeto literal { chave: valor } do TS, só que imutável.
+	 * Item que não está aqui não muda o peso.
+	 */
+	private static final Map<Item, Double> PESO_DOS_DOCES = Map.of(
+			ModItems.BRIGADEIRO, 2.0,
+			ModItems.PACOCA, 3.0,
+			ModItems.PACOCA_PICANTE, 3.0,
+			ModItems.PE_DE_MOLEQUE, 4.0,
+			ModItems.PACOCA_DOURADA, 6.0,
+			Items.COOKIE, 2.0,
+			Items.HONEY_BOTTLE, 3.0,
+			Items.PUMPKIN_PIE, 4.0);
+
+	// Quanto o exercício queima. As estatísticas do jogo contam distância em centímetros.
+	/** Correr: 1 de peso a cada 40 blocos. */
+	private static final double QUEIMA_POR_CM_CORRIDO = 1.0 / (40 * 100);
+	/** Nadar (estilo crawl, com Ctrl na água): 1 de peso a cada 25 blocos. */
+	private static final double QUEIMA_POR_CM_NADADO = 1.0 / (25 * 100);
+	/** Pular: 40 pulos = 1 de peso. */
+	private static final double QUEIMA_POR_PULO = 1.0 / 40;
+
+	/**
+	 * Para não mandar um pacote para o cliente a cada tick de corrida, juntamos o que foi queimado
+	 * e só aplicamos quando passar deste valor.
+	 */
+	private static final double QUEIMA_MINIMA_PARA_APLICAR = 0.1;
+
+	/**
+	 * O que o servidor lembra entre um tick e outro: os contadores da última vez que olhamos
+	 * e o que já foi queimado mas ainda não aplicado. "record" é uma classe só de dados, imutável,
+	 * parecida com um type { readonly ... } do TS.
+	 */
+	private record Exercicio(int cmCorridos, int cmNadados, int pulos, double queimaAcumulada) {
+	}
+
+	/**
+	 * Attachment sem persistent() e sem syncWith(): fica só na memória do servidor e some quando o
+	 * jogador sai. Na próxima entrada começamos a contar de novo a partir dos números daquele momento.
+	 */
+	private static final AttachmentType<Exercicio> EXERCICIO = AttachmentRegistry.create(PacocaMod.id("exercicio"));
+
+	public static void initialize() {
+		// Roda no fim de cada tick do servidor (20 vezes por segundo).
+		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+				contarExercicio(player);
+			}
+		});
+	}
+
+	/** Lê o peso. Funciona dos dois lados: no cliente é a cópia que o servidor mandou. */
+	public static double get(Player player) {
+		return player.getAttachedOrElse(PESO, INICIAL);
+	}
+
+	/** Muda o peso (só no servidor), sempre preso entre 0 e 100. O Fabric avisa o cliente sozinho. */
+	public static void set(ServerPlayer player, double peso) {
+		player.setAttached(PESO, Mth.clamp(peso, MINIMO, MAXIMO));
+	}
+
+	public static void somar(ServerPlayer player, double quanto) {
+		set(player, get(player) + quanto);
+	}
+
+	/** Chamado pelo ConsumableMixin quando o jogador termina de comer ou beber algo. */
+	public static void comeu(ServerPlayer player, ItemStack comida) {
+		Double ganho = PESO_DOS_DOCES.get(comida.getItem()); // Double (com D maiúsculo) pode ser null, como number | undefined
+		if (ganho != null) {
+			somar(player, ganho);
+		}
+	}
+
+	/**
+	 * Em vez de ficar adivinhando se o jogador está correndo, usamos as estatísticas que o próprio jogo
+	 * já conta (as da tela Estatísticas). A cada tick vemos quanto cada contador andou desde o tick anterior.
+	 */
+	private static void contarExercicio(ServerPlayer player) {
+		ServerStatsCounter stats = player.getStats();
+		int corridos = stats.getValue(Stats.CUSTOM.get(Stats.SPRINT_ONE_CM));
+		int nadados = stats.getValue(Stats.CUSTOM.get(Stats.SWIM_ONE_CM));
+		int pulos = stats.getValue(Stats.CUSTOM.get(Stats.JUMP));
+
+		Exercicio antes = player.getAttached(EXERCICIO);
+		if (antes == null) {
+			// Primeira vez desde que entrou: só anota os números de agora.
+			player.setAttached(EXERCICIO, new Exercicio(corridos, nadados, pulos, 0));
+			return;
+		}
+
+		double queima = antes.queimaAcumulada()
+				+ (corridos - antes.cmCorridos()) * QUEIMA_POR_CM_CORRIDO
+				+ (nadados - antes.cmNadados()) * QUEIMA_POR_CM_NADADO
+				+ (pulos - antes.pulos()) * QUEIMA_POR_PULO;
+
+		if (queima >= QUEIMA_MINIMA_PARA_APLICAR) {
+			somar(player, -queima);
+			queima = 0;
+		}
+		player.setAttached(EXERCICIO, new Exercicio(corridos, nadados, pulos, queima));
+	}
+}
