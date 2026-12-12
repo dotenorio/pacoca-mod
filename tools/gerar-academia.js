@@ -36,17 +36,40 @@ encode(A + 'textures/block/faixa_chegada.png', 16, 16, tex(16, 16, (x, y) => {
   return (Math.floor(x / 2) + Math.floor((y - 2) / 2)) % 2 === 0 ? mix([20, 20, 20], [20, 20, 20], 0) : mix([245, 245, 245], [245, 245, 245], 0);
 }));
 
+// Caixa de Salto: compensado claro, com as camadas aparecendo nas quinas e o furo de pegar na lateral.
+// A caixa tem 12 de altura: a lateral usa as linhas 4..15 da textura. Usa um sorteio próprio (semente fixa)
+// para não mudar o ruído das outras texturas.
+{
+  let s2 = 7; const r2 = () => (s2 = (s2 * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+  const madeiraClara = (x, y) => mix([214, 186, 138], [196, 166, 116], (Math.sin(y * 1.7 + x * 0.25) + 1) / 2 * 0.5 + r2() * 0.25);
+  const camada = (i) => (i % 2 ? [150, 118, 72, 255] : [228, 204, 160, 255]);
+  encode(A + 'textures/block/caixa_de_salto_lado.png', 16, 16, tex(16, 16, (x, y) => {
+    if (x === 0 || x === 15) return camada(y);
+    if (y === 4 || y === 15) return [168, 136, 88, 255];
+    if (y >= 7 && y <= 8 && x >= 5 && x <= 10) return y === 7 ? [40, 30, 22, 255] : [70, 52, 36, 255]; // furo de pegar
+    if ((y === 6 || y === 9) && x >= 5 && x <= 10) return [176, 146, 98, 255];
+    return madeiraClara(x, y);
+  }));
+  encode(A + 'textures/block/caixa_de_salto_topo.png', 16, 16, tex(16, 16, (x, y) => {
+    if (x === 0 || x === 15 || y === 0 || y === 15) return camada(x + y);
+    return madeiraClara(x, y);
+  }));
+}
+
 // ---------- Modelos ----------
 const T = {
   metal: 'pacoca:block/esteira_metal', preto: 'minecraft:block/black_concrete', ferro: 'minecraft:block/iron_block',
   estofado: 'pacoca:block/estofado', madeira: 'minecraft:block/spruce_planks', corda: 'pacoca:block/corda',
-  borracha: 'pacoca:block/borracha', faixa: 'pacoca:block/faixa_chegada', vermelho: 'minecraft:block/red_concrete',
+  borracha: 'pacoca:block/borracha', caixa_lado: 'pacoca:block/caixa_de_salto_lado',
+  caixa_topo: 'pacoca:block/caixa_de_salto_topo', faixa: 'pacoca:block/faixa_chegada', vermelho: 'minecraft:block/red_concrete',
 };
 // A faixa de chegada fica acima de 1 bloco de altura; sem "uv" o jogo calcularia a parte da textura pela
 // posição e cairia fora da imagem. Com uv [0, 0, 16, 16] a face usa a textura inteira.
 const todas = (t, extra = {}) => Object.fromEntries(['north', 'south', 'east', 'west', 'up', 'down'].map(f => {
   const textura = extra[f] || t;
-  return [f, textura === 'faixa' ? { texture: '#faixa', uv: [0, 0, 16, 16] } : { texture: '#' + textura }];
+  if (textura === 'faixa' || textura === 'caixa_topo') return [f, { texture: '#' + textura, uv: [0, 0, 16, 16] }];
+  if (textura === 'caixa_lado') return [f, { texture: '#caixa_lado', uv: [0, 4, 16, 16] }]; // a lateral inteira, com as quinas
+  return [f, { texture: '#' + textura }];
 }));
 const caixa = (de, ate, t, extra) => ({ from: de, to: ate, faces: todas(t, extra) });
 
@@ -86,7 +109,7 @@ const modelos = {
     caixa([-3, 22, 7.5], [19, 23, 8.5], 'ferro'),      // barra na altura do ombro
     caixa([-3, 18, 5], [-1, 27, 11], 'preto'), caixa([17, 18, 5], [19, 27, 11], 'preto'), // anilhas
   ],
-  caixa_de_salto: [caixa([1, 0, 1], [15, 12, 15], 'madeira')],
+  caixa_de_salto: [caixa([1, 0, 1], [15, 12, 15], 'caixa_lado', { up: 'caixa_topo', down: 'caixa_topo' })],
   corda_naval: [
     caixa([5, 0, 12], [11, 8, 16], 'metal'),                               // âncora
     caixa([4, 0, 8], [6, 2, 12], 'corda'), caixa([3, 0, 4], [5, 2, 8], 'corda'), caixa([4, 0, 1], [6, 2, 4], 'corda'),     // corda da esquerda (ondulada)
@@ -173,26 +196,24 @@ const itens = {
     '....KBBBBBBK',
     '.....KKKKKK',
   ], { K, C: [70, 70, 80], W: [240, 240, 240], B: [60, 140, 230], b: [150, 200, 250] }],
-  // Strap: dois straps na diagonal, um sobre o outro. A fita tem a mesma largura do começo ao fim:
-  // sobe da ponta de couro e dobra no alto, formando a alça (o de trás é mais escuro).
+  // Strap: na diagonal, com a fita da mesma largura do começo ao fim. Sobe da ponta de couro,
+  // passa pela costura e dobra no alto, formando a alça.
   strap: [[
     '',
-    '.....KKKKKK',
-    '....KTdTTtdK',
-    '...KTd..tdK',
-    '..KTd..tdKKKKKK',
-    '.KTd..tdKFeFFfeK',
-    'KTdTTtdKFe..feK',
-    'yTKKKKKFe..feK',
-    'TK...KFe..feK',
-    'K...KFeFFfeK',
+    '',
+    '.........KKKKKK',
+    '........KFeFFfeK',
+    '.......KFe..feK',
+    '......KFe..feK',
+    '.....KFe..feK',
+    '....KFeFFfeK',
     '...KxFKKKKK',
     '..KxFK',
     '.KFeK',
     'KpPK',
     'PpK',
     'KK',
-  ], { K: [12, 12, 14], F: [70, 70, 78], f: [100, 100, 110], e: [46, 46, 52], x: [170, 170, 178], P: [128, 130, 138], p: [168, 170, 178], T: [40, 40, 46], t: [58, 58, 66], d: [28, 28, 32], y: [110, 110, 118] }],
+  ], { K: [12, 12, 14], F: [70, 70, 78], f: [100, 100, 110], e: [46, 46, 52], x: [170, 170, 178], P: [128, 130, 138], p: [168, 170, 178] }],
   relogio_esportivo: [[
     '......KKKK',
     '......KSSK',

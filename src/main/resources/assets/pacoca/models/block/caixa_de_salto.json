@@ -1,8 +1,9 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "minecraft:block/spruce_planks",
-    "madeira": "minecraft:block/spruce_planks"
+    "particle": "pacoca:block/caixa_de_salto_lado",
+    "caixa_lado": "pacoca:block/caixa_de_salto_lado",
+    "caixa_topo": "pacoca:block/caixa_de_salto_topo"
   },
   "elements": [
     {
@@ -18,22 +19,58 @@
       ],
       "faces": {
         "north": {
-          "texture": "#madeira"
+          "texture": "#caixa_lado",
+          "uv": [
+            0,
+            4,
+            16,
+            16
+          ]
         },
         "south": {
-          "texture": "#madeira"
+          "texture": "#caixa_lado",
+          "uv": [
+            0,
+            4,
+            16,
+            16
+          ]
         },
         "east": {
-          "texture": "#madeira"
+          "texture": "#caixa_lado",
+          "uv": [
+            0,
+            4,
+            16,
+            16
+          ]
         },
         "west": {
-          "texture": "#madeira"
+          "texture": "#caixa_lado",
+          "uv": [
+            0,
+            4,
+            16,
+            16
+          ]
         },
         "up": {
-          "texture": "#madeira"
+          "texture": "#caixa_topo",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "down": {
-          "texture": "#madeira"
+          "texture": "#caixa_topo",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         }
       }
     }
