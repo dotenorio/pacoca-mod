@@ -32,6 +32,13 @@ fabricApi {
 	}
 }
 
+// Para atualizar os prints (tela em 1280x720, fica esticada): ./gradlew runClientGameTest -Pprints
+tasks.matching { it.name == "runClientGameTest" }.configureEach {
+	if (project.hasProperty("prints")) {
+		jvmArgs("-Dpacoca.prints=true")
+	}
+}
+
 dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"

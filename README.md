@@ -86,11 +86,12 @@ Abre um Minecraft já com o mod e o Fabric API carregados (o mundo de teste fica
 ## Tirar os prints de novo
 
 ```powershell
-.gradlew runClientGameTest
+.\gradlew runClientGameTest -Pprints
 ```
 
 Um teste automático (`src/gametest`) abre o jogo, monta as cenas com comandos e salva os prints em
-`build/run/clientGameTest/screenshots`. Se algo quebrar no mod, o teste falha.
+`build/run/clientGameTest/screenshots`. Se algo quebrar no mod, o teste falha. Com `-Pprints` a tela
+fica em 1280x720 (aparece esticada); sem ele, a janela fica normal e dá para assistir os testes.
 
 ## Gerar o `.jar`
 

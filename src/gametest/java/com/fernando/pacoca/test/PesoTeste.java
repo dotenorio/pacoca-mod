@@ -21,7 +21,7 @@ public class PesoTeste implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
-		context.getInput().resizeWindow(1280, 720);
+		Janela.ajustar(context);
 
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			TestServerContext server = world.getServer();

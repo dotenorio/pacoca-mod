@@ -28,8 +28,10 @@ public class PacocaMod implements ModInitializer {
 		ModItems.initialize();
 		ModBlocks.initialize();
 		ModVillagers.initialize();
+		OficioDeDoceiro.initialize();
 		MapaDaDoceria.initialize();
 		Maldicao.initialize();
+		ReceitasDaAcademia.initialize();
 		PesoDoJogador.initialize();
 		EfeitosDoPeso.initialize();
 		SaudeDoJogador.initialize();

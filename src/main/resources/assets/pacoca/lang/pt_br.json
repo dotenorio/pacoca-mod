@@ -141,5 +141,7 @@
   "advancements.pacoca.lenda.vida_nova.title": "Vida Nova",
   "advancements.pacoca.lenda.vida_nova.description": "Chegue a 100% de saúde e quebre a Maldição do Açúcar",
   "pacoca.comando.peso": "Peso agora: %s",
-  "pacoca.comando.saude": "Saúde agora: %s%%"
+  "pacoca.comando.saude": "Saúde agora: %s%%",
+  "pacoca.oficio_de_doceiro.liberado": "A Dona Benedita voltou a ensinar: aldeões desempregados agora podem virar Doceiros numa Panela de Doces.",
+  "pacoca.comando.academia": "Academia montada, da esquerda para a direita: %s. Os acessórios foram para o seu inventário. Para os aparelhos mexerem no peso, ligue a Maldição do Açúcar."
 }

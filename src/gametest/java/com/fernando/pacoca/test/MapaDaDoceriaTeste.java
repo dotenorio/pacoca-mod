@@ -17,7 +17,7 @@ public class MapaDaDoceriaTeste implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
-		context.getInput().resizeWindow(1280, 720);
+		Janela.ajustar(context);
 
 		// O mundo de teste padrão vem sem estruturas: ligamos para as vilas (e a Doceria) nascerem.
 		try (TestSingleplayerContext world = context.worldBuilder().adjustSettings(s -> s.setGenerateStructures(true)).create()) {

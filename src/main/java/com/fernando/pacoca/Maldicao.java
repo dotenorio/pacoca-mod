@@ -63,6 +63,9 @@ public final class Maldicao {
 				boolean amaldicoado = ligada && !VidaNova.curado(player);
 				if (estaAmaldicoado(player) != amaldicoado) {
 					player.setAttached(AMALDICOADO, amaldicoado);
+					if (amaldicoado) {
+						ReceitasDaAcademia.liberar(player); // a academia aparece no livro de receitas
+					}
 				}
 			}
 		});

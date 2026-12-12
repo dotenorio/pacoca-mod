@@ -6,7 +6,8 @@
     "ConsumableMixin",
     "CraftingMenuMixin",
     "LivingEntityMixin",
-    "VillagerMixin"
+    "VillagerMixin",
+    "VillagerProfessionMixin"
   ],
   "injectors": {
     "defaultRequire": 1

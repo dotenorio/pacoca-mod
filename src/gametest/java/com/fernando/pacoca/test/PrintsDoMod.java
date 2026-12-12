@@ -18,7 +18,7 @@ public class PrintsDoMod implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
-		context.getInput().resizeWindow(1280, 720);
+		Janela.ajustar(context);
 
 		// Jogo em português (o cliente de teste começa em inglês). Recarregar recursos mostra a tela
 		// de carregamento ("overlay"); esperamos ela sumir antes de continuar.

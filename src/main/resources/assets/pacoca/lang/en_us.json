@@ -141,5 +141,7 @@
   "advancements.pacoca.lenda.vida_nova.title": "New Life",
   "advancements.pacoca.lenda.vida_nova.description": "Reach 100% health and break the Sugar Curse",
   "pacoca.comando.peso": "Weight is now %s",
-  "pacoca.comando.saude": "Health is now %s%%"
+  "pacoca.comando.saude": "Health is now %s%%",
+  "pacoca.oficio_de_doceiro.liberado": "Dona Benedita is teaching again: unemployed villagers can now become Candy Makers at a Candy Pot.",
+  "pacoca.comando.academia": "Gym set up, from left to right: %s. The accessories went to your inventory. Turn on the Sugar Curse for the machines to change your weight."
 }

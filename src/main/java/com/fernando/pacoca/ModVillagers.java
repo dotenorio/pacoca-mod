@@ -23,8 +23,8 @@ import net.minecraft.world.item.trading.TradeSet;
  * 2. VillagerProfession: a profissão em si, que só aceita esse POI como local de trabalho.
  * 3. TradeSets: para cada nível (1 a 5), qual lista de trocas usar. As trocas ficam em JSON (data/pacoca/trade_set).
  *
- * Detalhe da lore: a panela NÃO entra na tag minecraft:acquirable_job_site. Por isso aldeões
- * desempregados ignoram a panela; só quem já nasceu Doceiro (a Dona Benedita, depois de curada) trabalha nela.
+ * Detalhe da lore: a panela NÃO entra na tag minecraft:acquirable_job_site. Até alguém curar a Dona Benedita,
+ * aldeões desempregados ignoram a panela; depois, o ofício volta e eles podem virar Doceiros (ver OficioDeDoceiro).
  */
 public final class ModVillagers {
 	private ModVillagers() {}
