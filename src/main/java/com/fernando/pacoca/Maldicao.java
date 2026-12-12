@@ -24,8 +24,8 @@ import net.minecraft.world.level.gamerules.GameRuleCategory;
  *
  * Com a maldição:
  *  - o jogador só consegue comer doces (itens da tag pacoca:doces);
- *  - o peso, a barra de peso e os efeitos das faixas passam a valer;
- *  - na primeira vez, o jogador ganha o Mapa da Doceria.
+ *  - o peso, a barra de peso e os efeitos das faixas passam a valer.
+ * O Mapa da Doceria não depende dela: todo jogador novo ganha um (ver MapaDaDoceria).
  * Sem ela, o mod continua como antes: paçocas, Doceria e Dona Benedita.
  */
 public final class Maldicao {
@@ -63,10 +63,6 @@ public final class Maldicao {
 				boolean amaldicoado = ligada && !VidaNova.curado(player);
 				if (estaAmaldicoado(player) != amaldicoado) {
 					player.setAttached(AMALDICOADO, amaldicoado);
-					if (amaldicoado) {
-						// Acabou de ser amaldiçoado (entrou no mundo com a regra ligada, ou alguém ligou a regra).
-						MapaDaDoceria.darMapaSeForNovo(player);
-					}
 				}
 			}
 		});

@@ -22,8 +22,7 @@ public class MapaDaDoceriaTeste implements FabricClientGameTest {
 		// O mundo de teste padrão vem sem estruturas: ligamos para as vilas (e a Doceria) nascerem.
 		try (TestSingleplayerContext world = context.worldBuilder().adjustSettings(s -> s.setGenerateStructures(true)).create()) {
 			TestServerContext server = world.getServer();
-			// O mapa é o presente da maldição: ligamos a regra e ele chega no tick seguinte.
-			server.runCommand("gamerule pacoca:maldicao_do_acucar true");
+			// O mapa chega na entrada no mundo, sem precisar ligar a Maldição do Açúcar.
 
 			// Espera até 10 s pelo mapa.
 			server.waitFor(s -> temMapa(s.getPlayerList().getPlayers().getFirst()), 200);

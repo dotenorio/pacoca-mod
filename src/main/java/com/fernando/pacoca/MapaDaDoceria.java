@@ -2,6 +2,7 @@ package com.fernando.pacoca;
 
 import java.util.List;
 
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -34,9 +35,9 @@ import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Na primeira vez que a Maldição do Açúcar pega o jogador, ele ganha o Mapa da Doceria:
+ * Na primeira vez que o jogador entra no mundo, ele ganha o Mapa da Doceria:
  * um mapa com um X vermelho na Doceria mais próxima (e umas paçocas para a viagem).
- * Quem chama é a classe Maldicao.
+ * Vale com ou sem a Maldição do Açúcar: a lenda da Doceria existe nos dois modos.
  */
 public final class MapaDaDoceria {
 	/** Marca que fica salva no jogador para ele não ganhar outro mapa toda vez que entrar. */
@@ -59,7 +60,15 @@ public final class MapaDaDoceria {
 	private MapaDaDoceria() {
 	}
 
-	/** Dá o mapa, se o jogador ainda não ganhou um. Chamado no tick em que ele fica amaldiçoado. */
+	/**
+	 * Registra o "ouvinte" de entrada no mundo. É como um socket.on("connection", ...) no Node:
+	 * toda vez que um jogador entra, o Fabric chama esta função (já na thread do servidor).
+	 */
+	public static void initialize() {
+		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> darMapaSeForNovo(handler.player));
+	}
+
+	/** Dá o mapa, se o jogador ainda não ganhou um. Chamado toda vez que ele entra no mundo. */
 	public static void darMapaSeForNovo(ServerPlayer player) {
 		if (player.entityTags().contains(TAG_GANHOU_MAPA)) {
 			return;
