@@ -210,7 +210,7 @@ public final class ModItems {
 	/** Na outra mão (Shift+F ou arrastando para o escudo): o treino gasta metade da fome. */
 	public static final Item GARRAFINHA = register("garrafinha", Item::new, new Item.Properties().stacksTo(1));
 	/** Em qualquer lugar do inventário: a academia rende 25% a mais. */
-	public static final Item LUVAS_DE_TREINO = register("luvas_de_treino", Item::new, new Item.Properties().stacksTo(1));
+	public static final Item STRAP = register("strap", Item::new, new Item.Properties().stacksTo(1));
 	/** Em qualquer lugar do inventário: mostra batimentos, peso e saúde no canto da tela. */
 	public static final Item RELOGIO_ESPORTIVO = register("relogio_esportivo", Item::new, new Item.Properties().stacksTo(1));
 
@@ -275,7 +275,7 @@ public final class ModItems {
 					output.accept(HALTERES);
 					output.accept(KETTLEBELL);
 					output.accept(GARRAFINHA);
-					output.accept(LUVAS_DE_TREINO);
+					output.accept(STRAP);
 					output.accept(RELOGIO_ESPORTIVO);
 				});
 	}

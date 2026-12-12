@@ -26,7 +26,7 @@ comFormato('halteres', ['IXI'], { I, X: 'minecraft:stick' }, 1, 'equipment');
 comFormato('kettlebell', [' I ', 'I I', 'III'], { I }, 1, 'equipment');
 comFormato('cinto_de_levantar', ['LIL'], { I, L: 'minecraft:leather' }, 1, 'equipment');
 semFormato('garrafinha', ['minecraft:glass_bottle', 'minecraft:slime_ball']);
-semFormato('luvas_de_treino', ['minecraft:leather', 'minecraft:leather', 'minecraft:string', 'minecraft:string']);
+semFormato('strap', ['minecraft:leather', 'minecraft:leather', 'minecraft:string', 'minecraft:string']);
 semFormato('relogio_esportivo', ['minecraft:clock', 'minecraft:string', 'minecraft:redstone']);
 semFormato('acai', ['minecraft:sweet_berries', 'minecraft:glow_berries', 'minecraft:bowl']);
 semFormato('frango_com_batata_doce', ['minecraft:cooked_chicken', 'minecraft:baked_potato', 'minecraft:bowl']);
@@ -58,7 +58,13 @@ const conquistas = [
   ['dia_de_perna', 'primeiro_treino', 'pacoca:rack', 'goal', { experience: 30 }],
   ['maratonista', 'primeiro_treino', 'pacoca:tenis_de_corrida', 'challenge', { experience: 100 }],
   ['funcional', 'primeiro_treino', 'pacoca:kettlebell', 'goal', { experience: 30 }],
-  ['prova_hibrida', 'funcional', 'pacoca:portico_da_prova', 'challenge', { experience: 100 }],
+  ['segunda_dia_de_peito', 'primeiro_treino', 'pacoca:supino', 'task', { experience: 20 }],
+  ['costas_em_dia', 'primeiro_treino', 'pacoca:barra_fixa', 'task', { experience: 20 }],
+  ['biceps_de_respeito', 'primeiro_treino', 'pacoca:halteres', 'task', { experience: 20 }],
+  ['volta_ao_mundo', 'primeiro_treino', 'pacoca:bicicleta', 'task', { experience: 20 }],
+  ['remador', 'primeiro_treino', 'pacoca:remo', 'task', { experience: 20 }],
+  ['rato_de_academia', 'primeiro_treino', 'pacoca:strap', 'goal', { experience: 50 }],
+  ['prova_hibrida', 'rato_de_academia', 'pacoca:portico_da_prova', 'challenge', { experience: 100 }],
   ['vida_nova', 'prova_hibrida', 'pacoca:pacoca_fit', 'challenge', { experience: 500, function: 'pacoca:lenda/capitulo_6' }],
 ];
 for (const [nome, pai, icone, frame, rewards] of conquistas) {

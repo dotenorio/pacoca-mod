@@ -26,7 +26,7 @@ public final class ReceitasDaAcademia {
 
 	private static final List<ResourceKey<Recipe<?>>> RECEITAS = List.of(
 			"barra_fixa", "bicicleta", "caixa_de_salto", "cinto_de_levantar", "corda_naval", "esteira",
-			"garrafinha", "halteres", "kettlebell", "luvas_de_treino", "pneu", "portico_da_prova",
+			"garrafinha", "halteres", "kettlebell", "strap", "pneu", "portico_da_prova",
 			"rack", "relogio_esportivo", "remo", "supino", "tenis_de_corrida", "treno")
 			.stream()
 			.map(nome -> ResourceKey.create(Registries.RECIPE, PacocaMod.id(nome)))

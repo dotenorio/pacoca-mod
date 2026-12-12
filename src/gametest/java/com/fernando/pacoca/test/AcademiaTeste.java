@@ -24,7 +24,7 @@ import net.minecraft.world.item.ItemStack;
 /**
  * Testa a Academia e o Treino Funcional (passo 7):
  *  - clique no supino conta repetição, queima peso e dá saúde, respeitando o tempo entre repetições;
- *  - as Luvas de Treino fazem a academia render 25% a mais;
+ *  - o Strap faz a academia render 25% a mais;
  *  - o rack conta agachamentos de verdade (o robô aperta e solta o Shift);
  *  - a caixa de salto conta quando o jogador pousa em cima;
  *  - os halteres contam com o botão direito no ar.
@@ -74,11 +74,11 @@ public class AcademiaTeste implements FabricClientGameTest {
 			Ajudante.verdade(server, NOME, "o treino deu saúde", s -> SaudeDoJogador.get(jogador(s)) > 40);
 			Ajudante.verdade(server, NOME, "ganhou a conquista Primeiro Treino", s -> temConquista(s, "primeiro_treino"));
 
-			// --- Com as Luvas de Treino no inventário: 0,15 × 1,25 ---
-			server.runOnServer(s -> jogador(s).getInventory().add(new ItemStack(ModItems.LUVAS_DE_TREINO)));
+			// --- Com o Strap no inventário: 0,15 × 1,25 ---
+			server.runOnServer(s -> jogador(s).getInventory().add(new ItemStack(ModItems.STRAP)));
 			context.waitTicks(25);
 			server.runOnServer(s -> usarBloco(s, supino));
-			Ajudante.verdade(server, NOME, "com as luvas queimou 0,1875",
+			Ajudante.verdade(server, NOME, "com o strap queimou 0,1875",
 					s -> Math.abs(PesoDoJogador.get(jogador(s)) - (79.85 - 0.1875)) < 0.001);
 
 			// --- Rack: o robô agacha e levanta 3 vezes, em pé dentro do rack ---

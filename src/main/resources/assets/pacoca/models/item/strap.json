@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "pacoca:item/luvas_de_treino"
+    "layer0": "pacoca:item/strap"
   }
 }

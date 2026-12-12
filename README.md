@@ -56,7 +56,7 @@ O design completo está em [docs/design-maldicao-do-acucar.md](docs/design-maldi
    | --- | --- | --- |
    | Iniciante | 20% | Esteira, Tênis de Corrida, Paçoca Fit, Salada de Frutas, Tapioca |
    | Ativo | 40% | Supino, Barra Fixa, Bicicleta, Remo, Rack, Halteres, Garrafinha, Açaí, Frango com Batata-doce, Vitamina |
-   | Funcional | 60% | Caixa de Salto, Corda Naval, Pneu, Trenó, Kettlebell, Luvas de Treino, Cinto de Levantar |
+   | Funcional | 60% | Caixa de Salto, Corda Naval, Pneu, Trenó, Kettlebell, Strap, Cinto de Levantar |
    | Atleta | 80% | Pórtico da Prova, Relógio Esportivo |
 
 5. **Treinar:** botão direito nos aparelhos (e com halteres/kettlebell na mão). No **Rack**, fique dentro

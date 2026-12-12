@@ -76,7 +76,7 @@ public final class ComandosDaMaldicao {
 
 	/** Os acessórios e pesos de mão, que vão para o inventário. */
 	private static final List<Item> ACESSORIOS = List.of(
-			ModItems.HALTERES, ModItems.KETTLEBELL, ModItems.GARRAFINHA, ModItems.LUVAS_DE_TREINO,
+			ModItems.HALTERES, ModItems.KETTLEBELL, ModItems.GARRAFINHA, ModItems.STRAP,
 			ModItems.RELOGIO_ESPORTIVO, ModItems.TENIS_DE_CORRIDA, ModItems.CINTO_DE_LEVANTAR);
 
 	private static final int ESPACO = 3; // blocos entre um aparelho e outro

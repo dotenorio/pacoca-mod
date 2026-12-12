@@ -75,13 +75,13 @@ public final class SaudeDoJogador {
 			Map.entry(ModItems.ACAI, TituloDeSaude.ATIVO),
 			Map.entry(ModItems.FRANGO_COM_BATATA_DOCE, TituloDeSaude.ATIVO),
 			Map.entry(ModItems.VITAMINA, TituloDeSaude.ATIVO),
-			// Funcional (60%): o treino funcional, as luvas e o cinto
+			// Funcional (60%): o treino funcional, o strap e o cinto
 			Map.entry(ModBlocks.CAIXA_DE_SALTO.asItem(), TituloDeSaude.FUNCIONAL),
 			Map.entry(ModBlocks.CORDA_NAVAL.asItem(), TituloDeSaude.FUNCIONAL),
 			Map.entry(ModBlocks.PNEU.asItem(), TituloDeSaude.FUNCIONAL),
 			Map.entry(ModBlocks.TRENO.asItem(), TituloDeSaude.FUNCIONAL),
 			Map.entry(ModItems.KETTLEBELL, TituloDeSaude.FUNCIONAL),
-			Map.entry(ModItems.LUVAS_DE_TREINO, TituloDeSaude.FUNCIONAL),
+			Map.entry(ModItems.STRAP, TituloDeSaude.FUNCIONAL),
 			Map.entry(ModItems.CINTO_DE_LEVANTAR, TituloDeSaude.FUNCIONAL),
 			// Atleta (80%): a Prova Híbrida e o relógio
 			Map.entry(ModBlocks.PORTICO_DA_PROVA.asItem(), TituloDeSaude.ATLETA),

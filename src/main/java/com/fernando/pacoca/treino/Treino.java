@@ -32,14 +32,14 @@ import net.minecraft.world.level.block.Block;
  *  - conta a repetição (para as conquistas e a Prova Híbrida);
  *  - toca um som, solta umas gotinhas de suor e mostra a contagem.
  *
- * Os acessórios ajudam: Luvas de Treino (no inventário) +25% na academia, Cinto de Levantar (nas calças)
+ * Os acessórios ajudam: Strap (no inventário) +25% na academia, Cinto de Levantar (nas calças)
  * +25% no funcional, Garrafinha (na outra mão) metade da fome.
  */
 public final class Treino {
 	private Treino() {
 	}
 
-	private static final double BONUS_DAS_LUVAS = 1.25;
+	private static final double BONUS_DO_STRAP = 1.25;
 	private static final double BONUS_DO_CINTO = 1.25;
 	private static final float FOME_COM_GARRAFINHA = 0.5f;
 
@@ -121,8 +121,8 @@ public final class Treino {
 
 	/** Os acessórios que fazem o treino render mais. */
 	private static double bonus(ServerPlayer player, Aparelho aparelho) {
-		if (aparelho.estilo() == Aparelho.Estilo.ACADEMIA && player.getInventory().contains(stack -> stack.is(ModItems.LUVAS_DE_TREINO))) {
-			return BONUS_DAS_LUVAS;
+		if (aparelho.estilo() == Aparelho.Estilo.ACADEMIA && player.getInventory().contains(stack -> stack.is(ModItems.STRAP))) {
+			return BONUS_DO_STRAP;
 		}
 		if (aparelho.estilo() == Aparelho.Estilo.FUNCIONAL && player.getItemBySlot(EquipmentSlot.LEGS).is(ModItems.CINTO_DE_LEVANTAR)) {
 			return BONUS_DO_CINTO;

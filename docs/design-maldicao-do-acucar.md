@@ -55,7 +55,7 @@ Cada faixa libera receitas e equipamentos novos:
 | 0%    | Formiguinha     | Só doces                                              |
 | 20%   | Iniciante       | Primeiras receitas fit, Esteira, Tênis de Corrida     |
 | 40%   | Ativo           | Academia completa, Garrafinha                         |
-| 60%   | Funcional       | Treino Funcional, Luvas de Treino                     |
+| 60%   | Funcional       | Treino Funcional, Strap                     |
 | 80%   | Atleta          | Prova Híbrida, Relógio Esportivo                      |
 | 100%  | 100% Saudável   | Quebra a maldição, final da lenda                     |
 
@@ -92,7 +92,7 @@ Quatro estilos, cada um com seus blocos/máquinas:
 |--------------------|----------------|------------------------------------------------|
 | Tênis de Corrida   | Botas          | Corre mais rápido, corrida queima mais peso    |
 | Garrafinha         | Mão secundária | Reduz a fome gasta durante o treino            |
-| Luvas de Treino    | Inventário     | Máquinas de academia rendem mais               |
+| Strap    | Inventário     | Máquinas de academia rendem mais               |
 | Relógio Esportivo  | Inventário     | Mostra peso, saúde e batimentos no HUD         |
 | Cinto de Levantar  | Calças         | Treino Funcional rende mais                    |
 
