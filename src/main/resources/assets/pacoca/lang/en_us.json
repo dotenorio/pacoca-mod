@@ -155,5 +155,6 @@
   "advancements.pacoca.lenda.remador.title": "Rower",
   "advancements.pacoca.lenda.remador.description": "Pull 200 strokes on the rowing machine",
   "advancements.pacoca.lenda.rato_de_academia.title": "Gym Rat",
-  "advancements.pacoca.lenda.rato_de_academia.description": "Use every gym machine, the treadmill, the dumbbells and the kettlebell"
+  "advancements.pacoca.lenda.rato_de_academia.description": "Use every gym machine, the treadmill, the dumbbells and the kettlebell",
+  "pacoca.comando.vitrine": "Showcase ready: items to the north, gym to the south, the Candy Shop to the east and the Master Candy Maker to the west. Every legend advancement was granted."
 }

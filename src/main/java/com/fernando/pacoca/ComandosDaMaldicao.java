@@ -28,6 +28,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  *   /pacoca peso 85     → muda o seu peso
  *   /pacoca saude 60    → muda a sua saúde (sem a Prova Híbrida, para em 99%)
  *   /pacoca academia    → monta todos os aparelhos em fila na sua frente e te dá os acessórios
+ *   /pacoca vitrine     → monta um mapa com tudo do mod e marca todas as conquistas (ver Vitrine)
  *
  * Os comandos do Minecraft são montados como uma árvore (biblioteca Brigadier): literal("pacoca") é a
  * palavra fixa, argument("valor", ...) é o número que o jogador digita, e executes(...) é o que roda.
@@ -47,7 +48,9 @@ public final class ComandosDaMaldicao {
 								.then(Commands.argument("valor", DoubleArgumentType.doubleArg(0, 100))
 										.executes(ComandosDaMaldicao::mudarSaude)))
 						.then(Commands.literal("academia")
-								.executes(ComandosDaMaldicao::montarAcademia))));
+								.executes(ComandosDaMaldicao::montarAcademia))
+						.then(Commands.literal("vitrine")
+								.executes(Vitrine::montar))));
 	}
 
 	// "throws CommandSyntaxException": getPlayerOrException pode falhar (ex.: comando rodado pelo console).
@@ -81,11 +84,25 @@ public final class ComandosDaMaldicao {
 
 	private static int montarAcademia(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
 		ServerPlayer player = ctx.getSource().getPlayerOrException();
-		ServerLevel level = player.level();
-		Direction frente = player.getDirection();     // para onde o jogador está olhando
-		Direction direita = frente.getClockWise();    // a fila corre da esquerda para a direita dele
-		BlockPos centro = player.blockPosition().relative(frente, DISTANCIA);
+		Direction frente = player.getDirection(); // para onde o jogador está olhando
+		montarFila(player.level(), player.blockPosition().relative(frente, DISTANCIA), frente);
+		for (Item item : ACESSORIOS) {
+			player.getInventory().add(new ItemStack(item));
+		}
 
+		// Lista os nomes na ordem da fila, separados por vírgula (como array.join(", ") no TS).
+		Component nomes = ComponentUtils.formatList(APARELHOS, Block::getName);
+		ctx.getSource().sendSuccess(() -> Component.translatable("pacoca.comando.academia", nomes), false);
+		return APARELHOS.size();
+	}
+
+	/**
+	 * Põe os aparelhos em fila, centrada em "centro". "frente" é para onde quem olha a fila está virado:
+	 * a fila corre da esquerda para a direita dessa pessoa, e os aparelhos ficam virados para ela.
+	 * Também usado pela Vitrine.
+	 */
+	static void montarFila(ServerLevel level, BlockPos centro, Direction frente) {
+		Direction direita = frente.getClockWise();
 		for (int i = 0; i < APARELHOS.size(); i++) {
 			int deslocamento = (i - APARELHOS.size() / 2) * ESPACO;
 			BlockPos pos = centro.relative(direita, deslocamento);
@@ -95,17 +112,9 @@ public final class ComandosDaMaldicao {
 			}
 			BlockState estado = APARELHOS.get(i).defaultBlockState();
 			if (estado.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
-				estado = estado.setValue(BlockStateProperties.HORIZONTAL_FACING, frente.getOpposite()); // virado para o jogador
+				estado = estado.setValue(BlockStateProperties.HORIZONTAL_FACING, frente.getOpposite());
 			}
 			level.setBlockAndUpdate(pos, estado);
 		}
-		for (Item item : ACESSORIOS) {
-			player.getInventory().add(new ItemStack(item));
-		}
-
-		// Lista os nomes na ordem da fila, separados por vírgula (como array.join(", ") no TS).
-		Component nomes = ComponentUtils.formatList(APARELHOS, Block::getName);
-		ctx.getSource().sendSuccess(() -> Component.translatable("pacoca.comando.academia", nomes), false);
-		return APARELHOS.size();
 	}
 }

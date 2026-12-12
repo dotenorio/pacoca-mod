@@ -15,7 +15,8 @@
 			"com.fernando.pacoca.test.SaudeTeste",
 			"com.fernando.pacoca.test.AcademiaTeste",
 			"com.fernando.pacoca.test.ProvaTeste",
-			"com.fernando.pacoca.test.OficioEAcademiaTeste"
+			"com.fernando.pacoca.test.OficioEAcademiaTeste",
+			"com.fernando.pacoca.test.VitrineTeste"
 		]
 	},
 	"depends": {

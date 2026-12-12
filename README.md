@@ -38,9 +38,10 @@ A Panela de Doces só funciona com Doceiros: aldeões desempregados a ignoram.
 Para testar rápido no criativo: `/place template pacoca:village/plains/doceria` coloca a doceria
 na sua frente, e `/locate structure minecraft:village_plains` acha uma vila de planície.
 
-## A Maldição do Açúcar (modo opcional)
+## A Maldição do Açúcar (ligada por padrão)
 
-Ligue com `/gamerule pacoca:maldicao_do_acucar true` (ou em "Mais opções" ao criar o mundo).
+Todo mundo novo já vem com ela. Para jogar sem, desligue em "Mais opções" ao criar o mundo
+ou use `/gamerule pacoca:maldicao_do_acucar false`.
 O design completo está em [docs/design-maldicao-do-acucar.md](docs/design-maldicao-do-acucar.md).
 
 1. **Começo:** o jogador ganha o **Mapa da Doceria** (X vermelho na Doceria mais próxima) e 4 paçocas.
@@ -82,6 +83,13 @@ saúde na hora, e `/give @s pacoca:supino` (etc.) pula a bancada. As barras só 
 ```
 
 Abre um Minecraft já com o mod e o Fabric API carregados (o mundo de teste fica em `run/`).
+
+Comandos para testar (precisam de permissão de operador; num mundo com cheats ligados já funcionam):
+
+- `/pacoca vitrine`: monta em volta de você um mapa com tudo do mod e marca todas as conquistas.
+  Itens em molduras ao norte, academia ao sul, Doceria (com a Dona Benedita) a leste e um Doceiro
+  Mestre a oeste. Melhor num mundo plano, no criativo.
+- `/pacoca academia`: põe todos os aparelhos em fila na sua frente e te dá os acessórios.
 
 ## Tirar os prints de novo
 
