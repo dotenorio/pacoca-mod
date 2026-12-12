@@ -151,9 +151,9 @@
   "advancements.pacoca.lenda.biceps_de_respeito.title": "Respectable Biceps",
   "advancements.pacoca.lenda.biceps_de_respeito.description": "Do 100 curls with the dumbbells",
   "advancements.pacoca.lenda.volta_ao_mundo.title": "Around the World",
-  "advancements.pacoca.lenda.volta_ao_mundo.description": "Pedal 300 times on the bike",
+  "advancements.pacoca.lenda.volta_ao_mundo.description": "Ride 2 km on the bike",
   "advancements.pacoca.lenda.remador.title": "Rower",
-  "advancements.pacoca.lenda.remador.description": "Pull 200 strokes on the rowing machine",
+  "advancements.pacoca.lenda.remador.description": "Row 1,000 m on the rower",
   "advancements.pacoca.lenda.rato_de_academia.title": "Gym Rat",
   "advancements.pacoca.lenda.rato_de_academia.description": "Use every gym machine, the treadmill, the dumbbells and the kettlebell",
   "pacoca.comando.vitrine": "Showcase ready: items to the north, gym to the south, the Candy Shop to the east and the Master Candy Maker to the west. Every legend advancement was granted.",
@@ -168,5 +168,11 @@
   "pacoca.dica.tenis_de_corrida.1": "Worn: running, outside or on the treadmill,",
   "pacoca.dica.tenis_de_corrida.2": "burns 50% more weight",
   "pacoca.dica.relogio_esportivo.1": "In your inventory: shows your heart rate",
-  "pacoca.dica.relogio_esportivo.2": "on screen (it rises as you train)"
+  "pacoca.dica.relogio_esportivo.2": "on screen (it rises as you train)",
+  "pacoca.treino.distancia": "%s: %s",
+  "pacoca.treino.como_usar.bicicleta": "Hold W to pedal. Shift to get off",
+  "pacoca.treino.como_usar.remo": "Hold W to row. Shift to get up",
+  "pacoca.treino.como_usar.supino": "Press Space to push the bar. Shift to get up",
+  "pacoca.treino.como_usar.barra_fixa": "Stand between the posts and jump (Space): each jump is a pull-up",
+  "pacoca.treino.como_usar.treno": "Stand behind the sled, facing it, and hold W to push"
 }

@@ -16,10 +16,14 @@ public final class Aparelhos {
 	}
 
 	//                                         id                 estilo            modo         ticks  queima  fome
-	public static final Aparelho SUPINO = new Aparelho("supino", Estilo.ACADEMIA, Modo.CLIQUE, 20, 0.15, 0.3f);
-	public static final Aparelho BARRA_FIXA = new Aparelho("barra_fixa", Estilo.ACADEMIA, Modo.CLIQUE, 20, 0.15, 0.3f);
-	public static final Aparelho BICICLETA = new Aparelho("bicicleta", Estilo.ACADEMIA, Modo.CLIQUE, 8, 0.06, 0.1f);
-	public static final Aparelho REMO = new Aparelho("remo", Estilo.ACADEMIA, Modo.CLIQUE, 10, 0.08, 0.15f);
+	/** Supino: senta no banco (botão direito) e cada Espaço é uma repetição. */
+	public static final Aparelho SUPINO = new Aparelho("supino", Estilo.ACADEMIA, Modo.SENTADO_EMPURRAR, 20, 0.15, 0.3f);
+	/** Barra fixa: em pé entre as colunas, cada pulo é uma barra. */
+	public static final Aparelho BARRA_FIXA = new Aparelho("barra_fixa", Estilo.ACADEMIA, Modo.PENDURAR, 20, 0.15, 0.3f);
+	/** Bicicleta: sentado, segurando W. Cada segundo pedalando vale 10 m (36 km/h). */
+	public static final Aparelho BICICLETA = new Aparelho("bicicleta", Estilo.ACADEMIA, Modo.PEDALAR, 20, 0.15, 0.25f, 10);
+	/** Remo: sentado, segurando W. Cada segundo remando vale 5 m (uma remada forte). */
+	public static final Aparelho REMO = new Aparelho("remo", Estilo.ACADEMIA, Modo.PEDALAR, 20, 0.16, 0.3f, 5);
 	public static final Aparelho HALTERES = new Aparelho("halteres", Estilo.ACADEMIA, Modo.CLIQUE, 15, 0.10, 0.2f);
 	/** O rack é o que mais queima na academia. Cada agachamento = Shift e soltar, em pé dentro dele. */
 	public static final Aparelho RACK = new Aparelho("rack", Estilo.ACADEMIA, Modo.AGACHAR, 10, 0.25, 0.4f);
@@ -28,7 +32,8 @@ public final class Aparelhos {
 	public static final Aparelho CAIXA_DE_SALTO = new Aparelho("caixa_de_salto", Estilo.FUNCIONAL, Modo.PULO, 10, 0.20, 0.8f);
 	public static final Aparelho CORDA_NAVAL = new Aparelho("corda_naval", Estilo.FUNCIONAL, Modo.CLIQUE, 6, 0.10, 0.5f);
 	public static final Aparelho PNEU = new Aparelho("pneu", Estilo.FUNCIONAL, Modo.CLIQUE, 30, 0.35, 1.2f);
-	public static final Aparelho TRENO = new Aparelho("treno", Estilo.FUNCIONAL, Modo.CLIQUE, 15, 0.20, 0.8f);
+	/** Trenó: encostado atrás dele, segurando W. Cada 3/4 de segundo empurrando vale 2 m. */
+	public static final Aparelho TRENO = new Aparelho("treno", Estilo.FUNCIONAL, Modo.EMPURRAR, 15, 0.20, 0.8f, 2);
 
 	/** Os cinco do Treino Funcional (a conquista Funcional pede 10 repetições em cada). */
 	public static final List<Aparelho> TREINO_FUNCIONAL = List.of(KETTLEBELL, CAIXA_DE_SALTO, CORDA_NAVAL, PNEU, TRENO);

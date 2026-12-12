@@ -1,5 +1,8 @@
 package com.fernando.pacoca.test;
 
+import com.fernando.pacoca.treino.Aparelhos;
+import com.fernando.pacoca.treino.Treino;
+
 import static com.fernando.pacoca.test.Ajudante.jogador;
 import static com.fernando.pacoca.test.Ajudante.limparTela;
 import static com.fernando.pacoca.test.Ajudante.temConquista;
@@ -66,9 +69,21 @@ public class ProvaTeste implements FabricClientGameTest {
 			Ajudante.verdade(server, NOME, "Atleta larga a prova", s -> ProvaHibrida.emAndamento(jogador(s)));
 
 			correr(context, server);
-			estacao(context, server, TRENO, 10, 16);
+			// Trenó: atrás dele (ao sul), olhando para ele (norte), segurando W.
+			server.runCommand("tp @a 3.5 -60 1.5 180 20");
+			context.waitTicks(3);
+			context.getInput().holdKeyFor(o -> o.keyUp, 10 * 15 + 10);
+			Ajudante.verdade(server, NOME, "empurrou o trenó 10 vezes", s -> Treino.repeticoes(jogador(s), Aparelhos.TRENO) >= 10);
 			correr(context, server);
-			estacao(context, server, REMO, 15, 11);
+			// Remo: senta e rema segurando W, depois levanta com Shift.
+			server.runOnServer(s -> usarBloco(s, REMO));
+			context.waitTicks(3);
+			context.getInput().holdKeyFor(o -> o.keyUp, 15 * 20 + 10);
+			Ajudante.verdade(server, NOME, "remou 15 vezes", s -> Treino.repeticoes(jogador(s), Aparelhos.REMO) >= 15);
+			context.getInput().holdKeyFor(o -> o.keyShift, 3);
+			context.waitTicks(5);
+			server.runCommand("tp @a 9.5 -60 2.5 180 0");
+			context.waitTicks(3);
 
 			// Print 20: no meio da prova (a linha da prova aparece em cima da barra de itens).
 			correr(context, server);
@@ -79,10 +94,9 @@ public class ProvaTeste implements FabricClientGameTest {
 
 			correr(context, server);
 			server.runOnServer(s -> jogador(s).setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.KETTLEBELL)));
-			for (int i = 0; i < 10; i++) {
-				server.runOnServer(Ajudante::usarItem);
-				context.waitTicks(13);
-			}
+			// Segura o botão direito: o braço sobe, conta, desce e sobe de novo, 10 vezes.
+			context.getInput().holdKeyFor(o -> o.keyUse, 10 * 12 + 15);
+			System.out.println("[ProvaTeste] kettlebell: " + server.computeOnServer(s -> Treino.repeticoes(jogador(s), Aparelhos.KETTLEBELL)));
 			Ajudante.verdade(server, NOME, "a saúde para em 99% antes de completar a prova", s -> SaudeDoJogador.get(jogador(s)) <= 99);
 
 			// Chegada: botão direito no pórtico.

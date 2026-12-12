@@ -6,7 +6,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -24,8 +26,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * Um bloco de aparelho (supino, rack, corda naval...). Uma classe só para todos: o que muda vem da
  * ficha (Aparelho) e do formato, passados no construtor. Igual à Esteira, fica virado para um lado.
  *
- * Nos aparelhos de clique, cada botão direito é uma repetição. O rack e a caixa de salto contam
- * sozinhos (veja Treino.tickDoRackEDaCaixa), e o clique neles só explica como usar.
+ * Como se usa cada um está no Aparelho.Modo; o que acontece a cada tick está em Treino.tickDosAparelhos.
  */
 public class AparelhoBlock extends HorizontalDirectionalBlock {
 	private final Aparelho aparelho;
@@ -69,17 +70,41 @@ public class AparelhoBlock extends HorizontalDirectionalBlock {
 		return colisoes.get(state.getValue(FACING));
 	}
 
-	/** Botão direito com a mão vazia (ou com um item que não faz nada no bloco). */
+	/**
+	 * Botão direito com a mão vazia (ou com um item que não faz nada no bloco).
+	 *  - bicicleta, remo e supino: senta (Shift levanta);
+	 *  - corda naval e pneu: cada clique é uma repetição, com o movimento do corpo;
+	 *  - os outros (rack, caixa, barra, trenó) contam sozinhos: o clique só explica como usar.
+	 */
 	@Override
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
 		if (player instanceof ServerPlayer serverPlayer) {
-			if (aparelho.modo() == Aparelho.Modo.CLIQUE) {
-				Treino.repeticao(serverPlayer, aparelho);
-			} else {
-				// "pacoca.treino.como_usar.rack" ou "...caixa_de_salto"
-				serverPlayer.sendOverlayMessage(Component.translatable("pacoca.treino.como_usar." + aparelho.id()));
+			switch (aparelho.modo()) {
+				case PEDALAR, SENTADO_EMPURRAR -> {
+					Assento.sentar(serverPlayer, pos, state, aparelho);
+					serverPlayer.sendOverlayMessage(Component.translatable("pacoca.treino.como_usar." + aparelho.id()));
+				}
+				case CLIQUE -> {
+					if (Treino.repeticao(serverPlayer, aparelho)) {
+						movimento(serverPlayer);
+					}
+				}
+				default -> serverPlayer.sendOverlayMessage(Component.translatable("pacoca.treino.como_usar." + aparelho.id()));
 			}
 		}
-		return InteractionResult.SUCCESS; // SUCCESS também faz o braço balançar: é a "animação" da repetição
+		return InteractionResult.SUCCESS; // SUCCESS também faz o braço balançar
+	}
+
+	/** O corpo acompanha a repetição: a corda alterna os braços e o pneu é virado com um impulso. */
+	private void movimento(ServerPlayer player) {
+		if (aparelho == Aparelhos.CORDA_NAVAL && Treino.repeticoes(player, aparelho) % 2 == 0) {
+			player.swing(InteractionHand.OFF_HAND, SwingAnimation.DEFAULT, true);
+		}
+		if (aparelho == Aparelhos.PNEU) {
+			Treino.mexerBracos(player, true);
+			// Um pulinho: muda a velocidade e avisa o cliente (needsSync = "manda a velocidade nova para ele").
+			player.setDeltaMovement(player.getDeltaMovement().add(0, 0.42, 0));
+			player.needsSync = true;
+		}
 	}
 }

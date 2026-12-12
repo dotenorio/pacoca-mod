@@ -15,6 +15,8 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -53,16 +55,17 @@ public final class Treino {
 	/** Em que tick foi a última repetição de cada aparelho (só na memória, para o tempo mínimo entre reps). */
 	private static final AttachmentType<Map<String, Integer>> ULTIMA_REPETICAO = AttachmentRegistry.create(PacocaMod.id("ultima_repeticao"));
 
-	/** O que o jogador estava fazendo no tick anterior, para perceber "levantou" (rack) e "pousou" (caixa). */
-	private record TickAnterior(boolean agachado, boolean noChao) {
+	/** O que o jogador estava fazendo no tick anterior, para perceber "levantou" (rack), "pousou" (caixa) e "apertou Espaço" (supino). */
+	private record TickAnterior(boolean agachado, boolean noChao, boolean espaco) {
 	}
 
 	private static final AttachmentType<TickAnterior> TICK_ANTERIOR = AttachmentRegistry.create(PacocaMod.id("tick_anterior_do_treino"));
 
 	public static void initialize() {
+		Assento.initialize();
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-				tickDoRackEDaCaixa(player);
+				tickDosAparelhos(player);
 			}
 		});
 	}
@@ -111,12 +114,33 @@ public final class Treino {
 
 		// A Prova Híbrida usa os aparelhos como estações; durante a prova, a mensagem é a dela.
 		if (!ProvaHibrida.repeticao(player, aparelho)) {
-			player.sendOverlayMessage(Component.translatable("pacoca.treino.contagem",
-					Component.translatable(aparelho.chaveDoNome()).withStyle(ChatFormatting.GOLD), total));
+			Component nome = Component.translatable(aparelho.chaveDoNome()).withStyle(ChatFormatting.GOLD);
+			if (aparelho.contaDistancia()) {
+				player.sendOverlayMessage(Component.translatable("pacoca.treino.distancia", nome, distancia(player, total * aparelho.metrosPorRep())));
+			} else {
+				player.sendOverlayMessage(Component.translatable("pacoca.treino.contagem", nome, total));
+			}
 		}
 
 		verificarConquistas(player, aparelho, total);
 		return true;
+	}
+
+	/** "350 m" ou "1,24 km" (com vírgula para quem joga em português). */
+	private static String distancia(ServerPlayer player, double metros) {
+		if (metros < 1000) {
+			return Math.round(metros) + " m";
+		}
+		String km = String.format(java.util.Locale.ROOT, "%.2f km", metros / 1000);
+		return player.clientInformation().language().startsWith("pt") ? km.replace('.', ',') : km;
+	}
+
+	/** Mexe um braço (ou os dois), e todo mundo por perto vê. */
+	static void mexerBracos(ServerPlayer player, boolean osDois) {
+		player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, true);
+		if (osDois) {
+			player.swing(InteractionHand.OFF_HAND, SwingAnimation.DEFAULT, true);
+		}
 	}
 
 	/** Os acessórios que fazem o treino render mais. */
@@ -147,10 +171,10 @@ public final class Treino {
 		if (aparelho == Aparelhos.HALTERES && total >= 100) {
 			Conquistas.dar(player, "biceps_de_respeito");
 		}
-		if (aparelho == Aparelhos.BICICLETA && total >= 300) {
+		if (aparelho == Aparelhos.BICICLETA && total >= 200) { // 2 km
 			Conquistas.dar(player, "volta_ao_mundo");
 		}
-		if (aparelho == Aparelhos.REMO && total >= 200) {
+		if (aparelho == Aparelhos.REMO && total >= 200) { // 1.000 m
 			Conquistas.dar(player, "remador");
 		}
 		verificarRatoDeAcademia(player);
@@ -171,24 +195,53 @@ public final class Treino {
 	}
 
 	/**
-	 * Os dois aparelhos que não são de clique:
+	 * Os aparelhos que não são de clique, olhados a cada tick:
 	 *  - Rack: em pé DENTRO do rack, conta uma repetição cada vez que o jogador solta o Shift (levantou).
 	 *  - Caixa de Salto: conta uma repetição no tick em que o jogador pousa em cima dela.
+	 *  - Barra fixa: em pé entre as colunas, conta uma barra no tick em que ele sai do chão (pulou).
+	 *  - Bicicleta e remo (sentado): enquanto segura W, conta distância.
+	 *  - Supino (sentado): cada vez que aperta Espaço é uma repetição.
+	 *  - Trenó: encostado atrás dele, olhando para ele e segurando W, empurra e conta distância.
+	 * Nos que contam "enquanto segura", chamamos repeticao() todo tick: quem controla o ritmo é o tempo
+	 * mínimo entre repetições (ticksEntreReps), como um throttle.
 	 */
-	private static void tickDoRackEDaCaixa(ServerPlayer player) {
+	private static void tickDosAparelhos(ServerPlayer player) {
 		boolean agachado = player.isShiftKeyDown();
 		boolean noChao = player.onGround();
+		var comandos = player.getLastClientInput(); // as teclas que o jogador está segurando (W, Espaço...)
+		boolean espaco = comandos.jump();
 		TickAnterior antes = player.getAttached(TICK_ANTERIOR);
-		player.setAttached(TICK_ANTERIOR, new TickAnterior(agachado, noChao));
+		player.setAttached(TICK_ANTERIOR, new TickAnterior(agachado, noChao, espaco));
 		if (antes == null) {
 			return;
 		}
 
-		if (antes.agachado() && !agachado && aparelhoEm(player.level().getBlockState(player.blockPosition()).getBlock()) == Aparelhos.RACK) {
+		Aparelho sentado = Assento.sentadoEm(player);
+		if (sentado != null) {
+			if (sentado.modo() == Aparelho.Modo.PEDALAR && comandos.forward() && repeticao(player, sentado) && sentado == Aparelhos.REMO) {
+				mexerBracos(player, true); // cada remada puxa com os dois braços
+			}
+			if (sentado.modo() == Aparelho.Modo.SENTADO_EMPURRAR && espaco && !antes.espaco() && repeticao(player, sentado)) {
+				mexerBracos(player, true);
+			}
+			return;
+		}
+
+		Aparelho dentro = aparelhoEm(player.level().getBlockState(player.blockPosition()).getBlock());
+		if (antes.agachado() && !agachado && dentro == Aparelhos.RACK) {
 			repeticao(player, Aparelhos.RACK);
+		}
+		if (antes.noChao() && !noChao && dentro == Aparelhos.BARRA_FIXA && repeticao(player, Aparelhos.BARRA_FIXA)) {
+			mexerBracos(player, true);
 		}
 		if (!antes.noChao() && noChao && aparelhoEm(player.level().getBlockState(player.getOnPos()).getBlock()) == Aparelhos.CAIXA_DE_SALTO) {
 			repeticao(player, Aparelhos.CAIXA_DE_SALTO);
+		}
+		if (comandos.forward() && noChao) {
+			var naFrente = player.level().getBlockState(player.blockPosition().relative(player.getDirection()));
+			if (aparelhoEm(naFrente.getBlock()) == Aparelhos.TRENO && repeticao(player, Aparelhos.TRENO)) {
+				mexerBracos(player, true);
+			}
 		}
 	}
 

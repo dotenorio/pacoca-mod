@@ -10,6 +10,7 @@ import com.fernando.pacoca.ModItems;
 import com.fernando.pacoca.PesoDoJogador;
 import com.fernando.pacoca.SaudeDoJogador;
 import com.fernando.pacoca.treino.Aparelhos;
+import com.fernando.pacoca.treino.Assento;
 import com.fernando.pacoca.treino.Treino;
 
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -23,11 +24,12 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * Testa a Academia e o Treino Funcional (passo 7):
- *  - clique no supino conta repetição, queima peso e dá saúde, respeitando o tempo entre repetições;
+ *  - o supino senta, cada Espaço conta, queima peso e dá saúde, respeitando o tempo entre repetições;
+ *  - a bicicleta e o remo sentam e contam distância segurando W; a barra fixa conta os pulos;
  *  - o Strap faz a academia render 25% a mais;
  *  - o rack conta agachamentos de verdade (o robô aperta e solta o Shift);
  *  - a caixa de salto conta quando o jogador pousa em cima;
- *  - os halteres contam com o botão direito no ar.
+ *  - os halteres contam segurando o botão direito.
  * Prints: a academia, o funcional e o Relógio Esportivo.
  */
 public class AcademiaTeste implements FabricClientGameTest {
@@ -61,25 +63,71 @@ public class AcademiaTeste implements FabricClientGameTest {
 			server.runCommand("tp @a 0.5 -60 2.5 180 20");
 			context.waitTicks(5);
 
-			// --- Supino: uma repetição, e um segundo clique logo em seguida não conta ---
+			// --- Supino: botão direito senta; cada Espaço é uma repetição, e um 2º Espaço logo em seguida não conta ---
 			BlockPos supino = new BlockPos(0, -60, 0);
-			server.runOnServer(s -> {
-				usarBloco(s, supino);
-				usarBloco(s, supino);
-			});
-			Ajudante.verdade(server, NOME, "o supino contou 1 repetição (o 2º clique foi cedo demais)",
+			server.runOnServer(s -> usarBloco(s, supino));
+			context.waitTicks(5);
+			Ajudante.verdade(server, NOME, "o supino sentou o jogador", s -> Assento.sentadoEm(jogador(s)) == Aparelhos.SUPINO);
+			context.getInput().holdKeyFor(o -> o.keyJump, 3); // segura 3 ticks, como um toque rápido de verdade
+			context.waitTicks(3);
+			context.getInput().holdKeyFor(o -> o.keyJump, 3);
+			context.waitTicks(3);
+			Ajudante.verdade(server, NOME, "o supino contou 1 repetição (o 2º Espaço foi cedo demais)",
 					s -> Treino.repeticoes(jogador(s), Aparelhos.SUPINO) == 1);
 			Ajudante.verdade(server, NOME, "o supino queimou 0,15 de peso",
 					s -> Math.abs(PesoDoJogador.get(jogador(s)) - 79.85) < 0.001);
 			Ajudante.verdade(server, NOME, "o treino deu saúde", s -> SaudeDoJogador.get(jogador(s)) > 40);
 			Ajudante.verdade(server, NOME, "ganhou a conquista Primeiro Treino", s -> temConquista(s, "primeiro_treino"));
+			context.setScreen(() -> null); // a conquista pode abrir o capítulo da lenda
 
 			// --- Com o Strap no inventário: 0,15 × 1,25 ---
 			server.runOnServer(s -> jogador(s).getInventory().add(new ItemStack(ModItems.STRAP)));
 			context.waitTicks(25);
-			server.runOnServer(s -> usarBloco(s, supino));
+			context.getInput().holdKeyFor(o -> o.keyJump, 3);
+			context.waitTicks(3);
 			Ajudante.verdade(server, NOME, "com o strap queimou 0,1875",
 					s -> Math.abs(PesoDoJogador.get(jogador(s)) - (79.85 - 0.1875)) < 0.001);
+			print(context, "24-supino-sentado");
+			context.getInput().holdKeyFor(o -> o.keyShift, 3); // Shift levanta
+			context.waitTicks(5);
+			Ajudante.verdade(server, NOME, "Shift levantou do supino", s -> !jogador(s).isPassenger());
+
+			// --- Bicicleta: senta e pedala (W) por 2,5 s: 2 trechos de 10 m ---
+			server.runCommand("tp @a 6.5 -60 2.5 180 20");
+			context.waitTicks(3);
+			server.runOnServer(s -> usarBloco(s, new BlockPos(6, -60, 0)));
+			context.waitTicks(3);
+			Ajudante.verdade(server, NOME, "a bicicleta sentou o jogador", s -> Assento.sentadoEm(jogador(s)) == Aparelhos.BICICLETA);
+			context.getInput().holdKeyFor(o -> o.keyUp, 50);
+			Ajudante.verdade(server, NOME, "pedalou 20 a 30 m", s -> {
+				int trechos = Treino.repeticoes(jogador(s), Aparelhos.BICICLETA);
+				return trechos >= 2 && trechos <= 3;
+			});
+			print(context, "25-bicicleta");
+			context.getInput().holdKeyFor(o -> o.keyShift, 3);
+			context.waitTicks(5);
+
+			// --- Remo: senta e rema (W) ---
+			server.runCommand("tp @a 9.5 -60 2.5 180 20");
+			context.waitTicks(3);
+			server.runOnServer(s -> usarBloco(s, new BlockPos(9, -60, 0)));
+			context.waitTicks(3);
+			context.getInput().holdKeyFor(o -> o.keyUp, 25);
+			Ajudante.verdade(server, NOME, "remou", s -> Treino.repeticoes(jogador(s), Aparelhos.REMO) >= 1);
+			print(context, "26-remo");
+			context.getInput().holdKeyFor(o -> o.keyShift, 3);
+			context.waitTicks(5);
+			Ajudante.verdade(server, NOME, "o assento sumiu depois de levantar", s -> jogador(s).level()
+					.getEntitiesOfClass(net.minecraft.world.entity.Display.ItemDisplay.class, jogador(s).getBoundingBox().inflate(20), e -> true).isEmpty());
+
+			// --- Barra fixa: entre as colunas, 2 pulos = 2 barras ---
+			server.runCommand("tp @a 3.5 -60 0.5 180 0");
+			context.waitTicks(5);
+			for (int i = 0; i < 2; i++) {
+				context.getInput().holdKeyFor(o -> o.keyJump, 3);
+				context.waitTicks(25);
+			}
+			Ajudante.verdade(server, NOME, "a barra fixa contou 2 barras", s -> Treino.repeticoes(jogador(s), Aparelhos.BARRA_FIXA) == 2);
 
 			// --- Rack: o robô agacha e levanta 3 vezes, em pé dentro do rack ---
 			server.runCommand("tp @a 12.5 -59.9 0.5 180 0");
@@ -99,10 +147,8 @@ public class AcademiaTeste implements FabricClientGameTest {
 
 			// --- Halteres: botão direito no ar ---
 			server.runCommand("tp @a 6.5 -60 4.5 180 20");
-			server.runOnServer(s -> {
-				jogador(s).setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.HALTERES));
-				usarItem(s);
-			});
+			server.runOnServer(s -> jogador(s).setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.HALTERES)));
+			context.getInput().holdKeyFor(o -> o.keyUse, 20); // segura o botão direito: o braço sobe e conta
 			Ajudante.verdade(server, NOME, "os halteres contaram 1 repetição", s -> Treino.repeticoes(jogador(s), Aparelhos.HALTERES) == 1);
 
 			// Print 17: a academia. Print 18: o funcional. HUD escondido para os aparelhos aparecerem inteiros.
@@ -135,5 +181,20 @@ public class AcademiaTeste implements FabricClientGameTest {
 			limparTela(context);
 			context.takeScreenshot("19-relogio-e-corda-naval");
 		}
+	}
+
+	/** Print do jogador no aparelho, com a câmera na frente dele (como apertar F5 duas vezes), sem HUD. */
+	private static void print(ClientGameTestContext context, String nome) {
+		context.runOnClient(mc -> {
+			mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+			mc.gui.hud.toggle();
+		});
+		context.waitTicks(5);
+		limparTela(context);
+		context.takeScreenshot(nome);
+		context.runOnClient(mc -> {
+			mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+			mc.gui.hud.toggle();
+		});
 	}
 }
