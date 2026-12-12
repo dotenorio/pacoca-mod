@@ -135,7 +135,7 @@
   "advancements.pacoca.lenda.maratonista.title": "Marathoner",
   "advancements.pacoca.lenda.maratonista.description": "Run 42 km (the treadmill counts)",
   "advancements.pacoca.lenda.funcional.title": "Functional",
-  "advancements.pacoca.lenda.funcional.description": "Do 10 reps on the kettlebell, plyo box, battle rope and tire",
+  "advancements.pacoca.lenda.funcional.description": "Do 10 reps on the kettlebell, plyo box, battle rope, tire and sled",
   "advancements.pacoca.lenda.prova_hibrida.title": "Hybrid Race",
   "advancements.pacoca.lenda.prova_hibrida.description": "Finish the Hybrid Race",
   "advancements.pacoca.lenda.vida_nova.title": "New Life",
@@ -143,5 +143,17 @@
   "pacoca.comando.peso": "Weight is now %s",
   "pacoca.comando.saude": "Health is now %s%%",
   "pacoca.oficio_de_doceiro.liberado": "Dona Benedita is teaching again: unemployed villagers can now become Candy Makers at a Candy Pot.",
-  "pacoca.comando.academia": "Gym set up, from left to right: %s. The accessories went to your inventory. Turn on the Sugar Curse for the machines to change your weight."
+  "pacoca.comando.academia": "Gym set up, from left to right: %s. The accessories went to your inventory. Turn on the Sugar Curse for the machines to change your weight.",
+  "advancements.pacoca.lenda.segunda_dia_de_peito.title": "Monday Is Chest Day",
+  "advancements.pacoca.lenda.segunda_dia_de_peito.description": "Do 50 reps on the bench press",
+  "advancements.pacoca.lenda.costas_em_dia.title": "Back in Shape",
+  "advancements.pacoca.lenda.costas_em_dia.description": "Do 30 pull-ups on the pull-up bar",
+  "advancements.pacoca.lenda.biceps_de_respeito.title": "Respectable Biceps",
+  "advancements.pacoca.lenda.biceps_de_respeito.description": "Do 100 curls with the dumbbells",
+  "advancements.pacoca.lenda.volta_ao_mundo.title": "Around the World",
+  "advancements.pacoca.lenda.volta_ao_mundo.description": "Pedal 300 times on the bike",
+  "advancements.pacoca.lenda.remador.title": "Rower",
+  "advancements.pacoca.lenda.remador.description": "Pull 200 strokes on the rowing machine",
+  "advancements.pacoca.lenda.rato_de_academia.title": "Gym Rat",
+  "advancements.pacoca.lenda.rato_de_academia.description": "Use every gym machine, the treadmill, the dumbbells and the kettlebell"
 }

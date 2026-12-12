@@ -30,7 +30,7 @@ public class MaldicaoTeste implements FabricClientGameTest {
 	public void runTest(ClientGameTestContext context) {
 		Janela.ajustar(context);
 
-		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+		try (TestSingleplayerContext world = context.worldBuilder().adjustSettings(Mundos::semMaldicao).create()) {
 			TestServerContext server = world.getServer();
 			server.runCommand("time set noon");
 			server.runCommand("tp @a ~ ~ ~ 0 -10");

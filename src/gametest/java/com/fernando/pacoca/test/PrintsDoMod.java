@@ -30,7 +30,7 @@ public class PrintsDoMod implements FabricClientGameTest {
 		context.waitFor(mc -> mc.gui.overlay() == null);
 
 		// try-with-resources: fecha o mundo no fim, mesmo se der erro (como um "using"/finally).
-		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+		try (TestSingleplayerContext world = context.worldBuilder().adjustSettings(Mundos::semMaldicao).create()) {
 			TestServerContext server = world.getServer();
 			server.runCommand("difficulty easy");      // no Pacífico a Dona Benedita (zumbi) sumiria
 			server.runCommand("time set noon");

@@ -1,0 +1,28 @@
+{
+  "parent": "pacoca:lenda/primeiro_treino",
+  "criteria": {
+    "feito": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "pacoca:luvas_de_treino"
+    },
+    "title": {
+      "translate": "advancements.pacoca.lenda.rato_de_academia.title"
+    },
+    "description": {
+      "translate": "advancements.pacoca.lenda.rato_de_academia.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "feito"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

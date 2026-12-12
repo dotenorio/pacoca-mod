@@ -27,7 +27,7 @@ public class OficioEAcademiaTeste implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
-		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+		try (TestSingleplayerContext world = context.worldBuilder().adjustSettings(Mundos::semMaldicao).create()) {
 			TestServerContext server = world.getServer();
 
 			// --- 1. Livro de receitas ---

@@ -1,0 +1,28 @@
+{
+  "parent": "pacoca:lenda/primeiro_treino",
+  "criteria": {
+    "feito": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "pacoca:barra_fixa"
+    },
+    "title": {
+      "translate": "advancements.pacoca.lenda.costas_em_dia.title"
+    },
+    "description": {
+      "translate": "advancements.pacoca.lenda.costas_em_dia.description"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "feito"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

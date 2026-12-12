@@ -1,0 +1,28 @@
+{
+  "parent": "pacoca:lenda/primeiro_treino",
+  "criteria": {
+    "feito": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "pacoca:halteres"
+    },
+    "title": {
+      "translate": "advancements.pacoca.lenda.biceps_de_respeito.title"
+    },
+    "description": {
+      "translate": "advancements.pacoca.lenda.biceps_de_respeito.description"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "feito"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "pacoca:lenda/primeiro_treino",
+  "criteria": {
+    "feito": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "pacoca:remo"
+    },
+    "title": {
+      "translate": "advancements.pacoca.lenda.remador.title"
+    },
+    "description": {
+      "translate": "advancements.pacoca.lenda.remador.description"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "feito"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

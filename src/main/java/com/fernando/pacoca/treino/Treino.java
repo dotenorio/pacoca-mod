@@ -134,12 +134,39 @@ public final class Treino {
 		if (aparelho.estilo() == Aparelho.Estilo.ACADEMIA) {
 			Conquistas.dar(player, "primeiro_treino");
 		}
+		// Uma meta por aparelho, no estilo do Dia de Perna.
 		if (aparelho == Aparelhos.RACK && total >= 100) {
 			Conquistas.dar(player, "dia_de_perna");
 		}
+		if (aparelho == Aparelhos.SUPINO && total >= 50) {
+			Conquistas.dar(player, "segunda_dia_de_peito");
+		}
+		if (aparelho == Aparelhos.BARRA_FIXA && total >= 30) {
+			Conquistas.dar(player, "costas_em_dia");
+		}
+		if (aparelho == Aparelhos.HALTERES && total >= 100) {
+			Conquistas.dar(player, "biceps_de_respeito");
+		}
+		if (aparelho == Aparelhos.BICICLETA && total >= 300) {
+			Conquistas.dar(player, "volta_ao_mundo");
+		}
+		if (aparelho == Aparelhos.REMO && total >= 200) {
+			Conquistas.dar(player, "remador");
+		}
+		verificarRatoDeAcademia(player);
 		// allMatch = "todos cumprem", como array.every() no JS.
 		if (Aparelhos.TREINO_FUNCIONAL.stream().allMatch(a -> repeticoes(player, a) >= 10)) {
 			Conquistas.dar(player, "funcional");
+		}
+	}
+
+	/**
+	 * Rato de Academia: pelo menos uma repetição em cada aparelho e um pouco de corrida na esteira.
+	 * Também é chamado pelo PesoDoJogador, para o caso de a esteira ser o último que faltava.
+	 */
+	public static void verificarRatoDeAcademia(ServerPlayer player) {
+		if (PesoDoJogador.correuNaEsteira(player) && Aparelhos.TODOS.stream().allMatch(a -> repeticoes(player, a) >= 1)) {
+			Conquistas.dar(player, "rato_de_academia");
 		}
 	}
 

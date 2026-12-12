@@ -20,7 +20,7 @@ import net.minecraft.world.level.gamerules.GameRuleCategory;
 
 /**
  * A Maldição do Açúcar (passo 4): um modo opcional, ligado pela regra de jogo
- * /gamerule pacoca:maldicao_do_acucar true (ou em "Mais opções" ao criar o mundo).
+ * /gamerule pacoca:maldicao_do_acucar (ligada por padrão; dá para desligar em "Mais opções" ao criar o mundo).
  *
  * Com a maldição:
  *  - o jogador só consegue comer doces (itens da tag pacoca:doces);
@@ -33,10 +33,11 @@ public final class Maldicao {
 	}
 
 	/**
-	 * A regra de jogo. Desligada por padrão. Fica na categoria "Jogador" da tela de regras.
+	 * A regra de jogo. LIGADA por padrão (a Maldição é o modo principal do mod); quem quiser só as
+	 * paçocas desliga em "Mais opções" ao criar o mundo. Fica na categoria "Jogador" da tela de regras.
 	 * O nome aparece traduzido pela chave gamerule.pacoca.maldicao_do_acucar.
 	 */
-	public static final GameRule<Boolean> MALDICAO_DO_ACUCAR = GameRuleBuilder.forBoolean(false)
+	public static final GameRule<Boolean> MALDICAO_DO_ACUCAR = GameRuleBuilder.forBoolean(true)
 			.category(GameRuleCategory.PLAYER)
 			.buildAndRegister(PacocaMod.id("maldicao_do_acucar"));
 

@@ -2,6 +2,7 @@ package com.fernando.pacoca;
 
 import java.util.Map;
 
+import com.fernando.pacoca.treino.Treino;
 import com.mojang.serialization.Codec;
 
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
@@ -105,6 +106,11 @@ public final class PesoDoJogador {
 	private static final AttachmentType<Integer> CM_NA_ESTEIRA = AttachmentRegistry.create(PacocaMod.id("cm_na_esteira"),
 			builder -> builder.persistent(Codec.INT).copyOnDeath());
 	private static final int CM_DA_MARATONA = 42_000 * 100; // o "_" no número é só para ler melhor, como em JS
+	/** Já correu na esteira alguma vez? (a conquista Rato de Academia pede.) */
+	public static boolean correuNaEsteira(ServerPlayer player) {
+		return player.getAttachedOrElse(CM_NA_ESTEIRA, 0) > 0;
+	}
+
 	/** Quantos cm um tick de corrida na esteira vale (0,28 bloco). */
 	private static final int CM_POR_TICK_NA_ESTEIRA = 28;
 
@@ -180,6 +186,9 @@ public final class PesoDoJogador {
 		}
 		if (player.tickCount % 100 == 0 && corridos + player.getAttachedOrElse(CM_NA_ESTEIRA, 0) >= CM_DA_MARATONA) {
 			Conquistas.dar(player, "maratonista");
+		}
+		if (treino > 0 && player.tickCount % 100 == 0) {
+			Treino.verificarRatoDeAcademia(player); // a esteira pode ter sido o último aparelho que faltava
 		}
 
 		// Sem a maldição seguimos anotando os contadores (para não descontar tudo de uma vez quando ela

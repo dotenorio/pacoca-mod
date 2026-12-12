@@ -1,0 +1,28 @@
+{
+  "parent": "pacoca:lenda/primeiro_treino",
+  "criteria": {
+    "feito": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "pacoca:bicicleta"
+    },
+    "title": {
+      "translate": "advancements.pacoca.lenda.volta_ao_mundo.title"
+    },
+    "description": {
+      "translate": "advancements.pacoca.lenda.volta_ao_mundo.description"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "feito"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

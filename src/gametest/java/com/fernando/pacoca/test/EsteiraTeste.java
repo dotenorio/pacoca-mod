@@ -31,6 +31,10 @@ public class EsteiraTeste implements FabricClientGameTest {
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			TestServerContext server = world.getServer();
 			server.runCommand("time set noon");
+			// Mundo novo sem mexer em nada: a Maldição já vem ligada (é o padrão).
+			if (!server.computeOnServer(s -> s.getGameRules().get(com.fernando.pacoca.Maldicao.MALDICAO_DO_ACUCAR))) {
+				throw new AssertionError("A Maldição do Açúcar devia vir ligada por padrão");
+			}
 			server.runCommand("gamerule pacoca:maldicao_do_acucar true");
 			// Esteira virada para o norte em (0, -60, 0), em cima do chão do mundo plano, e outra ao lado para o print.
 			server.runCommand("setblock 0 -60 0 pacoca:esteira[facing=north]");
@@ -50,6 +54,22 @@ public class EsteiraTeste implements FabricClientGameTest {
 			if (saude < 0.2) {
 				throw new AssertionError("Treinar na esteira devia dar saúde, deu " + saude);
 			}
+
+			// Rato de Academia: já correu na esteira; falta uma repetição em cada aparelho.
+			if (server.computeOnServer(s -> temConquista(s, "rato_de_academia"))) {
+				throw new AssertionError("Rato de Academia não devia sair só com a esteira");
+			}
+			server.runOnServer(s -> {
+				for (var aparelho : com.fernando.pacoca.treino.Aparelhos.TODOS) {
+					com.fernando.pacoca.treino.Treino.repeticao(jogador(s), aparelho);
+				}
+			});
+			context.waitTicks(2);
+			if (!server.computeOnServer(s -> temConquista(s, "rato_de_academia"))) {
+				throw new AssertionError("Esteira + uma repetição em cada aparelho devia dar o Rato de Academia");
+			}
+			System.out.println("[EsteiraTeste] ok: Rato de Academia");
+			context.setScreen(() -> null);
 
 			// Rodada 2: de tênis.
 			server.runOnServer(s -> jogador(s).setItemSlot(EquipmentSlot.FEET, new ItemStack(ModItems.TENIS_DE_CORRIDA)));
@@ -79,6 +99,11 @@ public class EsteiraTeste implements FabricClientGameTest {
 			limparTela(context);
 			context.takeScreenshot("14-esteira-e-tenis");
 		}
+	}
+
+	private static boolean temConquista(MinecraftServer server, String nome) {
+		var conquista = server.getAdvancements().get(com.fernando.pacoca.PacocaMod.id("lenda/" + nome));
+		return conquista != null && jogador(server).getAdvancements().getOrStartProgress(conquista).isDone();
 	}
 
 	private static ServerPlayer jogador(MinecraftServer server) {

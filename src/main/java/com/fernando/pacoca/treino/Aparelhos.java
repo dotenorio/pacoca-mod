@@ -30,6 +30,10 @@ public final class Aparelhos {
 	public static final Aparelho PNEU = new Aparelho("pneu", Estilo.FUNCIONAL, Modo.CLIQUE, 30, 0.35, 1.2f);
 	public static final Aparelho TRENO = new Aparelho("treno", Estilo.FUNCIONAL, Modo.CLIQUE, 15, 0.20, 0.8f);
 
-	/** Os quatro do Treino Funcional "clássico" (a conquista Funcional pede 10 repetições em cada). */
-	public static final List<Aparelho> TREINO_FUNCIONAL = List.of(KETTLEBELL, CAIXA_DE_SALTO, CORDA_NAVAL, PNEU);
+	/** Os cinco do Treino Funcional (a conquista Funcional pede 10 repetições em cada). */
+	public static final List<Aparelho> TREINO_FUNCIONAL = List.of(KETTLEBELL, CAIXA_DE_SALTO, CORDA_NAVAL, PNEU, TRENO);
+
+	/** Todos os aparelhos que contam repetição (a conquista Rato de Academia pede pelo menos uma em cada, e a esteira). */
+	public static final List<Aparelho> TODOS = List.of(SUPINO, BARRA_FIXA, BICICLETA, REMO, HALTERES, RACK,
+			KETTLEBELL, CAIXA_DE_SALTO, CORDA_NAVAL, PNEU, TRENO);
 }

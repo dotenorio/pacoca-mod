@@ -1,0 +1,28 @@
+{
+  "parent": "pacoca:lenda/primeiro_treino",
+  "criteria": {
+    "feito": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "pacoca:supino"
+    },
+    "title": {
+      "translate": "advancements.pacoca.lenda.segunda_dia_de_peito.title"
+    },
+    "description": {
+      "translate": "advancements.pacoca.lenda.segunda_dia_de_peito.description"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "feito"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}
