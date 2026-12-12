@@ -47,6 +47,22 @@ encode(A + 'textures/block/esteira_painel.png', 16, 16, tex(16, 16, (x, y) => {
   return mix([34, 34, 38], [48, 48, 54], rnd() * 0.5);
 }));
 
+// Desligada: a lona parada (sem animação) e o painel apagado. Sorteio próprio, para não mudar as outras texturas.
+{
+  let s2 = 41; const r2 = () => (s2 = (s2 * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+  encode(A + 'textures/block/esteira_lona_parada.png', 16, 16, tex(16, 16, (x, y) => {
+    if (y % 4 === 0) return mix(ranhura, ranhura, 0);
+    return mix(lona, [30, 31, 36], r2() * 0.4);
+  }));
+  encode(A + 'textures/block/esteira_painel_desligado.png', 16, 16, tex(16, 16, (x, y) => {
+    if (x === 0 || y === 0 || x === 15 || y === 15) return mix(metalEscuro, metalEscuro, 0);
+    if (y >= 3 && y <= 8 && x >= 2 && x <= 13) return mix([14, 16, 16], [14, 16, 16], 0); // tela apagada
+    if (y >= 11 && y <= 12 && (x === 4 || x === 5)) return mix([120, 40, 36], [120, 40, 36], 0);
+    if (y >= 11 && y <= 12 && (x === 10 || x === 11)) return mix([60, 200, 90], [60, 200, 90], 0); // o verde chama para ligar
+    return mix([34, 34, 38], [48, 48, 54], r2() * 0.5);
+  }));
+}
+
 // ---------- Esteira: modelo 3D (virado para o norte; o blockstate gira para os outros lados) ----------
 const todas = (t, extra = {}) => Object.fromEntries(['north', 'south', 'east', 'west', 'up', 'down'].map(f => [f, { texture: extra[f] || t }]));
 const el = (from, to, faces) => ({ from, to, faces });
@@ -71,16 +87,22 @@ escrever('models/block/esteira.json', {
   },
   elements: elementos,
 });
-// Um modelo para cada lado: o mesmo, girado em volta do eixo vertical.
-escrever('blockstates/esteira.json', {
-  variants: {
-    'facing=north': { model: 'pacoca:block/esteira' },
-    'facing=east': { model: 'pacoca:block/esteira', y: 90 },
-    'facing=south': { model: 'pacoca:block/esteira', y: 180 },
-    'facing=west': { model: 'pacoca:block/esteira', y: 270 },
-  },
+// Desligada: o mesmo modelo, com a lona parada e o painel apagado.
+escrever('models/block/esteira_desligada.json', {
+  parent: 'pacoca:block/esteira',
+  textures: { lona: 'pacoca:block/esteira_lona_parada', painel: 'pacoca:block/esteira_painel_desligado' },
 });
-escrever('items/esteira.json', { model: { type: 'minecraft:model', model: 'pacoca:block/esteira' } });
+// Um modelo para cada lado: o mesmo, girado em volta do eixo vertical.
+// Ligada ou desligada, virada para cada um dos 4 lados: 8 combinações.
+const giro = { north: 0, east: 90, south: 180, west: 270 };
+const variantes = {};
+for (const [lado, y] of Object.entries(giro)) for (const ligada of [true, false]) {
+  const modelo = { model: ligada ? 'pacoca:block/esteira' : 'pacoca:block/esteira_desligada' };
+  if (y) modelo.y = y;
+  variantes[`facing=${lado},ligada=${ligada}`] = modelo;
+}
+escrever('blockstates/esteira.json', { variants: variantes });
+escrever('items/esteira.json', { model: { type: 'minecraft:model', model: 'pacoca:block/esteira_desligada' } });
 
 // ---------- Tênis de Corrida ----------
 const cores = {

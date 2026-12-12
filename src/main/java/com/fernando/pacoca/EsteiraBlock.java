@@ -4,7 +4,13 @@ import java.util.Map;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -12,6 +18,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -22,6 +30,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * quem corre para a frente fica no lugar, como numa esteira de verdade. Agachado (Shift), o jogador
  * "segura no corrimão" e não é levado.
  *
+ * Ela começa desligada. Botão direito liga e desliga (como apertar o botão verde do painel): só ligada a
+ * lona anda, o painel acende e o treino conta.
+ *
  * Correr em cima dela queima peso (quem conta isso é o PesoDoJogador). Como o jogador não sai do lugar,
  * a estatística de distância corrida quase não anda: por isso a esteira tem a sua própria conta.
  *
@@ -29,6 +40,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * na propriedade FACING. Ela fica salva no "estado" do bloco, como o lado de uma escada ou de um forno.
  */
 public class EsteiraBlock extends HorizontalDirectionalBlock {
+	/** Ligada ou desligada. Fica salva no estado do bloco, junto com o FACING (como "aceso" numa lâmpada de redstone). */
+	public static final BooleanProperty LIGADA = BooleanProperty.create("ligada");
+
 	/**
 	 * Quanto a lona empurra por tick. O atrito do chão "come" parte da velocidade a cada tick, então o
 	 * empurrão se acumula até uns 0,28 bloco/tick, que é a velocidade de quem está correndo (5,6 blocos/s).
@@ -48,13 +62,29 @@ public class EsteiraBlock extends HorizontalDirectionalBlock {
 
 	public EsteiraBlock(Properties properties) {
 		super(properties);
-		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
+		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LIGADA, false));
 	}
 
-	/** Diz ao jogo que este bloco tem a propriedade FACING (senão setValue(FACING, ...) dá erro). */
+	/** Diz ao jogo que este bloco tem as propriedades FACING e LIGADA (senão setValue dá erro). */
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(FACING);
+		builder.add(FACING, LIGADA);
+	}
+
+	/** Botão direito liga ou desliga. "cycle" troca o valor da propriedade (false vira true e vice-versa). */
+	@Override
+	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+		if (!level.isClientSide()) {
+			BlockState novo = state.cycle(LIGADA);
+			level.setBlockAndUpdate(pos, novo);
+			boolean ligada = novo.getValue(LIGADA);
+			level.playSound(null, pos, ligada ? SoundEvents.STONE_BUTTON_CLICK_ON : SoundEvents.STONE_BUTTON_CLICK_OFF,
+					SoundSource.BLOCKS, 1.0f, ligada ? 0.8f : 0.6f);
+			if (player instanceof ServerPlayer serverPlayer) {
+				serverPlayer.sendOverlayMessage(Component.translatable(ligada ? "pacoca.esteira.ligada" : "pacoca.esteira.desligada"));
+			}
+		}
+		return InteractionResult.SUCCESS;
 	}
 
 	/** Ao colocar: o painel fica do lado para onde o jogador está olhando, então ele sobe e já corre para o painel. */
@@ -74,7 +104,7 @@ public class EsteiraBlock extends HorizontalDirectionalBlock {
 	 */
 	@Override
 	public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
-		if (!entity.isShiftKeyDown()) {
+		if (state.getValue(LIGADA) && !entity.isShiftKeyDown()) {
 			Direction frente = state.getValue(FACING);
 			// getStepX/Z: -1, 0 ou 1 conforme o lado. O sinal de menos inverte: a lona anda para trás.
 			Vec3 empurrao = new Vec3(-frente.getStepX(), 0, -frente.getStepZ()).scale(VELOCIDADE_DA_LONA);
@@ -83,8 +113,9 @@ public class EsteiraBlock extends HorizontalDirectionalBlock {
 		super.stepOn(level, pos, state, entity);
 	}
 
-	/** O jogador está em pé numa esteira? Usado pelo PesoDoJogador para contar o treino. */
+	/** O jogador está em pé numa esteira ligada? Usado pelo PesoDoJogador para contar o treino. */
 	public static boolean estaNaEsteira(Entity entity) {
-		return entity.onGround() && entity.level().getBlockState(entity.getOnPos()).getBlock() instanceof EsteiraBlock;
+		BlockState embaixo = entity.level().getBlockState(entity.getOnPos());
+		return entity.onGround() && embaixo.getBlock() instanceof EsteiraBlock && embaixo.getValue(LIGADA);
 	}
 }

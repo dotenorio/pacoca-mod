@@ -1,0 +1,7 @@
+{
+  "parent": "pacoca:block/esteira",
+  "textures": {
+    "lona": "pacoca:block/esteira_lona_parada",
+    "painel": "pacoca:block/esteira_painel_desligado"
+  }
+}

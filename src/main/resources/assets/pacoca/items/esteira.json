@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "pacoca:block/esteira"
+    "model": "pacoca:block/esteira_desligada"
   }
 }

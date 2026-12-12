@@ -1,18 +1,33 @@
 {
   "variants": {
-    "facing=north": {
+    "facing=north,ligada=true": {
       "model": "pacoca:block/esteira"
     },
-    "facing=east": {
+    "facing=north,ligada=false": {
+      "model": "pacoca:block/esteira_desligada"
+    },
+    "facing=east,ligada=true": {
       "model": "pacoca:block/esteira",
       "y": 90
     },
-    "facing=south": {
+    "facing=east,ligada=false": {
+      "model": "pacoca:block/esteira_desligada",
+      "y": 90
+    },
+    "facing=south,ligada=true": {
       "model": "pacoca:block/esteira",
       "y": 180
     },
-    "facing=west": {
+    "facing=south,ligada=false": {
+      "model": "pacoca:block/esteira_desligada",
+      "y": 180
+    },
+    "facing=west,ligada=true": {
       "model": "pacoca:block/esteira",
+      "y": 270
+    },
+    "facing=west,ligada=false": {
+      "model": "pacoca:block/esteira_desligada",
       "y": 270
     }
   }

@@ -41,6 +41,23 @@ public class EsteiraTeste implements FabricClientGameTest {
 			server.runCommand("setblock 3 -60 0 pacoca:esteira[facing=north]");
 			context.waitTicks(5);
 
+			// Desligada (é assim que ela nasce): parado em cima, o jogador não é levado e não treina nada.
+			server.runCommand("tp @a 0.5 -59.75 0.6 180 30");
+			context.waitTicks(30);
+			if (!server.computeOnServer(s -> jogador(s).blockPosition().equals(new BlockPos(0, -60, 0)))) {
+				throw new AssertionError("Desligada, a esteira não devia levar o jogador");
+			}
+			// Liga com o botão direito, mirando na esteira (como o jogador faria).
+			context.getInput().lookAt(new BlockPos(0, -60, 0));
+			context.waitTicks(2);
+			context.getInput().pressKey(o -> o.keyUse);
+			context.waitTicks(5);
+			if (!server.computeOnServer(s -> s.overworld().getBlockState(new BlockPos(0, -60, 0)).getValue(com.fernando.pacoca.EsteiraBlock.LIGADA))) {
+				throw new AssertionError("O botão direito devia ligar a esteira");
+			}
+			System.out.println("[EsteiraTeste] ok: desligada não leva, botão direito liga");
+			server.runCommand("setblock 3 -60 0 pacoca:esteira[facing=north,ligada=true]");
+
 			// Rodada 1: descalço.
 			double semTenis = correrNaEsteira(context, server);
 			System.out.println("[EsteiraTeste] queimou sem tênis: " + semTenis);
