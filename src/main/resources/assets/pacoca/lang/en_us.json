@@ -156,5 +156,17 @@
   "advancements.pacoca.lenda.remador.description": "Pull 200 strokes on the rowing machine",
   "advancements.pacoca.lenda.rato_de_academia.title": "Gym Rat",
   "advancements.pacoca.lenda.rato_de_academia.description": "Use every gym machine, the treadmill, the dumbbells and the kettlebell",
-  "pacoca.comando.vitrine": "Showcase ready: items to the north, gym to the south, the Candy Shop to the east and the Master Candy Maker to the west. Every legend advancement was granted."
+  "pacoca.comando.vitrine": "Showcase ready: items to the north, gym to the south, the Candy Shop to the east and the Master Candy Maker to the west. Every legend advancement was granted.",
+  "pacoca.esteira.ligada": "Treadmill on: run forward (W + Ctrl)",
+  "pacoca.esteira.desligada": "Treadmill off",
+  "pacoca.dica.strap.1": "In your inventory: +25% per rep",
+  "pacoca.dica.strap.2": "on bench, pull-up bar, bike, rower, dumbbells and rack",
+  "pacoca.dica.garrafinha.1": "In your off hand (F key):",
+  "pacoca.dica.garrafinha.2": "training costs half the hunger",
+  "pacoca.dica.cinto_de_levantar.1": "Worn as leggings: +25% on functional",
+  "pacoca.dica.cinto_de_levantar.2": "training (box, rope, tire, sled and kettlebell)",
+  "pacoca.dica.tenis_de_corrida.1": "Worn: running, outside or on the treadmill,",
+  "pacoca.dica.tenis_de_corrida.2": "burns 50% more weight",
+  "pacoca.dica.relogio_esportivo.1": "In your inventory: shows your heart rate",
+  "pacoca.dica.relogio_esportivo.2": "on screen (it rises as you train)"
 }

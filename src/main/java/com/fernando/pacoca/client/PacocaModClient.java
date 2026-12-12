@@ -19,5 +19,6 @@ public class PacocaModClient implements ClientModInitializer {
 		BarraDePeso.initialize();
 		BarraDeSaude.initialize();
 		RelogioHud.initialize();
+		DicasDosAcessorios.initialize();
 	}
 }

@@ -156,5 +156,17 @@
   "advancements.pacoca.lenda.remador.description": "Dê 200 remadas no remo",
   "advancements.pacoca.lenda.rato_de_academia.title": "Rato de Academia",
   "advancements.pacoca.lenda.rato_de_academia.description": "Use todos os aparelhos da academia, a esteira, os halteres e o kettlebell",
-  "pacoca.comando.vitrine": "Vitrine montada: itens ao norte, academia ao sul, Doceria a leste e o Doceiro Mestre a oeste. Todas as conquistas da lenda foram marcadas."
+  "pacoca.comando.vitrine": "Vitrine montada: itens ao norte, academia ao sul, Doceria a leste e o Doceiro Mestre a oeste. Todas as conquistas da lenda foram marcadas.",
+  "pacoca.esteira.ligada": "Esteira ligada: corra para a frente (W + Ctrl)",
+  "pacoca.esteira.desligada": "Esteira desligada",
+  "pacoca.dica.strap.1": "No inventário: +25% em cada repetição",
+  "pacoca.dica.strap.2": "no supino, barra, bicicleta, remo, halteres e rack",
+  "pacoca.dica.garrafinha.1": "Na mão esquerda (tecla F):",
+  "pacoca.dica.garrafinha.2": "o treino gasta metade da fome",
+  "pacoca.dica.cinto_de_levantar.1": "Vestido no lugar da calça: +25% no treino",
+  "pacoca.dica.cinto_de_levantar.2": "funcional (caixa, corda, pneu, trenó e kettlebell)",
+  "pacoca.dica.tenis_de_corrida.1": "Calçado: correr, na rua ou na esteira,",
+  "pacoca.dica.tenis_de_corrida.2": "queima 50% mais peso",
+  "pacoca.dica.relogio_esportivo.1": "No inventário: mostra os seus batimentos",
+  "pacoca.dica.relogio_esportivo.2": "na tela (sobem com o treino)"
 }

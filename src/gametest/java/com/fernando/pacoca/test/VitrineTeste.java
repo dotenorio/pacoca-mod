@@ -43,6 +43,15 @@ public class VitrineTeste implements FabricClientGameTest {
 			System.out.println("[VitrineTeste] academia: " + server.computeOnServer(VitrineTeste::ondeEstaoOsAparelhos));
 			verdade(server, "a academia foi montada", s -> ondeEstaoOsAparelhos(s).split(";").length == 11);
 
+			// Os acessórios explicam no tooltip onde usar e o que fazem.
+			String dica = context.computeOnClient(mc -> new net.minecraft.world.item.ItemStack(com.fernando.pacoca.ModItems.GARRAFINHA)
+					.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(mc.level), mc.player, net.minecraft.world.item.TooltipFlag.NORMAL)
+					.stream().map(net.minecraft.network.chat.Component::getString).toList().toString());
+			System.out.println("[VitrineTeste] tooltip da garrafinha: " + dica);
+			if (!dica.contains("metade da fome") && !dica.contains("half the hunger")) {
+				throw new AssertionError("O tooltip da garrafinha devia explicar o uso: " + dica);
+			}
+
 			// Print: de cima, olhando o centro da vitrine.
 			// Do alto, ao sul da academia, olhando para o norte: dá para ver os quatro lados da vitrine.
 			server.runCommand("gamemode spectator @a"); // espectador fica parado no ar (no criativo ele cairia)
