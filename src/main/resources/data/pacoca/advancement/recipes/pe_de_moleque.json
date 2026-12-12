@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "tem_pacoca": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "pacoca:pacoca"
+          }
+        ]
+      }
+    },
+    "tem_honey_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:honey_bottle"
+          }
+        ]
+      }
+    },
+    "ja_tem_a_receita": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": "pacoca:pe_de_moleque"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tem_pacoca",
+      "tem_honey_bottle",
+      "ja_tem_a_receita"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "pacoca:pe_de_moleque"
+    ]
+  }
+}

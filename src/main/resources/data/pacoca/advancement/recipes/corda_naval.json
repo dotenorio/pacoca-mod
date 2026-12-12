@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "tem_iron_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:iron_ingot"
+          }
+        ]
+      }
+    },
+    "tem_lead": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:lead"
+          }
+        ]
+      }
+    },
+    "ja_tem_a_receita": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": "pacoca:corda_naval"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tem_iron_ingot",
+      "tem_lead",
+      "ja_tem_a_receita"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "pacoca:corda_naval"
+    ]
+  }
+}

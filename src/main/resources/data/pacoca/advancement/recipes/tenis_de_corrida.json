@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "tem_string": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:string"
+          }
+        ]
+      }
+    },
+    "tem_leather": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:leather"
+          }
+        ]
+      }
+    },
+    "tem_slime_ball": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:slime_ball"
+          }
+        ]
+      }
+    },
+    "ja_tem_a_receita": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": "pacoca:tenis_de_corrida"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tem_string",
+      "tem_leather",
+      "tem_slime_ball",
+      "ja_tem_a_receita"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "pacoca:tenis_de_corrida"
+    ]
+  }
+}

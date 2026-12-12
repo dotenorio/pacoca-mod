@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "tem_cooked_chicken": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:cooked_chicken"
+          }
+        ]
+      }
+    },
+    "tem_baked_potato": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:baked_potato"
+          }
+        ]
+      }
+    },
+    "tem_bowl": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:bowl"
+          }
+        ]
+      }
+    },
+    "ja_tem_a_receita": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": "pacoca:frango_com_batata_doce"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tem_cooked_chicken",
+      "tem_baked_potato",
+      "tem_bowl",
+      "ja_tem_a_receita"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "pacoca:frango_com_batata_doce"
+    ]
+  }
+}
