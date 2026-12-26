@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 12,
+    "separation": 6,
+    "salt": 26122026
+  },
+  "structures": [
+    {
+      "structure": "pacoca:vila_doceira",
+      "weight": 1
+    }
+  ]
+}

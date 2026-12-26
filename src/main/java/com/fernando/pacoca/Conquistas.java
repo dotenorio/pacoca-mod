@@ -14,6 +14,12 @@ public final class Conquistas {
 	private Conquistas() {
 	}
 
+	/** O jogador já tem a conquista lenda/<nome>? */
+	public static boolean tem(ServerPlayer player, String nome) {
+		AdvancementHolder conquista = player.level().getServer().getAdvancements().get(PacocaMod.id("lenda/" + nome));
+		return conquista != null && player.getAdvancements().getOrStartProgress(conquista).isDone();
+	}
+
 	/** Dá a conquista data/pacoca/advancement/lenda/<nome>.json, se o jogador ainda não tem. */
 	public static void dar(ServerPlayer player, String nome) {
 		AdvancementHolder conquista = player.level().getServer().getAdvancements().get(PacocaMod.id("lenda/" + nome));

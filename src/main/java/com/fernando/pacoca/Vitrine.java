@@ -39,15 +39,21 @@ public final class Vitrine {
 		int x = p.getX(), y = p.getY(), z = p.getZ();
 
 		// 1. Terreno: limpa a área e faz um chão de grama.
-		rodar(fonte, "fill %d %d %d %d %d %d minecraft:air".formatted(x - 18, y, z - 12, x + 22, y + 8, z + 12));
-		rodar(fonte, "fill %d %d %d %d %d %d minecraft:grass_block".formatted(x - 18, y - 1, z - 12, x + 22, y - 1, z + 12));
+		rodar(fonte, "fill %d %d %d %d %d %d minecraft:air".formatted(x - 18, y, z - 12, x + 24, y + 8, z + 12));
+		rodar(fonte, "fill %d %d %d %d %d %d minecraft:grass_block".formatted(x - 18, y - 1, z - 12, x + 24, y - 1, z + 12));
 		rodar(fonte, "time set noon");
 		rodar(fonte, "weather clear");
 
-		// 2. Leste: a Doceria (a mesma peça que nasce nas vilas, com o baú e a Dona Benedita zumbi).
+		// 2. Leste: a Doceria (a mesma peça da Vila Doceira, com o canavial, o baú e a Dona Benedita zumbi).
 		// A peça tem uma camada de chão embaixo, por isso o y - 1.
-		BlockPos doceria = new BlockPos(x + 12, y - 1, z - 4);
-		rodar(fonte, "place template pacoca:village/plains/doceria %d %d %d".formatted(doceria.getX(), doceria.getY(), doceria.getZ()));
+		BlockPos doceria = new BlockPos(x + 12, y - 1, z - 11);
+		rodar(fonte, "place template pacoca:vila_doceira/doceria %d %d %d".formatted(doceria.getX(), doceria.getY(), doceria.getZ()));
+		// Na vila, os blocos de encaixe (jigsaw) viram outra coisa; com /place template eles ficam lá. Tiramos à mão.
+		for (int[] saida : new int[][] {{2, 0}, {0, 4}, {2, 14}}) {
+			rodar(fonte, "setblock %d %d %d air".formatted(doceria.getX() + saida[0], doceria.getY() + 1, doceria.getZ() + saida[1]));
+			rodar(fonte, "setblock %d %d %d dirt_path".formatted(doceria.getX() + saida[0], doceria.getY(), doceria.getZ() + saida[1]));
+		}
+		rodar(fonte, "setblock %d %d %d grass_block".formatted(doceria.getX(), doceria.getY(), doceria.getZ() + 9));
 
 		// 3. Oeste: o Doceiro Mestre (nível 5) trabalhando na Panela de Doces, num chão de Bloco de Paçoca.
 		rodar(fonte, "fill %d %d %d %d %d %d pacoca:pacoca_block".formatted(x - 13, y - 1, z - 1, x - 11, y - 1, z + 1));
@@ -70,14 +76,14 @@ public final class Vitrine {
 			// O último é o Mapa da Doceria, apontando para a Doceria que acabamos de montar.
 			ItemStack stack = i < itens.size()
 					? new ItemStack(itens.get(i))
-					: MapaDaDoceria.criarMapa(level, doceria.offset(4, 1, 4));
+					: MapaDaDoceria.criarMapa(level, doceria.offset(7, 1, 4));
 			BlockPos naParede = new BlockPos(x - porFileira / 2 + i % porFileira, y + 2 - i / porFileira, paredeZ + 1);
 			ItemFrame moldura = new ItemFrame(level, naParede, Direction.SOUTH); // pendurada virada para o sul
 			moldura.setItem(stack, false);
 			level.addFreshEntity(moldura);
 		}
 
-		// 6. Todas as conquistas da lenda (abre os capítulos da história: é só fechar com Esc).
+		// 6. Todas as conquistas da lenda (abre o último capítulo da história: é só fechar com Esc).
 		rodar(fonte, "advancement grant @s from pacoca:lenda/root");
 
 		fonte.sendSuccess(() -> Component.translatable("pacoca.comando.vitrine"), false);

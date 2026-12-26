@@ -1,0 +1,1077 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/streets/corner_01",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:oak_planks"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:grass_block"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:grass_block",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            },
+            {
+              "processor_type": "pacoca:rua_desvia_de_casa"
+            }
+          ]
+        },
+        "projection": "terrain_matching"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/streets/corner_02",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:oak_planks"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:grass_block"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:grass_block",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            },
+            {
+              "processor_type": "pacoca:rua_desvia_de_casa"
+            }
+          ]
+        },
+        "projection": "terrain_matching"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/streets/corner_03",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:oak_planks"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:grass_block"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:grass_block",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            },
+            {
+              "processor_type": "pacoca:rua_desvia_de_casa"
+            }
+          ]
+        },
+        "projection": "terrain_matching"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/streets/straight_01",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:oak_planks"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:grass_block"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:grass_block",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            },
+            {
+              "processor_type": "pacoca:rua_desvia_de_casa"
+            }
+          ]
+        },
+        "projection": "terrain_matching"
+      },
+      "weight": 4
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/streets/straight_02",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:oak_planks"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:grass_block"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:grass_block",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            },
+            {
+              "processor_type": "pacoca:rua_desvia_de_casa"
+            }
+          ]
+        },
+        "projection": "terrain_matching"
+      },
+      "weight": 4
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/streets/straight_03",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:oak_planks"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:grass_block"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:grass_block",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            },
+            {
+              "processor_type": "pacoca:rua_desvia_de_casa"
+            }
+          ]
+        },
+        "projection": "terrain_matching"
+      },
+      "weight": 7
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/streets/straight_04",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:oak_planks"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:grass_block"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:grass_block",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            },
+            {
+              "processor_type": "pacoca:rua_desvia_de_casa"
+            }
+          ]
+        },
+        "projection": "terrain_matching"
+      },
+      "weight": 7
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/streets/straight_05",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:oak_planks"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:grass_block"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:grass_block",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            },
+            {
+              "processor_type": "pacoca:rua_desvia_de_casa"
+            }
+          ]
+        },
+        "projection": "terrain_matching"
+      },
+      "weight": 3
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/streets/straight_06",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:oak_planks"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:grass_block"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:grass_block",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            },
+            {
+              "processor_type": "pacoca:rua_desvia_de_casa"
+            }
+          ]
+        },
+        "projection": "terrain_matching"
+      },
+      "weight": 4
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/streets/crossroad_01",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:oak_planks"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:grass_block"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:grass_block",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            },
+            {
+              "processor_type": "pacoca:rua_desvia_de_casa"
+            }
+          ]
+        },
+        "projection": "terrain_matching"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/streets/crossroad_02",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:oak_planks"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:grass_block"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:grass_block",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            },
+            {
+              "processor_type": "pacoca:rua_desvia_de_casa"
+            }
+          ]
+        },
+        "projection": "terrain_matching"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/streets/crossroad_03",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:oak_planks"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:grass_block"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:grass_block",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            },
+            {
+              "processor_type": "pacoca:rua_desvia_de_casa"
+            }
+          ]
+        },
+        "projection": "terrain_matching"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/streets/crossroad_04",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:oak_planks"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:grass_block"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:grass_block",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            },
+            {
+              "processor_type": "pacoca:rua_desvia_de_casa"
+            }
+          ]
+        },
+        "projection": "terrain_matching"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/streets/crossroad_05",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:oak_planks"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:grass_block"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:grass_block",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            },
+            {
+              "processor_type": "pacoca:rua_desvia_de_casa"
+            }
+          ]
+        },
+        "projection": "terrain_matching"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/streets/crossroad_06",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:oak_planks"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:grass_block"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:grass_block",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            },
+            {
+              "processor_type": "pacoca:rua_desvia_de_casa"
+            }
+          ]
+        },
+        "projection": "terrain_matching"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/streets/turn_01",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:oak_planks"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt_path",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:grass_block"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:grass_block",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:dirt",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "block": "minecraft:water",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "output_state": "minecraft:water"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            },
+            {
+              "processor_type": "pacoca:rua_desvia_de_casa"
+            }
+          ]
+        },
+        "projection": "terrain_matching"
+      },
+      "weight": 3
+    }
+  ],
+  "fallback": "pacoca:vila_doceira/terminators"
+}

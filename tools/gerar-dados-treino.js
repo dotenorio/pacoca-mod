@@ -19,7 +19,7 @@ comFormato('remo', ['  W', 'IRI', 'III'], { I, W: 'minecraft:red_wool', R: 'mine
 comFormato('rack', ['I I', 'IBI', 'PPP'], { I, B: 'minecraft:iron_block', P });
 comFormato('caixa_de_salto', ['PPP', 'PSP', 'PPP'], { P, S: 'minecraft:stick' });
 comFormato('corda_naval', ['L L', 'L L', 'III'], { I, L: 'minecraft:lead' });
-comFormato('pneu', ['SSS', 'SDS', 'SSS'], { S: 'minecraft:slime_ball', D: 'minecraft:black_dye' });
+comFormato('pneu', [' S ', 'SDS', ' S '], { S: 'minecraft:slime_ball', D: 'minecraft:black_dye' });
 comFormato('treno', ['S S', 'III', 'PPP'], { I, P, S: 'minecraft:stick' });
 comFormato('portico_da_prova', ['IFI', 'I I', 'I I'], { I, F: 'minecraft:white_banner' });
 comFormato('halteres', ['IXI'], { I, X: 'minecraft:stick' }, 1, 'equipment');
@@ -88,7 +88,7 @@ escrever('pacoca/dialog/lenda/capitulo_6.json', {
   type: 'minecraft:notice',
   title: { text: 'Vida Nova', color: 'green', bold: true },
   body: [
-    paragrafo('Você cruza o pórtico, respira fundo e sente: o açúcar não manda mais em você.'),
+    paragrafo('Você respira fundo e sente: o açúcar não manda mais em você.'),
     paragrafo('A Maldição do Açúcar se desfaz como paçoca na boca. Você pode comer o que quiser de novo.'),
     paragrafo('Dona Benedita aparece com o caderno da vovó aberto numa página nova: "Doceria Fit". Ela sorri: "Doce também é cuidar da gente."'),
     paragrafo('Fim da Maldição do Açúcar. A Doceria agora vende as receitas fit.'),
@@ -97,7 +97,7 @@ escrever('pacoca/dialog/lenda/capitulo_6.json', {
 });
 fs.writeFileSync(D + 'pacoca/function/lenda/capitulo_6.mcfunction',
   '# Capítulo 6: Vida Nova (fim da Maldição do Açúcar)\n# Chamado pela recompensa da conquista lenda/vida_nova; @s é o jogador que a ganhou.\n'
-  + 'playsound minecraft:ui.toast.challenge_complete master @s ~ ~ ~ 1 1\ndialog show @s pacoca:lenda/capitulo_6\n');
+  + 'playsound minecraft:ui.toast.challenge_complete master @s ~ ~ ~ 1 1\ntag @s add pacoca.capitulo_6\n');
 
 // ---------- Doceria Fit: as trocas que o Doceiro ganha no final ----------
 const trocas = [

@@ -8,22 +8,22 @@
   "body": [
     {
       "type": "minecraft:plain_message",
-      "contents": "Dizem os mais velhos das planícies que, antigamente, toda vila tinha um Doceiro.",
+      "contents": "Dizem os mais velhos que, no bosque rosa das cerejeiras, havia uma vila que só fazia doces.",
       "width": 300
     },
     {
       "type": "minecraft:plain_message",
-      "contents": "Ele mexia a Panela de Doces dia e noite, e a vila inteira cheirava a amendoim torrado.",
+      "contents": "Os Doceiros mexiam a Panela dia e noite, e o bosque inteiro cheirava a amendoim torrado.",
       "width": 300
     },
     {
       "type": "minecraft:plain_message",
-      "contents": "Até que os zumbis vieram... e os Doceiros sumiram, um por um.",
+      "contents": "Até que os zumbis vieram e os Doceiros sumiram, um por um. Sem eles, o açúcar azedou e virou maldição: quem prova um doce não quer comer mais nada, e fica cada dia mais pesado. Como você.",
       "width": 300
     },
     {
       "type": "minecraft:plain_message",
-      "contents": "Dessa época só sobrou a paçoca que você tem nas mãos. Prove-a. E, se passar por uma vila das planícies, procure uma casinha de telhado rosa.",
+      "contents": "Dessa época só sobraram estas paçocas e um mapa velho, com um X vermelho. Siga o X até o bosque rosa e procure a casinha de telhado rosa. Se alguém sabe quebrar a maldição, está lá.",
       "width": 300
     }
   ],

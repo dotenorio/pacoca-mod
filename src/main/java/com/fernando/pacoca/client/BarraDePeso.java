@@ -2,6 +2,7 @@ package com.fernando.pacoca.client;
 
 import com.fernando.pacoca.FaixaDePeso;
 import com.fernando.pacoca.Maldicao;
+import com.fernando.pacoca.ModItems;
 import com.fernando.pacoca.PacocaMod;
 import com.fernando.pacoca.PesoDoJogador;
 
@@ -14,6 +15,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 
 /**
  * Desenha a barra de peso no HUD, logo acima da barra de fome (lado direito da barra de itens).
@@ -33,7 +35,11 @@ public final class BarraDePeso {
 	/** Mesma largura da barra de fome: 10 coxinhas de 8 px, encostadas (81 px). */
 	private static final int LARGURA_TOTAL = 81;
 	/** Espaço que sobra à direita para o número (cabe "100%"). */
-	private static final int LARGURA_BARRA = 58;
+	private static final int LARGURA_BARRA = 47;
+	/** O ícone à esquerda da barra: um item desenhado com metade do tamanho (8 px) e uma folga. */
+	private static final int LARGURA_DO_ICONE = 11;
+	/** A paçoca: é o doce que engorda. */
+	private static final Item ICONE = ModItems.PACOCA;
 	private static final int ALTURA_BARRA = 5;
 	/** Cada linha de barras do HUD (corações, fome, ar...) ocupa 10 px de altura. */
 	static final int ALTURA_DA_LINHA = 10;
@@ -69,7 +75,7 @@ public final class BarraDePeso {
 			return;
 		}
 		double peso = PesoDoJogador.get(player);
-		desenharBarra(graphics, ID, true, peso / PesoDoJogador.MAXIMO, FaixaDePeso.de(peso).corDaBarra,
+		desenharBarra(graphics, ID, true, ICONE, peso / PesoDoJogador.MAXIMO, FaixaDePeso.de(peso).corDaBarra,
 				String.valueOf(Math.round(peso)), 40, 60);
 	}
 
@@ -77,11 +83,21 @@ public final class BarraDePeso {
 	 * Desenha uma barra na linha "id" de uma das pilhas: a da direita (fome) ou a da esquerda (corações).
 	 * "int... marcas" é um parâmetro que aceita quantos números você quiser, como (...marcas: number[]) no TS.
 	 */
-	static void desenharBarra(GuiGraphicsExtractor graphics, Identifier id, boolean naDireita, double fracao, int cor, String texto, int... marcas) {
+	static void desenharBarra(GuiGraphicsExtractor graphics, Identifier id, boolean naDireita, Item icone, double fracao, int cor, String texto, int... marcas) {
 		// getHeight devolve a que altura (contando de baixo da tela) fica esta linha.
 		int topo = graphics.guiHeight() - HudStatusBarHeightRegistry.getHeight(id);
 		// A barra de fome termina em "meio + 91"; a de corações começa em "meio - 91".
 		int esquerda = naDireita ? graphics.guiWidth() / 2 + 91 - LARGURA_TOTAL : graphics.guiWidth() / 2 - 91;
+
+		// O item tem 16x16. A "pose" é como o transform do CSS: translate + scale(0.5) deixa com 8x8.
+		graphics.pose().pushMatrix();
+		graphics.pose().translate(esquerda, topo);
+		graphics.pose().scale(0.5f, 0.5f);
+		graphics.item(icone.getDefaultInstance(), 0, 0);
+		graphics.pose().popMatrix();
+
+		int inicioDaLinha = esquerda;
+		esquerda += LARGURA_DO_ICONE; // a barra começa depois do ícone
 		int y = topo + 2; // centraliza os 5 px da barra na linha de 9 px
 
 		// fill(x1, y1, x2, y2, cor) pinta um retângulo. x2/y2 NÃO entram (como slice(início, fim) no JS).
@@ -98,6 +114,6 @@ public final class BarraDePeso {
 
 		// O texto, encostado à direita. O "true" no fim desenha com sombra, como os números do HUD.
 		Font font = Minecraft.getInstance().font;
-		graphics.text(font, texto, esquerda + LARGURA_TOTAL - font.width(texto), topo + 1, COR_TEXTO, true);
+		graphics.text(font, texto, inicioDaLinha + LARGURA_TOTAL - font.width(texto), topo + 1, COR_TEXTO, true);
 	}
 }

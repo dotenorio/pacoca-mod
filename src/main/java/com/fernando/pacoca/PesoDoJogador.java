@@ -36,8 +36,8 @@ public final class PesoDoJogador {
 
 	public static final double MINIMO = 0;
 	public static final double MAXIMO = 100;
-	/** Todo jogador começa no meio do peso ideal (40 a 60). */
-	public static final double INICIAL = 50;
+	/** Todo jogador já começa sentindo a maldição: Acima do peso (61 a 80), um pouco lento. */
+	public static final double INICIAL = 75;
 
 	/**
 	 * O peso em si. "double" e não "int" porque o exercício tira pedacinhos (0,025 por pulo, por exemplo).
@@ -65,17 +65,18 @@ public final class PesoDoJogador {
 			Items.PUMPKIN_PIE, 4.0);
 
 	// Quanto o exercício queima. As estatísticas do jogo contam distância em centímetros.
-	/** Correr: 1 de peso a cada 40 blocos. */
-	private static final double QUEIMA_POR_CM_CORRIDO = 1.0 / (40 * 100);
-	/** Nadar (estilo crawl, com Ctrl na água): 1 de peso a cada 25 blocos. */
-	private static final double QUEIMA_POR_CM_NADADO = 1.0 / (25 * 100);
+	// Na rua queima pouco de propósito: quem emagrece rápido é quem treina nos aparelhos.
+	/** Correr: 1 de peso a cada 200 blocos. */
+	private static final double QUEIMA_POR_CM_CORRIDO = 1.0 / (200 * 100);
+	/** Nadar (estilo crawl, com Ctrl na água): 1 de peso a cada 125 blocos. */
+	private static final double QUEIMA_POR_CM_NADADO = 1.0 / (125 * 100);
 	/** Pular: 40 pulos = 1 de peso. */
 	private static final double QUEIMA_POR_PULO = 1.0 / 40;
 	/**
-	 * Correr na esteira: a mesma conta da corrida (correndo se faz 0,28 bloco por tick), com 50% de bônus
-	 * por ser treino. Dá 1 de peso a cada ~5 segundos.
+	 * Correr na esteira: 1 de peso a cada ~27 blocos (correndo se faz 0,28 bloco por tick).
+	 * Dá 1 de peso a cada ~5 segundos, bem mais que correr na rua.
 	 */
-	private static final double QUEIMA_POR_TICK_NA_ESTEIRA = 0.28 * 100 * QUEIMA_POR_CM_CORRIDO * 1.5;
+	private static final double QUEIMA_POR_TICK_NA_ESTEIRA = 0.28 * 1.5 / 40;
 	/** Com o Tênis de Corrida, correr (na rua ou na esteira) queima 50% a mais. */
 	private static final double BONUS_DO_TENIS = 1.5;
 

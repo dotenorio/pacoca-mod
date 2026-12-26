@@ -10,7 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /**
- * Testa o Mapa da Doceria: cria um mundo plano COM estruturas (vilas), entra nele e confere
+ * Testa o Mapa da Doceria: cria um mundo normal (com biomas e vilas), entra nele e confere
  * se o jogador ganhou o mapa. Também tira um print do jogador segurando o mapa.
  */
 public class MapaDaDoceriaTeste implements FabricClientGameTest {
@@ -19,9 +19,9 @@ public class MapaDaDoceriaTeste implements FabricClientGameTest {
 	public void runTest(ClientGameTestContext context) {
 		Janela.ajustar(context);
 
-		// O mundo de teste padrão vem sem estruturas: ligamos para as vilas (e a Doceria) nascerem.
+		// O mundo de teste padrão é plano e sem estruturas; a Vila Doceira precisa do bosque de cerejeiras.
 		try (TestSingleplayerContext world = context.worldBuilder().adjustSettings(s -> {
-			s.setGenerateStructures(true);
+			Mundos.normal(s);
 			Mundos.semMaldicao(s);
 		}).create()) {
 			TestServerContext server = world.getServer();

@@ -1,5 +1,7 @@
 package com.fernando.pacoca;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
@@ -10,7 +12,6 @@ import net.minecraft.core.SectionPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -19,17 +20,18 @@ import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.level.biome.BiomeResolver;
 import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
-import net.minecraft.world.level.levelgen.structure.BuiltinStructures;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureCheckResult;
-import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
-import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
 import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import org.jspecify.annotations.Nullable;
@@ -43,14 +45,14 @@ public final class MapaDaDoceria {
 	/** Marca que fica salva no jogador para ele não ganhar outro mapa toda vez que entrar. */
 	private static final String TAG_GANHOU_MAPA = "pacoca.ganhou_mapa_da_doceria";
 
-	/** A peça da vila que é a nossa Doceria (o arquivo data/pacoca/structure/village/plains/doceria.nbt). */
-	private static final Identifier PECA_DOCERIA = PacocaMod.id("village/plains/doceria");
-
-	/**
-	 * Quantos "anéis" de vilas procurar ao redor do jogador. As vilas ficam a ~34 chunks umas das
-	 * outras, então 8 anéis é uns 4 mil blocos para cada lado. Mais que isso trava o jogo na entrada.
-	 */
-	private static final int ANEIS_DE_BUSCA = 8;
+	/** Até onde procurar, em blocos para cada lado. */
+	private static final int RAIO_DE_BUSCA = 8000;
+	/** Até este desnível (em blocos) o terreno em volta da Doceria conta como plano. */
+	private static final int DESNIVEL_ACEITAVEL = 20;
+	/** Quantos blocos a mais vale andar para chegar numa vila em terreno plano. */
+	private static final int DESVIO_POR_TERRENO_PLANO = 1000;
+	/** Altura em que olhamos o bioma: bem acima do chão, para não cair num bioma de caverna. */
+	private static final int ALTURA_DO_BIOMA = 200;
 
 	/** Zoom do mapa: 2 é o mesmo dos mapas do cartógrafo (cada pixel = 4 blocos). */
 	private static final byte ZOOM = 2;
@@ -89,6 +91,7 @@ public final class MapaDaDoceria {
 		player.getInventory().add(criarMapa(level, doceria));
 		player.getInventory().add(new ItemStack(ModItems.PACOCA, PACOCAS_PARA_A_VIAGEM));
 		player.sendSystemMessage(Component.translatable("pacoca.mapa_da_doceria.ganhou").withStyle(ChatFormatting.LIGHT_PURPLE));
+		player.sendSystemMessage(frase(distancia(player.blockPosition(), doceria)).copy().withStyle(ChatFormatting.LIGHT_PURPLE));
 	}
 
 	/** Monta o item: um mapa centrado na Doceria, com o terreno já desenhado e um X vermelho. */
@@ -103,62 +106,95 @@ public final class MapaDaDoceria {
 	}
 
 	/**
-	 * Procura a Doceria mais próxima. A Doceria não é uma estrutura sozinha: ela é uma das casas que
-	 * podem aparecer numa vila de planície. Então andamos pelas vilas de planície mais próximas, em anéis
-	 * cada vez maiores (igual ao /locate), e olhamos as peças de cada vila até achar uma Doceria.
+	 * Procura a Vila Doceira mais próxima e devolve o centro da Doceria dela.
+	 *
+	 * Vilas nascem numa grade: uma vaga por quadrado, num chunk sorteado pela seed. Primeiro olhamos só o BIOMA
+	 * de cada vaga, que é uma conta rápida, e guardamos as que caem num bosque de cerejeiras. Depois conferimos
+	 * de verdade, da mais perto para a mais longe.
+	 *
+	 * Bosques de cerejeiras ficam em montanhas, e subir encosta pesado e lento é chato. Por isso, se a mais próxima
+	 * estiver numa ladeira, aceitamos outra um pouco mais longe em terreno mais plano. Se não houver, fica a próxima.
 	 */
 	public static @Nullable BlockPos encontrarDoceria(ServerLevel level, BlockPos origem) {
 		if (!level.getServer().getWorldGenSettings().options().generateStructures()) {
 			return null; // mundo criado com "Gerar estruturas" desligado
 		}
-
-		Holder<Structure> vila = level.registryAccess().lookupOrThrow(Registries.STRUCTURE).get(BuiltinStructures.VILLAGE_PLAINS).orElse(null);
+		Holder<Structure> vila = level.registryAccess().lookupOrThrow(Registries.STRUCTURE).get(VilaDoceira.VILA).orElse(null);
 		if (vila == null) {
 			return null;
 		}
 
-		// O "posicionamento" diz em que grade as vilas nascem (uma a cada ~34 chunks, num ponto sorteado pela seed).
+		ChunkGeneratorStructureState gerador = level.getChunkSource().getGeneratorState();
 		RandomSpreadStructurePlacement grade = null;
-		for (StructurePlacement placement : level.getChunkSource().getGeneratorState().getPlacementsForStructure(vila)) {
+		for (StructurePlacement placement : gerador.getPlacementsForStructure(vila)) {
 			if (placement instanceof RandomSpreadStructurePlacement spread) {
 				grade = spread;
 			}
 		}
 		if (grade == null) {
-			return null;
+			return null; // este mundo não tem o bioma (ex.: superplano)
 		}
 
-		long seed = level.getChunkSource().getGeneratorState().getLevelSeed();
-		StructureManager estruturas = level.structureManager();
+		BiomeResolver biomas = level.getChunkSource().getGenerator().getBiomeSource().createUncachedResolver(gerador.randomState());
 		int chunkX = SectionPos.blockToSectionCoord(origem.getX());
 		int chunkZ = SectionPos.blockToSectionCoord(origem.getZ());
-
-		for (int anel = 0; anel <= ANEIS_DE_BUSCA; anel++) {
-			BlockPos maisPerto = null;
-			// Só as casas da borda do anel (as de dentro já foram vistas nos anéis anteriores).
-			for (int dx = -anel; dx <= anel; dx++) {
-				for (int dz = -anel; dz <= anel; dz++) {
-					if (Math.abs(dx) != anel && Math.abs(dz) != anel) {
-						continue;
-					}
-					ChunkPos alvo = grade.getPotentialStructureChunk(seed, chunkX + grade.spacing() * dx, chunkZ + grade.spacing() * dz);
-					BlockPos doceria = doceriaNaVila(level, estruturas, vila.value(), grade, alvo);
-					if (doceria != null && (maisPerto == null || origem.distSqr(doceria) < origem.distSqr(maisPerto))) {
-						maisPerto = doceria;
-					}
+		int aneis = RAIO_DE_BUSCA / 16 / grade.spacing();
+		List<ChunkPos> candidatos = new ArrayList<>();
+		for (int dx = -aneis; dx <= aneis; dx++) {
+			for (int dz = -aneis; dz <= aneis; dz++) {
+				ChunkPos vaga = grade.getPotentialStructureChunk(gerador.getLevelSeed(), chunkX + grade.spacing() * dx, chunkZ + grade.spacing() * dz);
+				// O jogo guarda um bioma a cada 4 blocos, por isso o ">> 2" (dividir por 4).
+				if (vila.value().biomes().contains(biomas.getNoiseBiome(vaga.getMiddleBlockX() >> 2, ALTURA_DO_BIOMA >> 2, vaga.getMiddleBlockZ() >> 2))) {
+					candidatos.add(vaga);
 				}
 			}
-			if (maisPerto != null) {
-				return maisPerto;
+		}
+		// Como candidatos.sort((a, b) => dist(a) - dist(b)) no TS.
+		candidatos.sort(Comparator.comparingDouble(vaga -> distancia(origem, vaga.getMiddleBlockPosition(0))));
+		BlockPos maisProxima = null;
+		for (ChunkPos vaga : candidatos) {
+			if (maisProxima != null
+					&& distancia(origem, vaga.getMiddleBlockPosition(0)) > distancia(origem, maisProxima) + DESVIO_POR_TERRENO_PLANO) {
+				break; // longe demais para valer o desvio
+			}
+			BlockPos doceria = doceriaNaVila(level, vila.value(), grade, vaga);
+			if (doceria == null) {
+				continue;
+			}
+			if (desnivel(level, gerador.randomState(), doceria) <= DESNIVEL_ACEITAVEL) {
+				return doceria;
+			}
+			if (maisProxima == null) {
+				maisProxima = doceria;
 			}
 		}
-		return null;
+		return maisProxima;
 	}
 
-	/** Se existe uma vila de planície neste chunk e ela tem uma Doceria, devolve o centro da Doceria. */
-	private static @Nullable BlockPos doceriaNaVila(ServerLevel level, StructureManager estruturas, Structure vila,
-			StructurePlacement grade, ChunkPos chunk) {
-		// Checagem rápida (bioma, sorteio): descarta a maioria dos chunks sem carregar nada.
+	/** Diferença entre o ponto mais alto e o mais baixo do terreno em volta, medida em 9 pontos (uma grade 3x3). */
+	private static int desnivel(ServerLevel level, RandomState randomState, BlockPos centro) {
+		int menor = Integer.MAX_VALUE;
+		int maior = Integer.MIN_VALUE;
+		for (int dx = -24; dx <= 24; dx += 24) {
+			for (int dz = -24; dz <= 24; dz += 24) {
+				// Calcula a altura pela seed, sem gerar o terreno.
+				int altura = level.getChunkSource().getGenerator().getBaseHeight(centro.getX() + dx, centro.getZ() + dz,
+						Heightmap.Types.WORLD_SURFACE_WG, level, randomState);
+				menor = Math.min(menor, altura);
+				maior = Math.max(maior, altura);
+			}
+		}
+		return maior - menor;
+	}
+
+	/** Distância andando no plano, sem contar a altura. */
+	static double distancia(BlockPos a, BlockPos b) {
+		return Math.hypot(a.getX() - b.getX(), a.getZ() - b.getZ());
+	}
+
+	/** Se existe uma Vila Doceira neste chunk, devolve o centro da Doceria. */
+	private static @Nullable BlockPos doceriaNaVila(ServerLevel level, Structure vila, StructurePlacement grade, ChunkPos chunk) {
+		StructureManager estruturas = level.structureManager();
 		if (estruturas.checkStructurePresence(chunk, vila, grade, false) == StructureCheckResult.START_NOT_PRESENT) {
 			return null;
 		}
@@ -168,13 +204,15 @@ public final class MapaDaDoceria {
 		if (inicio == null || !inicio.isValid()) {
 			return null;
 		}
-		for (StructurePiece peca : inicio.getPieces()) {
-			if (peca instanceof PoolElementStructurePiece pecaDaVila
-					&& pecaDaVila.getElement() instanceof SinglePoolElement elemento
-					&& elemento.getTemplateLocation().equals(PECA_DOCERIA)) {
-				return peca.getBoundingBox().getCenter();
-			}
-		}
-		return null;
+		PoolElementStructurePiece doceria = VilaDoceira.acharDoceria(inicio);
+		return doceria == null ? null : VilaDoceira.porDentro(doceria).getCenter();
+	}
+
+	/** Quão longe fica a vila, em blocos arredondados, com uma frase para cada faixa de distância. */
+	static Component frase(double distancia) {
+		String faixa = distancia <= 500 ? "perto" : distancia <= 1500 ? "media" : distancia <= 3000 ? "longe" : "muito_longe";
+		int passo = distancia < 1000 ? 50 : 100;
+		long arredondada = Math.max(1, Math.round(distancia / passo)) * passo;
+		return Component.translatable("pacoca.mapa_da_doceria.distancia." + faixa, arredondada);
 	}
 }

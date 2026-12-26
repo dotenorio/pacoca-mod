@@ -13,8 +13,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -24,7 +26,7 @@ import net.minecraft.world.phys.Vec3;
  * aparelho, criamos uma entidade invisível no lugar do banco e montamos o jogador nela. É um "item display"
  * vazio: não aparece, não cai, não tem colisão. Shift desmonta (o próprio jogo faz isso), e aí o assento some.
  *
- * Guardamos em memória qual assento é de qual aparelho: Map<id do assento, posição do aparelho>.
+ * Guardamos em memória de qual aparelho é cada assento e quem sentou nele: Map<id do assento, Lugar>.
  */
 public final class Assento {
 	private Assento() {
@@ -33,7 +35,13 @@ public final class Assento {
 	/** Marca dos nossos assentos. Um assento que sobrou de antes (o servidor fechou) é apagado ao carregar. */
 	private static final String MARCA = "pacoca_assento";
 
-	private static final Map<UUID, BlockPos> APARELHO_DO_ASSENTO = new HashMap<>();
+	private record Lugar(BlockPos aparelho, UUID jogador) {
+	}
+
+	private static final Map<UUID, Lugar> APARELHO_DO_ASSENTO = new HashMap<>();
+
+	/** Quanto o olhar desce ao sentar, em graus. Reto para a frente (0), não dava para ver o aparelho. */
+	private static final float OLHAR = 30;
 
 	/**
 	 * Onde fica o banco de cada aparelho, em pixels, com o aparelho virado para o norte (como nos modelos).
@@ -56,10 +64,11 @@ public final class Assento {
 				for (ServerLevel level : server.getAllLevels()) {
 					Entity assento = level.getEntity(entrada.getKey());
 					if (assento != null) {
-						boolean aparelhoSumiu = !(level.getBlockState(entrada.getValue()).getBlock() instanceof AparelhoBlock);
+						boolean aparelhoSumiu = !(level.getBlockState(entrada.getValue().aparelho()).getBlock() instanceof AparelhoBlock);
 						if (assento.getPassengers().isEmpty() || aparelhoSumiu) {
 							assento.ejectPassengers();
 							assento.discard();
+							levantar(level, entrada.getValue());
 							return true;
 						}
 						return false;
@@ -77,6 +86,31 @@ public final class Assento {
 		});
 	}
 
+	/**
+	 * Põe em pé, ao lado do aparelho, quem acabou de levantar. O jogo deixaria o jogador na posição do assento, e
+	 * a do remo fica um pouco abaixo do piso: ele afundava no bloco e sufocava.
+	 */
+	private static void levantar(ServerLevel level, Lugar lugar) {
+		if (!(level.getPlayerByUUID(lugar.jogador()) instanceof ServerPlayer player) || !player.isAlive() || player.isPassenger()) {
+			return;
+		}
+		Vec3 centro = Vec3.atBottomCenterOf(lugar.aparelho());
+		if (player.position().distanceTo(centro) > 2) {
+			return; // já foi para outro lugar (um teleporte, por exemplo)
+		}
+		Direction atras = player.getDirection().getOpposite();
+		for (Direction lado : new Direction[] {atras, atras.getClockWise(), atras.getCounterClockWise(), atras.getOpposite()}) {
+			Vec3 destino = centro.relative(lado, 1);
+			AABB corpo = player.getDimensions(Pose.STANDING).makeBoundingBox(destino);
+			boolean temChao = !level.noCollision(player, corpo.move(0, -0.5, 0));
+			if (temChao && level.noCollision(player, corpo)) {
+				player.teleportTo(destino.x, destino.y, destino.z);
+				return;
+			}
+		}
+		player.teleportTo(centro.x, centro.y + 1, centro.z); // tudo fechado em volta: em cima do aparelho
+	}
+
 	/** Senta o jogador no aparelho em "pos". Se ele já está sentado em algo, não faz nada. */
 	public static void sentar(ServerPlayer player, BlockPos pos, BlockState state, Aparelho aparelho) {
 		if (player.isPassenger()) {
@@ -92,11 +126,11 @@ public final class Assento {
 		assento.addTag(MARCA);
 		// Registra ANTES de pôr no mundo: o ENTITY_LOAD (lá em cima) dispara já no addFreshEntity e apagaria
 		// um assento que ele não conhece.
-		APARELHO_DO_ASSENTO.put(assento.getUUID(), pos.immutable());
+		APARELHO_DO_ASSENTO.put(assento.getUUID(), new Lugar(pos.immutable(), player.getUUID()));
 		level.addFreshEntity(assento);
 
 		// Vira o jogador para a frente do aparelho (para o guidão, o volante ou a barra) e senta.
-		player.connection.teleport(assento.getX(), assento.getY(), assento.getZ(), frente.toYRot(), 0);
+		player.connection.teleport(assento.getX(), assento.getY(), assento.getZ(), frente.toYRot(), OLHAR);
 		player.startRiding(assento, true, true);
 	}
 
@@ -106,8 +140,8 @@ public final class Assento {
 		if (veiculo == null) {
 			return null;
 		}
-		BlockPos pos = APARELHO_DO_ASSENTO.get(veiculo.getUUID());
-		if (pos != null && player.level().getBlockState(pos).getBlock() instanceof AparelhoBlock bloco) {
+		Lugar lugar = APARELHO_DO_ASSENTO.get(veiculo.getUUID());
+		if (lugar != null && player.level().getBlockState(lugar.aparelho()).getBlock() instanceof AparelhoBlock bloco) {
 			return bloco.aparelho();
 		}
 		return null;

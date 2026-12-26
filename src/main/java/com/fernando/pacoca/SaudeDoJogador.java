@@ -27,7 +27,7 @@ import com.fernando.pacoca.treino.ProvaHibrida;
  *
  * A saúde só sobe, e sobe de três jeitos:
  *  - ficando no peso ideal (0,5% por minuto);
- *  - treinando (por enquanto, a esteira: 0,5% para cada 1 de peso queimado nela);
+ *  - treinando nos aparelhos (0,5% para cada 1 de peso queimado neles);
  *  - comendo comida fit (quanto cada uma dá fica no ComidaFit).
  */
 public final class SaudeDoJogador {
@@ -43,21 +43,29 @@ public final class SaudeDoJogador {
 			.copyOnDeath()
 			.syncWith(ByteBufCodecs.DOUBLE, AttachmentSyncPredicate.targetOnly()));
 
-	/** Peso ideal: a cada minuto (1.200 ticks) nele, +0,5%. Um dia inteiro do jogo (20 min) dá +10%. */
+	/**
+	 * Peso ideal: a cada minuto (1.200 ticks) nele, +0,5%, mas só para quem treinou hoje (no dia do jogo).
+	 * Sem isso, bastava ficar parado no peso ideal e ninguém precisava dos aparelhos.
+	 */
 	private static final int TICKS_POR_MINUTO = 1200;
 	private static final double SAUDE_POR_MINUTO_NO_PESO_IDEAL = 0.5;
 
 	/** Treino: quanto de saúde vale cada 1 de peso queimado treinando. */
 	public static final double SAUDE_POR_PESO_TREINADO = 0.5;
 
-	/** Sem completar a Prova Híbrida, a saúde para em 99%: a prova é um dos requisitos para os 100%. */
-	private static final double MAXIMO_SEM_A_PROVA = 99;
+	/**
+	 * A saúde para em 99% até o jogador fazer as duas coisas que quebram a maldição: completar a Prova Híbrida
+	 * e comer a Paçoca Dourada.
+	 */
+	private static final double MAXIMO_COM_A_MALDICAO = 99;
+	/** Marca salva no jogador: já avisamos, aos 99%, o que falta. */
+	private static final String TAG_AVISOU_O_QUE_FALTA = "pacoca.avisou_o_que_falta";
 
 	/**
 	 * O que precisa de qual título para ser fabricado (com a maldição ligada). Quem não está aqui é livre.
 	 * Map.of só aceita até 10 pares; com mais que isso usamos Map.ofEntries(Map.entry(chave, valor), ...).
 	 */
-	private static final Map<Item, TituloDeSaude> RECEITAS_BLOQUEADAS = Map.ofEntries(
+	static final Map<Item, TituloDeSaude> RECEITAS_BLOQUEADAS = Map.ofEntries(
 			// Iniciante (20%): esteira, tênis e as primeiras receitas fit
 			Map.entry(ModBlocks.ESTEIRA.asItem(), TituloDeSaude.INICIANTE),
 			Map.entry(ModItems.TENIS_DE_CORRIDA, TituloDeSaude.INICIANTE),
@@ -87,6 +95,10 @@ public final class SaudeDoJogador {
 			Map.entry(ModBlocks.PORTICO_DA_PROVA.asItem(), TituloDeSaude.ATLETA),
 			Map.entry(ModItems.RELOGIO_ESPORTIVO, TituloDeSaude.ATLETA));
 
+	/** Em que dia do jogo foi o último treino num aparelho. */
+	private static final AttachmentType<Long> DIA_DO_ULTIMO_TREINO = AttachmentRegistry.create(PacocaMod.id("dia_do_ultimo_treino"),
+			builder -> builder.persistent(Codec.LONG).copyOnDeath());
+
 	/** Conquista "No Ponto": quantos ticks seguidos no peso ideal (um dia do jogo = 24.000). */
 	private static final AttachmentType<Integer> TICKS_NO_PONTO = AttachmentRegistry.create(PacocaMod.id("ticks_no_ponto"),
 			builder -> builder.persistent(Codec.INT).copyOnDeath());
@@ -98,8 +110,11 @@ public final class SaudeDoJogador {
 				if (!player.isAlive() || !Maldicao.estaAmaldicoado(player)) {
 					continue; // "continue" pula para o próximo jogador do for
 				}
+				if (get(player) >= MAXIMO_COM_A_MALDICAO) {
+					ultimoPasso(player);
+				}
 				boolean noPesoIdeal = FaixaDePeso.de(PesoDoJogador.get(player)) == FaixaDePeso.PESO_IDEAL;
-				if (player.tickCount % TICKS_POR_MINUTO == 0 && noPesoIdeal) {
+				if (player.tickCount % TICKS_POR_MINUTO == 0 && noPesoIdeal && treinouHoje(player)) {
 					somar(player, SAUDE_POR_MINUTO_NO_PESO_IDEAL);
 				}
 				if (player.tickCount % 20 == 0) {
@@ -111,6 +126,24 @@ public final class SaudeDoJogador {
 				}
 			}
 		});
+	}
+
+	private static boolean comeuADourada(ServerPlayer player) {
+		return Conquistas.tem(player, "mestre_pacoqueiro");
+	}
+
+	private static boolean podeQuebrarAMaldicao(ServerPlayer player) {
+		return ProvaHibrida.completou(player) && comeuADourada(player);
+	}
+
+	/** Aos 99%: se já fez as duas coisas, chega aos 100%; senão, diz (uma vez só) o que falta. */
+	private static void ultimoPasso(ServerPlayer player) {
+		if (podeQuebrarAMaldicao(player)) {
+			set(player, MAXIMO);
+		} else if (player.addTag(TAG_AVISOU_O_QUE_FALTA)) {
+			String falta = comeuADourada(player) ? "prova" : ProvaHibrida.completou(player) ? "dourada" : "as_duas";
+			player.sendSystemMessage(Component.translatable("pacoca.saude.falta." + falta).withStyle(ChatFormatting.GOLD));
+		}
 	}
 
 	/** Lê a saúde (0 a 100). Funciona no cliente também. */
@@ -125,11 +158,12 @@ public final class SaudeDoJogador {
 	/** Muda a saúde direto (comandos e testes). Também avisa se o título mudou. */
 	public static void set(ServerPlayer player, double saude) {
 		TituloDeSaude antes = titulo(player);
-		double maximo = ProvaHibrida.completou(player) ? MAXIMO : MAXIMO_SEM_A_PROVA;
+		double maximo = podeQuebrarAMaldicao(player) ? MAXIMO : MAXIMO_COM_A_MALDICAO;
 		player.setAttached(SAUDE, Mth.clamp(saude, 0, maximo));
 		TituloDeSaude depois = titulo(player);
 		if (depois.aPartirDe > antes.aPartirDe) {
 			subiuDeTitulo(player, depois);
+			ReceitasPorTitulo.sincronizar(player); // as receitas do título novo aparecem na hora
 		}
 		if (depois == TituloDeSaude.SAUDAVEL) {
 			VidaNova.quebrarMaldicao(player);
@@ -145,7 +179,16 @@ public final class SaudeDoJogador {
 
 	/** Chamado pelo PesoDoJogador com o peso que o jogador queimou treinando. */
 	public static void treinou(ServerPlayer player, double pesoQueimado) {
+		if (pesoQueimado <= 0) {
+			return; // correr na rua também passa por aqui, com 0 de treino
+		}
+		player.setAttached(DIA_DO_ULTIMO_TREINO, ComidaFit.hoje(player));
 		somar(player, pesoQueimado * SAUDE_POR_PESO_TREINADO);
+	}
+
+	public static boolean treinouHoje(ServerPlayer player) {
+		Long dia = player.getAttached(DIA_DO_ULTIMO_TREINO); // Long com L maiúsculo pode ser null
+		return dia != null && dia == ComidaFit.hoje(player);
 	}
 
 	/** Título novo: som de nível, o nome no meio da tela e, no chat, o que foi liberado. */

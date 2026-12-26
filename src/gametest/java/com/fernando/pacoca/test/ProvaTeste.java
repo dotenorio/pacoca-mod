@@ -65,7 +65,11 @@ public class ProvaTeste implements FabricClientGameTest {
 
 			// Atleta (92%): larga.
 			server.runOnServer(s -> SaudeDoJogador.set(jogador(s), 92));
-			server.runOnServer(s -> usarBloco(s, PORTICO));
+			// Clique de verdade, mirando no vão entre as colunas (antes só as colunas, finas, aceitavam).
+			server.runCommand("tp @a 0.5 -60 2.5 180 30");
+			context.waitTicks(5);
+			context.getInput().holdKeyFor(o -> o.keyUse, 2);
+			context.waitTicks(3);
 			Ajudante.verdade(server, NOME, "Atleta larga a prova", s -> ProvaHibrida.emAndamento(jogador(s)));
 
 			correr(context, server);
@@ -99,23 +103,29 @@ public class ProvaTeste implements FabricClientGameTest {
 			System.out.println("[ProvaTeste] kettlebell: " + server.computeOnServer(s -> Treino.repeticoes(jogador(s), Aparelhos.KETTLEBELL)));
 			Ajudante.verdade(server, NOME, "a saúde para em 99% antes de completar a prova", s -> SaudeDoJogador.get(jogador(s)) <= 99);
 
-			// Chegada: botão direito no pórtico.
+			// Chegada: basta passar por baixo do arco.
 			server.runOnServer(s -> jogador(s).setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY));
-			server.runOnServer(s -> usarBloco(s, PORTICO));
+			server.runCommand("tp @a 0.5 -60 0.5 180 0");
+			context.waitTicks(5);
 			Ajudante.verdade(server, NOME, "completou a prova", s -> ProvaHibrida.completou(jogador(s)));
 			Ajudante.verdade(server, NOME, "ganhou a conquista Prova Híbrida", s -> temConquista(s, "prova_hibrida"));
+			// Falta a Paçoca Dourada: sem ela a maldição não quebra.
+			Ajudante.verdade(server, NOME, "sem a Paçoca Dourada, para em 99%",
+					s -> SaudeDoJogador.get(jogador(s)) == 99 && !VidaNova.curado(jogador(s)));
+			server.runCommand("advancement grant @a only pacoca:lenda/mestre_pacoqueiro");
+			context.waitTicks(5);
 			Ajudante.verdade(server, NOME, "chegou a 100% de saúde", s -> SaudeDoJogador.get(jogador(s)) == 100);
 			Ajudante.verdade(server, NOME, "a maldição quebrou", s -> VidaNova.curado(jogador(s)));
 			Ajudante.verdade(server, NOME, "ganhou a conquista Vida Nova", s -> temConquista(s, "vida_nova"));
 			Ajudante.verdade(server, NOME, "a Dona Benedita vende Açaí (Doceria Fit)", ProvaTeste::doceiraVendeAcai);
-			context.waitTicks(3);
-			Ajudante.verdade(server, NOME, "o jogador não está mais amaldiçoado", s -> !Maldicao.estaAmaldicoado(jogador(s)));
 
 			// Print 21: o capítulo final da lenda (a recompensa da conquista abre o diálogo).
 			context.waitTicks(20);
 			context.runOnClient(mc -> mc.gui.hud.getChat().clearMessages(false));
 			context.takeScreenshot("21-vida-nova");
 			context.setScreen(() -> null);
+			context.waitTicks(3); // o capítulo aberto pausa o jogo; fechado, o servidor volta a rodar
+			Ajudante.verdade(server, NOME, "o jogador não está mais amaldiçoado", s -> !Maldicao.estaAmaldicoado(jogador(s)));
 		}
 	}
 

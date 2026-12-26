@@ -7,7 +7,8 @@
     "CraftingMenuMixin",
     "LivingEntityMixin",
     "VillagerMixin",
-    "VillagerProfessionMixin"
+    "VillagerProfessionMixin",
+    "ZombieVillagerAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

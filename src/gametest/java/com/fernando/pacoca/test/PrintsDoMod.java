@@ -37,9 +37,14 @@ public class PrintsDoMod implements FabricClientGameTest {
 			server.runCommand("gamemode spectator @a"); // câmera livre, sem mão aparecendo
 
 			// Cenário 1: a Doceria (o chão do mundo plano fica em y = -61)
-			server.runCommand("place template pacoca:village/plains/doceria 0 -61 0");
-			// Na vila, o bloco jigsaw da entrada vira um degrau; com /place template ele fica lá. Trocamos à mão.
-			server.runCommand("setblock 0 -61 4 minecraft:oak_stairs[facing=east]");
+			server.runCommand("place template pacoca:vila_doceira/doceria -3 -61 0");
+			// Na vila, os blocos de encaixe (jigsaw) viram outra coisa; com /place template eles ficam lá. Tiramos à mão.
+			for (String saida : new String[] {"-1 %d 0", "-3 %d 4", "-1 %d 14"}) {
+				server.runCommand("setblock " + saida.formatted(-60) + " air");
+				context.waitTicks(3); // o caminho debaixo do encaixe ainda vira terra; só depois refazemos
+				server.runCommand("setblock " + saida.formatted(-61) + " dirt_path");
+			}
+			server.runCommand("setblock -3 -61 9 grass_block");
 
 			// Cenário 2: o Doceiro (nível Mestre) ao lado do tacho
 			server.runCommand("setblock -4 -60 12 pacoca:panela_de_doces");
@@ -62,6 +67,8 @@ public class PrintsDoMod implements FabricClientGameTest {
 			cena(context, server, "tp @a -4.5 -57 -3.5", new BlockPos(4, -59, 4), "01-doceria");
 			// Olha para a cela (canto x=6..7, z=6..7 do molde): pilar com o vão, verga e alavanca
 			cena(context, server, "tp @a 2.5 -60 4.5", new BlockPos(7, -60, 6), "02-dentro-da-doceria");
+			// O canavial, ao lado da casa
+			cena(context, server, "tp @a 1.5 -56 18.5", new BlockPos(5, -60, 11), "24-canavial");
 			cena(context, server, "tp @a -5.5 -58.4 15.5", new BlockPos(-5, -59, 12), "03-doceiro");
 			cena(context, server, "tp @a -8.5 -58.4 28.5", new BlockPos(-9, -59, 24), "04-itens");
 

@@ -8,17 +8,22 @@
   "body": [
     {
       "type": "minecraft:plain_message",
-      "contents": "Dona Benedita pisca, cospe um pedaço de carne podre e abre um sorriso.",
+      "contents": "\"Quanto tempo eu dormi? E você... esse andar pesado é a Maldição do Açúcar! Para quebrar:\"",
       "width": 300
     },
     {
       "type": "minecraft:plain_message",
-      "contents": "\"Quanto tempo eu dormi? A minha panela ainda está aí? Me dá um minutinho que eu volto pro batente!\"",
+      "contents": "1) Abra a cela com a alavanca da parede.\n2) Compre comigo até eu virar Mestre e coma a Paçoca Dourada.\n3) Chegue ao peso ideal, treine e complete a Prova Híbrida.",
       "width": 300
     },
     {
       "type": "minecraft:plain_message",
-      "contents": "Deixe a cela aberta: ela vai voltar para a Panela de Doces. Só um Doceiro de verdade sabe usá-la.",
+      "contents": "\"Comece por uma Esteira: 4 ferros, 3 tapetes pretos e 1 redstone. O Tênis leva 2 couros, 2 linhas e 2 slimes do baú.\"",
+      "width": 300
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": "\"Sem esmeraldas? Plante as canas aqui ao lado, que eu compro o açúcar. E o Caderno relembra tudo.\"",
       "width": 300
     }
   ],

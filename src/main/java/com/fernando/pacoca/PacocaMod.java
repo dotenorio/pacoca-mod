@@ -28,10 +28,14 @@ public class PacocaMod implements ModInitializer {
 		ModItems.initialize();
 		ModBlocks.initialize();
 		ModVillagers.initialize();
+		VilaDoceira.initialize();
 		OficioDeDoceiro.initialize();
 		MapaDaDoceria.initialize();
 		Maldicao.initialize();
-		ReceitasDaAcademia.initialize();
+		ReceitasPorTitulo.initialize();
+		PassosDaHistoria.initialize();
+		TempoDaCura.initialize();
+		EntradaNaDoceria.initialize();
 		PesoDoJogador.initialize();
 		EfeitosDoPeso.initialize();
 		SaudeDoJogador.initialize();
@@ -39,6 +43,7 @@ public class PacocaMod implements ModInitializer {
 		RelogioEsportivo.initialize();
 		ProvaHibrida.initialize();
 		VidaNova.initialize();
+		Capitulos.initialize(); // depois da saúde e da prova: se dois capítulos saem juntos, abre só o último
 		ComandosDaMaldicao.initialize();
 		LOGGER.info("Paçoca carregada! Bom apetite.");
 	}

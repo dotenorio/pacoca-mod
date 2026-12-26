@@ -1,5 +1,6 @@
 package com.fernando.pacoca.test;
 
+import com.fernando.pacoca.FaixaDePeso;
 import com.fernando.pacoca.ModItems;
 import com.fernando.pacoca.PesoDoJogador;
 
@@ -14,7 +15,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Testa a barra de peso: começa em 50, doce faz subir, correr e pular fazem descer,
+ * Testa a barra de peso: começa em 75, doce faz subir, correr e pular fazem descer,
  * e o número chega certinho no cliente (é o que a barra desenha). Tira dois prints da barra.
  */
 public class PesoTeste implements FabricClientGameTest {
@@ -30,6 +31,12 @@ public class PesoTeste implements FabricClientGameTest {
 			server.runCommand("tp @a ~ ~ ~ 0 -10"); // olha para o horizonte
 
 			conferir(context, server, PesoDoJogador.INICIAL, "o peso inicial");
+			if (server.computeOnServer(s -> FaixaDePeso.de(PesoDoJogador.get(jogador(s)))) != FaixaDePeso.ACIMA_DO_PESO) {
+				throw new AssertionError("O jogador devia começar Acima do peso");
+			}
+
+			server.runOnServer(s -> PesoDoJogador.set(jogador(s), 50));
+			conferir(context, server, 50, "no meio do ideal");
 			print(context, "08-peso-ideal");
 
 			// 8 Pés de Moleque (4 cada) = +32 → 82, já na faixa "muito acima".
@@ -37,14 +44,15 @@ public class PesoTeste implements FabricClientGameTest {
 			conferir(context, server, 82, "depois de 8 pés de moleque");
 			print(context, "09-peso-muito-acima");
 
-			// Correr 1.200 blocos (1 a cada 40 → -30) e pular 40 vezes (-1): 82 - 31 = 51.
+			// Correr 1.200 blocos (1 a cada 200 → -6), nadar 250 (1 a cada 125 → -2) e pular 40 vezes (-1): 82 - 9 = 73.
 			// Em vez de correr de verdade, somamos direto nas estatísticas que o PesoDoJogador lê.
 			server.runOnServer(s -> {
 				ServerPlayer player = jogador(s);
 				player.awardStat(Stats.SPRINT_ONE_CM, 1200 * 100);
+				player.awardStat(Stats.SWIM_ONE_CM, 250 * 100);
 				player.awardStat(Stats.JUMP, 40);
 			});
-			conferir(context, server, 51, "depois de correr e pular");
+			conferir(context, server, 73, "depois de correr, nadar e pular");
 
 			// O peso nunca passa de 100: comer além disso não estoura a barra.
 			server.runOnServer(s -> PesoDoJogador.set(jogador(s), 98));

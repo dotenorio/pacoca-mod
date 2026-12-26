@@ -91,6 +91,7 @@ public class AcademiaTeste implements FabricClientGameTest {
 			context.getInput().holdKeyFor(o -> o.keyShift, 3); // Shift levanta
 			context.waitTicks(5);
 			Ajudante.verdade(server, NOME, "Shift levantou do supino", s -> !jogador(s).isPassenger());
+			emPeDepoisDe(context, server, "supino");
 
 			// --- Bicicleta: senta e pedala (W) por 2,5 s: 2 trechos de 10 m ---
 			server.runCommand("tp @a 6.5 -60 2.5 180 20");
@@ -106,6 +107,7 @@ public class AcademiaTeste implements FabricClientGameTest {
 			print(context, "25-bicicleta");
 			context.getInput().holdKeyFor(o -> o.keyShift, 3);
 			context.waitTicks(5);
+			emPeDepoisDe(context, server, "bicicleta");
 
 			// --- Remo: senta e rema (W) ---
 			server.runCommand("tp @a 9.5 -60 2.5 180 20");
@@ -119,6 +121,8 @@ public class AcademiaTeste implements FabricClientGameTest {
 			context.waitTicks(5);
 			Ajudante.verdade(server, NOME, "o assento sumiu depois de levantar", s -> jogador(s).level()
 					.getEntitiesOfClass(net.minecraft.world.entity.Display.ItemDisplay.class, jogador(s).getBoundingBox().inflate(20), e -> true).isEmpty());
+
+			emPeDepoisDe(context, server, "remo");
 
 			// --- Barra fixa: entre as colunas, 2 pulos = 2 barras ---
 			server.runCommand("tp @a 3.5 -60 0.5 180 0");
@@ -183,10 +187,18 @@ public class AcademiaTeste implements FabricClientGameTest {
 		}
 	}
 
+	/** Quem levanta fica em pé no piso, fora de qualquer bloco (antes, quem saía do remo afundava no chão). */
+	private static void emPeDepoisDe(ClientGameTestContext context, TestServerContext server, String aparelho) {
+		context.waitTicks(15);
+		Ajudante.verdade(server, NOME, "levantar do aparelho deixa em pé no piso: " + aparelho, s -> Math.abs(jogador(s).getY() + 60) < 0.01
+				&& jogador(s).onGround() && jogador(s).level().noCollision(jogador(s)));
+	}
+
 	/** Print do jogador no aparelho, com a câmera na frente dele (como apertar F5 duas vezes), sem HUD. */
 	private static void print(ClientGameTestContext context, String nome) {
 		context.runOnClient(mc -> {
 			mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+			mc.player.setXRot(0); // quem senta olha para baixo, e a câmera de frente segue o olhar
 			mc.gui.hud.toggle();
 		});
 		context.waitTicks(5);

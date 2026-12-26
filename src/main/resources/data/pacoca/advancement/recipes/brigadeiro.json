@@ -11,26 +11,6 @@
         ]
       }
     },
-    "tem_sugar": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": "minecraft:sugar"
-          }
-        ]
-      }
-    },
-    "tem_milk_bucket": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": "minecraft:milk_bucket"
-          }
-        ]
-      }
-    },
     "ja_tem_a_receita": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
@@ -41,8 +21,6 @@
   "requirements": [
     [
       "tem_cocoa_beans",
-      "tem_sugar",
-      "tem_milk_bucket",
       "ja_tem_a_receita"
     ]
   ],

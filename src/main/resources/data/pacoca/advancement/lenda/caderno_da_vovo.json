@@ -1,5 +1,5 @@
 {
-  "parent": "pacoca:lenda/root",
+  "parent": "pacoca:lenda/cheirinho_de_amendoim",
   "criteria": {
     "feito": {
       "trigger": "minecraft:inventory_changed",

@@ -1,5 +1,6 @@
 package com.fernando.pacoca.treino;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -49,5 +50,14 @@ public class AparelhoItem extends Item {
 			Treino.repeticao(player, aparelho);
 		}
 		return stack;
+	}
+
+	/** Soltou o botão antes de completar a subida: explica que é para segurar. */
+	@Override
+	public boolean releaseUsing(ItemStack stack, Level level, LivingEntity entity, int ticksQueFaltavam) {
+		if (entity instanceof ServerPlayer player && Treino.repeticoes(player, aparelho) == 0) {
+			player.sendSystemMessage(Component.translatable("pacoca.treino.segure"));
+		}
+		return false;
 	}
 }

@@ -1,0 +1,20 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "pacoca:vila_doceira/doceria",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "pacoca:degraus_da_doceria"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty"
+}

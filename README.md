@@ -25,18 +25,21 @@ E os **fazendeiros** (aldeões de nível 1) podem vender 4 paçocas por 1 esmera
 Uma história contada em conquistas (aba própria na tela de Progressos) e diálogos:
 
 1. Pegue uma paçoca: começa a lenda.
-2. Nas **vilas de planície** pode surgir uma **Doceria** (casinha de telhado rosa). No baú está o
-   *Caderno de Receitas da Vovó*, uma Maçã Dourada e uma Poção Arremessável de Fraqueza.
+2. No **bosque de cerejeiras** fica a **Vila Doceira**, que sempre tem uma **Doceria** (casinha de telhado
+   rosa, com um canavial ao lado). Ao entrar nela pela primeira vez, você passa a renascer ali. No baú estão o
+   *Caderno de Receitas da Vovó*, uma Maçã Dourada, uma Poção Arremessável de Fraqueza, mudas de cana,
+   3 bolas de slime e 2 esmeraldas.
 3. Na cela de grades está a **Dona Benedita**, a última Doceira, transformada em aldeã zumbi.
-   Pelo vão no pilar da cela, arremesse a poção nela e dê a maçã dourada; depois abra a porta
-   com a alavanca da parede.
-4. Curada, ela volta a trabalhar na **Panela de Doces** e vende Paçoca Picante, bolo, maçã dourada
-   e, no nível Mestre, a **Paçoca Dourada**.
+   Pelo vão no pilar da cela, arremesse a poção nela e dê a maçã dourada. Uma barra no alto da tela conta
+   quanto falta para ela acordar; enquanto isso, plante as canas no canteiro livre ao lado da casa.
+   Quando ela acordar, abra a cela com a alavanca da parede.
+4. Curada, ela volta a trabalhar na **Panela de Doces** e vende Paçoca Picante, bolo, maçã dourada,
+   bolas de slime e, no nível Mestre, a **Paçoca Dourada**.
 
 A Panela de Doces só funciona com Doceiros: aldeões desempregados a ignoram.
 
-Para testar rápido no criativo: `/place template pacoca:village/plains/doceria` coloca a doceria
-na sua frente, e `/locate structure minecraft:village_plains` acha uma vila de planície.
+Para testar rápido no criativo: `/place template pacoca:vila_doceira/doceria` coloca a doceria
+na sua frente, e `/locate structure pacoca:vila_doceira` acha uma Vila Doceira.
 
 ## A Maldição do Açúcar (ligada por padrão)
 
@@ -44,13 +47,16 @@ Todo mundo novo já vem com ela. Para jogar sem, desligue em "Mais opções" ao 
 ou use `/gamerule pacoca:maldicao_do_acucar false`.
 O design completo está em [docs/design-maldicao-do-acucar.md](docs/design-maldicao-do-acucar.md).
 
-1. **Começo:** o jogador ganha o **Mapa da Doceria** (X vermelho na Doceria mais próxima) e 4 paçocas.
+1. **Começo:** o jogador ganha o **Mapa da Doceria** (X vermelho numa Doceria próxima) e 4 paçocas,
+   já **Acima do peso** (75): um pouco lento. O chat diz a distância até a vila e explica a barra de peso.
 2. **Só doces:** paçocas, pé de moleque, brigadeiro, biscoito, mel, torta de abóbora e bolo. O resto é recusado.
-3. **Peso (0 a 100, barra à direita, acima da fome):** doce engorda; correr, nadar e pular emagrecem.
+3. **Peso (0 a 100, barra à direita, acima da fome):** doce engorda; treinar nos aparelhos emagrece
+   rápido; correr (1 a cada 200 blocos), nadar (1 a cada 125) e pular emagrecem devagar.
    Cada faixa tem efeitos: abaixo do peso perde corações, no peso ideal (40 a 60) fica mais rápido,
    forte e regenera, acima do peso fica lento, e muito acima quebra vidro ao cair.
-4. **Saúde (0 a 100%, barra rosa à esquerda):** sobe no peso ideal, treinando e comendo comida fit.
-   Cada título libera receitas novas (a bancada recusa o que ainda está trancado):
+4. **Saúde (0 a 100%, barra rosa à esquerda):** aparece ao curar a Dona Benedita, que já te deixa em 20%.
+   Sobe treinando e comendo comida fit; ficar no peso ideal também conta, mas só no dia em que você treinou.
+   Cada título libera receitas novas (antes disso elas não aparecem no livro, e a bancada recusa):
 
    | Título | Saúde | Libera |
    | --- | --- | --- |
@@ -61,9 +67,11 @@ O design completo está em [docs/design-maldicao-do-acucar.md](docs/design-maldi
 
 5. **Treinar:** botão direito nos aparelhos (e com halteres/kettlebell na mão). No **Rack**, fique dentro
    dele e agache/levante (Shift). Na **Caixa de Salto**, pule em cima. Na **Esteira**, corra para a frente.
+   Supino, bicicleta e remo são sentados: Shift levanta.
    Comida fit: no máximo 3 por dia enquanto a maldição durar.
 6. **Prova Híbrida:** botão direito no Pórtico. Corra 100 blocos antes de cada estação (Trenó 10, Remo 15,
-   Corda Naval 20, Kettlebell 10) e volte ao pórtico, em até 8 minutos. Sem a prova a saúde para em 99%.
+   Corda Naval 20, Kettlebell 10) e passe por baixo do pórtico, em até 8 minutos.
+   Sem a prova **e** sem comer a Paçoca Dourada, a saúde para em 99%, e o chat diz o que falta.
 7. **Vida Nova:** com 100% a maldição quebra, o capítulo final da lenda aparece e os Doceiros por perto
    abrem a **Doceria Fit**.
 
@@ -126,12 +134,14 @@ junto com o Fabric API e abra o perfil **fabric-loader 26.3** no launcher.
 | `src/main/resources/data/pacoca/advancement/lenda/` | Árvore de conquistas da lenda |
 | `src/main/resources/data/pacoca/dialog/` e `function/` | Capítulos da história e os comandos que os mostram |
 | `src/main/java/com/fernando/pacoca/Maldicao.java`, `PesoDoJogador.java`, `SaudeDoJogador.java` | A Maldição do Açúcar: a regra, o peso e a saúde |
+| `src/main/java/com/fernando/pacoca/VilaDoceira.java` e `data/pacoca/worldgen/` | A vila do bosque de cerejeiras |
 | `src/main/java/com/fernando/pacoca/treino/` | Aparelhos, repetições, Relógio Esportivo e a Prova Híbrida |
 | `src/main/java/com/fernando/pacoca/client/` | O que só existe na tela: as barras e o relógio no HUD |
 | `tools/` | Scripts Node que geraram a Doceria, as texturas, os modelos, os diálogos e as conquistas |
 
 Para regerar a Doceria depois de editar o script:
-`node tools/gerar-doceria.js tools/nbt.js src/main/resources/data/pacoca/structure/village/plains/doceria.nbt`.
+`node tools/gerar-doceria.js ./nbt.js src/main/resources/data/pacoca/structure/vila_doceira/doceria.nbt`.
+Para regerar a Vila Doceira: `node tools/gerar-vila-doceira.js <pasta>`, com a pasta `data/minecraft/worldgen` extraída do jar do jogo.
 Os scripts de lore e conquistas escrevem na pasta atual: rode-os dentro de `src/main/resources/data/pacoca`.
 | `src/main/resources/fabric.mod.json` | Manifesto do mod (tipo um `package.json`) |
 | `src/main/resources/assets/pacoca/` | Textura, modelo e traduções (lado do cliente) |

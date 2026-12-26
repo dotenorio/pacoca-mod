@@ -1,0 +1,1059 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_small_house_1",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:cobblestone",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:mossy_cobblestone"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_small_house_2",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:cobblestone",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:mossy_cobblestone"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_small_house_3",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:cobblestone",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:mossy_cobblestone"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_small_house_4",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:cobblestone",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:mossy_cobblestone"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_small_house_5",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:cobblestone",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:mossy_cobblestone"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_small_house_6",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:cobblestone",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:mossy_cobblestone"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_small_house_7",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:cobblestone",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:mossy_cobblestone"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_small_house_8",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:cobblestone",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:mossy_cobblestone"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 3
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_medium_house_1",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:cobblestone",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:mossy_cobblestone"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_medium_house_2",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:cobblestone",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:mossy_cobblestone"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_big_house_1",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:cobblestone",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:mossy_cobblestone"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_butcher_shop_1",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:cobblestone",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:mossy_cobblestone"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_butcher_shop_2",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:cobblestone",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:mossy_cobblestone"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_tool_smith_1",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:cobblestone",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:mossy_cobblestone"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_fletcher_house_1",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:cobblestone",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:mossy_cobblestone"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_shepherds_house_1",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_armorer_house_1",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:cobblestone",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:mossy_cobblestone"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_fisher_cottage_1",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:cobblestone",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:mossy_cobblestone"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_tannery_1",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:cobblestone",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:mossy_cobblestone"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_cartographer_1",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:cobblestone",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:mossy_cobblestone"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_library_1",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:cobblestone",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:mossy_cobblestone"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 5
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_library_2",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:cobblestone",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:mossy_cobblestone"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_masons_house_1",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:cobblestone",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:mossy_cobblestone"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_weaponsmith_1",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:cobblestone",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:mossy_cobblestone"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_temple_3",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:cobblestone",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:mossy_cobblestone"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_temple_4",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:cobblestone",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:mossy_cobblestone"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_stable_1",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:cobblestone",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:mossy_cobblestone"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_stable_2",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_large_farm_1",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:wheat",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.3
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:carrots"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:wheat",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.2
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:potatoes"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:wheat",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:beetroots"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 4
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_small_farm_1",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:wheat",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.3
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:carrots"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:wheat",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.2
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:potatoes"
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:wheat",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:beetroots"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 4
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_animal_pen_1",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_animal_pen_2",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_animal_pen_3",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 5
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_accessory_1",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_meeting_point_4",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "block": "minecraft:cobblestone",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.7
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": "minecraft:mossy_cobblestone"
+                }
+              ]
+            },
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 3
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/plains/houses/plains_meeting_point_5",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "pacoca:trocar_madeira"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:empty_pool_element"
+      },
+      "weight": 10
+    }
+  ],
+  "fallback": "pacoca:vila_doceira/terminators"
+}

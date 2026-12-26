@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:notice",
+  "title": {
+    "text": "Mestre Paçoqueiro",
+    "color": "gold",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": "Você sente o poder do amendoim dourado correndo pelas veias.",
+      "width": 300
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": "Dona Benedita enxuga uma lágrima no avental: \"A vovó ia ficar orgulhosa.\"",
+      "width": 300
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": "\"O segredo da família já fez a parte dele. Agora falta a sua: treine até virar Atleta, complete a Prova Híbrida e chegue aos 100% de saúde. Aí a maldição quebra!\"",
+      "width": 300
+    }
+  ],
+  "action": {
+    "label": "Bora treinar!",
+    "width": 250
+  }
+}

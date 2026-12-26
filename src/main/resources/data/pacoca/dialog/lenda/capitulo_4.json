@@ -13,7 +13,12 @@
     },
     {
       "type": "minecraft:plain_message",
-      "contents": "\"Negocie bastante comigo. Quando eu virar Mestre Doceiro, te conto o segredo da família...\"",
+      "contents": "\"Continue comprando e vendendo comigo. Quando eu virar Mestre, te vendo a Paçoca Dourada: 12 esmeraldas e 4 barras de ouro.\"",
+      "width": 300
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": "\"E nada de moleza: treine todo dia! A Paçoca Dourada é o segredo da família, mas quem quebra a maldição é você.\"",
       "width": 300
     }
   ],

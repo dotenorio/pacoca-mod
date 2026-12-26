@@ -2,6 +2,7 @@ package com.fernando.pacoca.test;
 
 import com.fernando.pacoca.ModVillagers;
 import com.fernando.pacoca.PacocaMod;
+import com.fernando.pacoca.SaudeDoJogador;
 
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -19,7 +20,7 @@ import net.minecraft.world.phys.AABB;
 /**
  * Testa duas regras:
  *  1. Livro de receitas: sem a maldição, pegar ferro NÃO mostra a academia (mas o Bloco de Paçoca
- *     mostra a receita de volta para paçoca); com a maldição, a academia aparece.
+ *     mostra a receita de volta para paçoca); com a maldição, cada título mostra só as suas.
  *  2. Ofício de Doceiro: antes da "Cura Doce", um aldeão desempregado ignora a Panela de Doces;
  *     depois, ele vira Doceiro nela.
  */
@@ -38,8 +39,18 @@ public class OficioEAcademiaTeste implements FabricClientGameTest {
 			verdade(server, "sem maldição o ferro não mostra a esteira", s -> !temReceita(s, "esteira"));
 			server.runCommand("gamerule pacoca:maldicao_do_acucar true");
 			context.waitTicks(5);
-			verdade(server, "com maldição a esteira aparece", s -> temReceita(s, "esteira"));
-			verdade(server, "com maldição o pórtico aparece", s -> temReceita(s, "portico_da_prova"));
+			server.runCommand("give @a minecraft:wheat");
+			server.runCommand("give @a minecraft:potato");
+			server.runCommand("give @a minecraft:bowl");
+			context.waitTicks(25);
+			for (String segredo : new String[] {"esteira", "caixa_de_salto", "portico_da_prova", "pacoca_fit", "tapioca", "acai"}) {
+				verdade(server, "antes de curar a Benedita não aparece: " + segredo, s -> !temReceita(s, segredo));
+			}
+			server.runOnServer(s -> SaudeDoJogador.set(jogador(s), 20));
+			verdade(server, "Iniciante vê a esteira e a Paçoca Fit", s -> temReceita(s, "esteira") && temReceita(s, "pacoca_fit"));
+			verdade(server, "Iniciante não vê a Caixa de Salto nem o supino", s -> !temReceita(s, "caixa_de_salto") && !temReceita(s, "supino"));
+			server.runOnServer(s -> SaudeDoJogador.set(jogador(s), 60));
+			verdade(server, "Funcional vê a Caixa de Salto, mas não o pórtico", s -> temReceita(s, "caixa_de_salto") && !temReceita(s, "portico_da_prova"));
 			server.runCommand("gamerule pacoca:maldicao_do_acucar false");
 
 			// --- /pacoca academia: monta os 11 aparelhos em fila na frente do jogador ---

@@ -18,6 +18,13 @@ final class Mundos {
 	private Mundos() {
 	}
 
+	/** Um mundo como o do jogador: com relevo, biomas e vilas. A seed fixa deixa o teste sempre igual. */
+	static void normal(WorldCreationUiState tela) {
+		tela.setWorldType(tela.getNormalPresetList().getFirst()); // o primeiro da lista é o "Padrão"
+		tela.setSeed("1");
+		tela.setGenerateStructures(true);
+	}
+
 	static void semMaldicao(WorldCreationUiState tela) {
 		GameRules regras = tela.getGameRules();
 		regras.set(Maldicao.MALDICAO_DO_ACUCAR, false, null); // null = ainda não há servidor para avisar

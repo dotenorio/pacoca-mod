@@ -2,9 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "SSS",
+    " S ",
     "SDS",
-    "SSS"
+    " S "
   ],
   "key": {
     "S": "minecraft:slime_ball",

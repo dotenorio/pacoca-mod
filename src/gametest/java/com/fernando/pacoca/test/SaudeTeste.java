@@ -2,6 +2,7 @@ package com.fernando.pacoca.test;
 
 import com.fernando.pacoca.ModBlocks;
 import com.fernando.pacoca.ModItems;
+import com.fernando.pacoca.PesoDoJogador;
 import com.fernando.pacoca.SaudeDoJogador;
 import com.fernando.pacoca.TituloDeSaude;
 
@@ -25,6 +26,7 @@ import net.minecraft.world.item.Items;
  *  - a Esteira só sai da bancada com o título Iniciante (20%);
  *  - comida fit dá saúde, e só dá para comer 3 por dia;
  *  - ao passar de 20% o jogador vira Iniciante.
+ *  - o peso ideal só dá saúde no dia em que o jogador treinou.
  * Tira o print do HUD com as duas barras e o da comida fit.
  */
 public class SaudeTeste implements FabricClientGameTest {
@@ -52,6 +54,15 @@ public class SaudeTeste implements FabricClientGameTest {
 
 			verdade(server, "começa como Formiguinha", s -> SaudeDoJogador.titulo(jogador(s)) == TituloDeSaude.FORMIGUINHA);
 			verdade(server, "Formiguinha não fabrica a Esteira", s -> fabricar(s, RECEITA_DA_ESTEIRA).isEmpty());
+
+			// Um minuto no peso ideal sem treinar: nada. Depois de um treino, o minuto seguinte dá +0,5%.
+			server.runOnServer(s -> PesoDoJogador.set(jogador(s), 50));
+			context.waitTicks(1220);
+			verdade(server, "peso ideal sem treino não dá saúde", s -> SaudeDoJogador.get(jogador(s)) == 0);
+			server.runOnServer(s -> SaudeDoJogador.treinou(jogador(s), 0.02));
+			context.waitTicks(1220);
+			verdade(server, "no dia do treino o peso ideal dá saúde", s -> SaudeDoJogador.get(jogador(s)) >= 0.5);
+			server.runOnServer(s -> jogador(s).getFoodData().setFoodLevel(6));
 
 			// 19% + uma Paçoca Fit (+1) = 20%: vira Iniciante.
 			server.runOnServer(s -> SaudeDoJogador.set(jogador(s), 19));

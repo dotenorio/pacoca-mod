@@ -118,7 +118,8 @@ public final class Treino {
 			if (aparelho.contaDistancia()) {
 				player.sendOverlayMessage(Component.translatable("pacoca.treino.distancia", nome, distancia(player, total * aparelho.metrosPorRep())));
 			} else {
-				player.sendOverlayMessage(Component.translatable("pacoca.treino.contagem", nome, total));
+				player.sendOverlayMessage(Component.translatable(
+						total == 1 ? "pacoca.treino.contagem.uma" : "pacoca.treino.contagem", nome, total));
 			}
 		}
 

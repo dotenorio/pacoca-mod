@@ -1,16 +1,6 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "tem_pacoca": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": "pacoca:pacoca"
-          }
-        ]
-      }
-    },
     "tem_blaze_powder": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -30,7 +20,6 @@
   },
   "requirements": [
     [
-      "tem_pacoca",
       "tem_blaze_powder",
       "ja_tem_a_receita"
     ]

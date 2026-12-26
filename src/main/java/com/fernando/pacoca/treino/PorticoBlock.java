@@ -21,11 +21,13 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * O Pórtico da Prova: o arco de largada e chegada da Prova Híbrida. Botão direito larga a prova;
- * no fim, botão direito de novo para cruzar a chegada. Dá para passar por baixo do arco.
+ * no fim, basta passar por baixo do arco (ou clicar de novo).
  */
 public class PorticoBlock extends HorizontalDirectionalBlock {
-	// Virado para o norte: as duas colunas ficam nas laterais (x) e o arco atravessa de lado a lado.
+	// Esta é a área que dá para clicar. O vão entre as colunas, embaixo, também conta: só com as colunas (2 px de
+	// largura) era quase impossível acertar. Virado para o norte: as duas colunas ficam nas laterais (x) e o arco atravessa de lado a lado.
 	private static final Map<Direction, VoxelShape> FORMAS = Shapes.rotateHorizontal(Shapes.or(
+			Block.box(0, 0, 6, 16, 16, 10),
 			Block.box(0, 0, 6, 2, 32, 10),
 			Block.box(14, 0, 6, 16, 32, 10),
 			Block.box(0, 26, 5, 16, 32, 11)));

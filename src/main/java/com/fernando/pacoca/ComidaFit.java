@@ -72,7 +72,8 @@ public final class ComidaFit {
 		return stack.is(COMIDA_FIT);
 	}
 
-	private static long hoje(Player player) {
+	/** Que dia do jogo é hoje (0, 1, 2...). */
+	static long hoje(Player player) {
 		return player.level().getOverworldClockTime() / TICKS_POR_DIA;
 	}
 

@@ -8,7 +8,7 @@ import com.fernando.pacoca.treino.Aparelho.Modo;
 /**
  * Todos os aparelhos da Academia e do Treino Funcional (passo 7), com os seus números.
  *
- * Para comparar: correr 40 blocos queima 1 de peso. Na academia, ~7 repetições de supino fazem o mesmo.
+ * Para comparar: correr 200 blocos na rua queima 1 de peso. Na academia, ~7 repetições de supino fazem o mesmo.
  * O funcional queima mais por repetição, mas gasta muito mais fome (é o "treino rápido e intenso").
  */
 public final class Aparelhos {

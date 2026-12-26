@@ -2,6 +2,25 @@
 
 A segunda grande parte do mod. Os 9 passos da "Ordem de implementação" (no fim) já estão no jogo.
 
+## O que mudou depois do teste de 26/12/2026
+
+- **Vila Doceira** própria no bosque de cerejeiras, com a Doceria garantida (antes ela era sorteada nas vilas de
+  planície). Medido em 60 mundos: sempre há um bosque com vaga para ela, a uns 2.000 blocos na metade dos casos
+  e entre 300 e 5.300 nos extremos. O mapa anda até 1.000 blocos a mais para apontar uma em terreno plano.
+- O jogador **começa com peso 75**. Correr na rua queima 1 a cada 200 blocos e nadar, 1 a cada 125: quem emagrece
+  rápido é quem usa os aparelhos.
+- O peso ideal só dá saúde **no dia em que o jogador treinou**.
+- **Curar a Dona Benedita já dá 20%** (Iniciante). Ela explica o que fazer e o que juntar, e cada título novo diz
+  os materiais do próximo.
+- As receitas da academia e as fit só aparecem no livro **com o título que as libera**.
+- **Espera da cura:** uma barra rosa mostra o tempo que falta, e o jogador recebe uma tarefa (plantar as canas no
+  canteiro da Doceria). Longe dali a cura para, porque o jogo só roda perto do jogador.
+- **Capítulos esperam a tela fechar:** um capítulo conquistado no meio de uma troca ou com o baú aberto só abre
+  depois. Antes ele fechava a troca e os itens caíam no chão.
+- O baú sempre traz 2 esmeraldas: dá para fazer a primeira compra sem esperar a cana crescer.
+- Slime sem pântano: 3 bolas no baú, Pneu com 4 e a Dona Benedita vende 4 por 1 esmeralda.
+- A barra de saúde só aparece depois da cura.
+
 ## A ideia em uma frase
 
 O jogador nasce amaldiçoado: só consegue comer os doces da Doceria. Os doces fazem ele engordar,
@@ -21,7 +40,7 @@ Sem a maldição, o mod continua como hoje: paçocas, Doceria, Dona Benedita.
 ## 1. Começo: o mapa da Doceria
 
 - Ao nascer (com a maldição ligada), o jogador recebe um **Mapa da Doceria**.
-- É um mapa de exploração, igual ao do cartógrafo, com um X na Doceria mais próxima.
+- É um mapa de exploração, igual ao do cartógrafo, com um X na Vila Doceira mais próxima (ou numa um pouco mais longe, se for mais plana).
 - Junto vem um pequeno estoque de paçocas para aguentar a viagem.
 
 ## 2. O peso
@@ -37,14 +56,14 @@ Uma barra nova no HUD, de 0 a 100:
 | 81–100 | Muito acima     | Lentidão II, cansa rápido, quebra blocos frágeis ao cair neles |
 
 - **Sobe:** comendo doce (cada doce tem seu "peso").
-- **Desce:** fazendo exercício (correr, nadar, pular e, principalmente, treinar nas máquinas).
+- **Desce:** fazendo exercício (principalmente treinar nas máquinas; correr, nadar e pular queimam pouco).
 - Exercício gasta fome: esse é o ciclo doce → peso → treino → fome → doce.
 
 ## 3. Saúde (a progressão)
 
 Além do peso, o jogador tem um **Nível de Saúde** de 0% a 100%. Ele sobe quando o jogador:
 
-- passa tempo no peso ideal,
+- passa tempo no peso ideal (só nos dias em que treinou),
 - completa treinos,
 - come comida fit (quando já tiver receitas).
 

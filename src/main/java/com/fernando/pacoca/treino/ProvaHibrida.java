@@ -138,6 +138,11 @@ public final class ProvaHibrida {
 				andamento = avancar(player, new Andamento(andamento.etapa(), blocos, andamento.tickInicio(), andamento.cmNoInicioDaEtapa()));
 			}
 		}
+		// Chegada: com tudo feito, passar por baixo do arco já termina.
+		if (andamento.etapa() >= ETAPAS.size() && player.level().getBlockState(player.blockPosition()).getBlock() instanceof PorticoBlock) {
+			completar(player, andamento);
+			return;
+		}
 		if (player.tickCount % 10 == 0) {
 			mostrar(player, andamento);
 		}

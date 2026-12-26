@@ -1,0 +1,28 @@
+{
+  "parent": "pacoca:lenda/root",
+  "criteria": {
+    "feito": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:cherry_door"
+    },
+    "title": {
+      "translate": "advancements.pacoca.lenda.cheirinho_de_amendoim.title"
+    },
+    "description": {
+      "translate": "advancements.pacoca.lenda.cheirinho_de_amendoim.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "feito"
+    ]
+  ],
+  "rewards": {
+    "experience": 10
+  }
+}
