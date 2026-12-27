@@ -28,7 +28,7 @@ Uma história contada em conquistas (aba própria na tela de Progressos) e diál
 2. No **bosque de cerejeiras** fica a **Vila Doceira**, que sempre tem uma **Doceria** (casinha de telhado
    rosa, com um canavial ao lado). Ao entrar nela pela primeira vez, você passa a renascer ali,
    mesmo se depois perder a sua cama. No baú estão o
-   *Caderno de Receitas da Vovó*, uma Maçã Dourada, uma Poção Arremessável de Fraqueza, mudas de cana,
+   *Caderno de Receitas da Vovó*, uma Maçã Dourada, duas Poções Arremessáveis de Fraqueza, mudas de cana,
    3 bolas de slime e 2 esmeraldas.
 3. Na cela de grades está a **Dona Benedita**, a última Doceira, transformada em aldeã zumbi.
    Pelo vão no pilar da cela, arremesse a poção nela e dê a maçã dourada. Uma barra no alto da tela conta
@@ -70,7 +70,7 @@ O design completo está em [docs/design-maldicao-do-acucar.md](docs/design-maldi
    | Atleta | 80% | Pórtico da Prova, Relógio Esportivo |
 
 5. **Treinar:** botão direito nos aparelhos (e com halteres/kettlebell na mão). No **Rack**, fique dentro
-   dele e agache/levante (Shift). Na **Caixa de Salto**, pule em cima. Na **Esteira**, corra para a frente.
+   dele e agache/levante (Shift). Na **Caixa de Salto**, pule em cima. Na **Esteira**, clique para ligar e corra para a frente (com doce na mão, você come sem desligar).
    Supino, bicicleta e remo são sentados: Shift levanta.
    Comida fit: no máximo 3 por dia enquanto a maldição durar.
 6. **Prova Híbrida:** botão direito no Pórtico. Corra 100 blocos antes de cada estação (Trenó 10, Remo 15,

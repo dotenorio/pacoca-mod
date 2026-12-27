@@ -12,7 +12,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
-import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.storage.LevelData;
 import net.minecraft.world.phys.Vec3;
 
@@ -70,14 +69,8 @@ public final class EntradaNaDoceria {
 		if (level.dimension() != Level.OVERWORLD) {
 			return;
 		}
-		BlockPos onde = player.blockPosition();
-		// Em que Vila Doceira o jogador está pisando, se estiver em alguma. É barato: o chunk já guarda isso.
-		StructureStart vila = level.structureManager().getStructureWithPieceAt(onde, estrutura -> estrutura.is(VilaDoceira.VILA));
-		if (!vila.isValid()) {
-			return;
-		}
-		PoolElementStructurePiece doceria = VilaDoceira.acharDoceria(vila);
-		if (doceria == null || !VilaDoceira.porDentro(doceria).isInside(onde)) {
+		PoolElementStructurePiece doceria = VilaDoceira.doceriaEm(level, player.blockPosition());
+		if (doceria == null) {
 			return;
 		}
 		boolean primeiraVez = !Conquistas.tem(player, CONQUISTA);

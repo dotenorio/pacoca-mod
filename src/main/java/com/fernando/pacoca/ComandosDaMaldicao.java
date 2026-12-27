@@ -93,6 +93,9 @@ public final class ComandosDaMaldicao {
 		// Lista os nomes na ordem da fila, separados por vírgula (como array.join(", ") no TS).
 		Component nomes = ComponentUtils.formatList(APARELHOS, Block::getName);
 		ctx.getSource().sendSuccess(() -> Component.translatable("pacoca.comando.academia", nomes), false);
+		if (!Maldicao.estaAmaldicoado(player)) {
+			ctx.getSource().sendSuccess(() -> Component.translatable("pacoca.comando.academia.sem_maldicao"), false);
+		}
 		return APARELHOS.size();
 	}
 

@@ -34,6 +34,8 @@ public class PacocaMod implements ModInitializer {
 		PassosDaHistoria.initialize();
 		TempoDaCura.initialize();
 		EntradaNaDoceria.initialize();
+		ProtecaoDaDoceria.initialize(); // depois da EntradaNaDoceria: no renascimento, primeiro leva para casa, depois arruma
+		PainelDaEsteira.initialize();
 		PesoDoJogador.initialize();
 		EfeitosDoPeso.initialize();
 		SaudeDoJogador.initialize();

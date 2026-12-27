@@ -84,6 +84,16 @@ public final class VilaDoceira {
 		return BoundingBox.fromCorners(naPlanta(doceria, 2, 1, 1), naPlanta(doceria, 7, 3, 7));
 	}
 
+	/** A Doceria em volta deste ponto, ou null se ele não estiver dentro da casa. É barato: o chunk já guarda isso. */
+	public static @Nullable PoolElementStructurePiece doceriaEm(ServerLevel level, BlockPos onde) {
+		StructureStart vila = level.structureManager().getStructureWithPieceAt(onde, estrutura -> estrutura.is(VILA));
+		if (!vila.isValid()) {
+			return null;
+		}
+		PoolElementStructurePiece doceria = acharDoceria(vila);
+		return doceria != null && porDentro(doceria).isInside(onde) ? doceria : null;
+	}
+
 	/**
 	 * Um "processador" vê cada bloco de uma casa antes de ele ser colocado, e pode trocar por outro.
 	 * É um .map() sobre os blocos. O jogo usa o mesmo truque para fazer portais de pedra-negra.

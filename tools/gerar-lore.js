@@ -5,12 +5,12 @@ const capitulos = [
     'Dizem os mais velhos que, no bosque rosa das cerejeiras, havia uma vila que só fazia doces.',
     'Os Doceiros mexiam a Panela dia e noite, e o bosque inteiro cheirava a amendoim torrado.',
     'Até que os zumbis vieram e os Doceiros sumiram, um por um. Sem eles, o açúcar azedou e virou maldição: quem prova um doce não quer comer mais nada, e fica cada dia mais pesado. Como você.',
-    'Dessa época só sobraram estas paçocas e um mapa velho, com um X vermelho. Siga o X até o bosque rosa e procure a casinha de telhado rosa. Se alguém sabe quebrar a maldição, está lá.',
+    'Dessa época só sobraram estas paçocas e um mapa velho, com um X vermelho. Siga o X até o bosque rosa e procure a casinha com um canavial cercado ao lado. Se alguém sabe quebrar a maldição, está lá.',
   ] },
   { titulo: 'O Caderno da Vovó', botao: 'Vou salvá-la', texto: [
     'As páginas estão manchadas de açúcar. Na última, uma letra tremida:',
     '"Minha filha Benedita foi mordida. Não tive coragem... tranquei ela atrás das grades da doceria. Se alguém achar este caderno: a fraqueza e a maçã dourada ainda podem salvá-la."',
-    'No mesmo baú havia uma Poção Arremessável de Fraqueza e uma Maçã Dourada.',
+    'No mesmo baú havia duas Poções Arremessáveis de Fraqueza (uma é de reserva) e uma Maçã Dourada.',
     'Dica: pelo vão no pilar da cela, arremesse a poção na Dona Benedita e dê a maçã dourada a ela. Só abra a porta depois que ela acordar. Cuidado: ela ainda morde!',
   ] },
   { titulo: 'A Doceira Acordou', botao: 'Bem-vinda de volta, Dona Benedita', texto: [

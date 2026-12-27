@@ -41,13 +41,26 @@ public final class OficioDeDoceiro {
 	 */
 	private static volatile @Nullable MinecraftServer servidor;
 
+	/** O aviso espera meio minuto: na hora da cura já saem o capítulo, o título novo e a explicação da saúde. */
+	private static final int ESPERA_DO_AVISO = 30 * 20;
+	/** Em que tick avisar que o ofício voltou (0 = nada a avisar). */
+	private static int avisarNoTick = 0;
+
 	public static void initialize() {
 		ServerLifecycleEvents.SERVER_STARTED.register(server -> servidor = server);
-		ServerLifecycleEvents.SERVER_STOPPED.register(server -> servidor = null);
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+			servidor = null;
+			avisarNoTick = 0;
+		});
 
 		// A cada 2 s, se ainda não liberou, vê se algum jogador já tem a conquista "Cura Doce".
 		// Olhar a conquista (e não o momento da cura) também funciona em mundos onde ela foi curada antes desta versão.
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			if (avisarNoTick > 0 && server.getTickCount() >= avisarNoTick) {
+				avisarNoTick = 0;
+				server.getPlayerList().broadcastSystemMessage(
+						Component.translatable("pacoca.oficio_de_doceiro.liberado").withStyle(ChatFormatting.LIGHT_PURPLE), false);
+			}
 			if (server.getTickCount() % 40 != 0 || liberado(server)) {
 				return;
 			}
@@ -58,8 +71,7 @@ public final class OficioDeDoceiro {
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 				if (player.getAdvancements().getOrStartProgress(curaDoce).isDone()) {
 					server.overworld().setAttached(LIBERADO, true);
-					server.getPlayerList().broadcastSystemMessage(
-							Component.translatable("pacoca.oficio_de_doceiro.liberado").withStyle(ChatFormatting.LIGHT_PURPLE), false);
+					avisarNoTick = server.getTickCount() + ESPERA_DO_AVISO;
 					return;
 				}
 			}

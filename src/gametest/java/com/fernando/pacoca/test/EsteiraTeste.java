@@ -56,6 +56,7 @@ public class EsteiraTeste implements FabricClientGameTest {
 				throw new AssertionError("O botão direito devia ligar a esteira");
 			}
 			System.out.println("[EsteiraTeste] ok: desligada não leva, botão direito liga");
+			painelEComida(context, server);
 			server.runCommand("setblock 3 -60 0 pacoca:esteira[facing=north,ligada=true]");
 
 			// Barriga cheia e sem saturação (a reserva escondida), para medir a fome que o treino dá.
@@ -150,6 +151,47 @@ public class EsteiraTeste implements FabricClientGameTest {
 	private static boolean temConquista(MinecraftServer server, String nome) {
 		var conquista = server.getAdvancements().get(com.fernando.pacoca.PacocaMod.id("lenda/" + nome));
 		return conquista != null && jogador(server).getAdvancements().getOrStartProgress(conquista).isDone();
+	}
+
+	/** Encostado no painel, olhando para ele: clicar liga e desliga. Com doce na mão, a esteira ligada deixa comer. */
+	private static void painelEComida(ClientGameTestContext context, TestServerContext server) {
+		server.runCommand("setblock 0 -60 0 pacoca:esteira[facing=north]");
+		server.runCommand("tp @a 0.5 -59.75 0.49 180 50");
+		context.waitTicks(5);
+		context.setScreen(() -> null); // a carta do capítulo 1 pode ter aberto por cima
+		context.getInput().pressKey(o -> o.keyUse);
+		context.waitTicks(3);
+		if (!ligada(server)) {
+			throw new AssertionError("Clicar no painel, de cima da esteira, devia ligar");
+		}
+		server.runCommand("setblock 0 -60 0 pacoca:esteira[facing=north,ligada=true]");
+		server.runOnServer(s -> jogador(s).setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.PACOCA)));
+		server.runCommand("tp @a 0.5 -59.75 0.49 180 50");
+		context.waitTicks(2);
+		context.setScreen(() -> null);
+		context.getInput().holdKey(o -> o.keyUse);
+		boolean comendo = false;
+		for (int i = 0; i < 30 && !comendo; i++) { // até 1,5 s: o jogo espera um pouco entre um clique e outro
+			context.waitTicks(1);
+			comendo = server.computeOnServer(s -> jogador(s).isUsingItem());
+		}
+		if (!comendo) {
+			System.out.println("[EsteiraTeste] mão: " + server.computeOnServer(s -> jogador(s).getMainHandItem() + " em " + jogador(s).position())
+					+ " mira: " + context.computeOnClient(mc -> mc.hitResult.getType() + " tela: " + mc.gui.screen() + " mão: " + mc.player.getMainHandItem()));
+		}
+		context.getInput().releaseKey(o -> o.keyUse);
+		context.waitTicks(3);
+		if (!comendo || !ligada(server)) {
+			throw new AssertionError("Com doce na mão devia comer sem desligar. Comendo: " + comendo + ", ligada: " + ligada(server));
+		}
+		server.runOnServer(s -> jogador(s).setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY));
+		// Pular as mordidas que sobraram e subir de novo: o resto do teste começa com a esteira ligada e livre.
+		context.waitTicks(20);
+		System.out.println("[EsteiraTeste] ok: clicar no painel e comer em cima da esteira");
+	}
+
+	private static boolean ligada(TestServerContext server) {
+		return server.computeOnServer(s -> s.overworld().getBlockState(new BlockPos(0, -60, 0)).getValue(com.fernando.pacoca.EsteiraBlock.LIGADA));
 	}
 
 	private static ServerPlayer jogador(MinecraftServer server) {

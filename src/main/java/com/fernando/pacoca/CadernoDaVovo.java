@@ -64,6 +64,9 @@ public final class CadernoDaVovo {
 		int capitulo = Capitulos.atual(player);
 		// Comer a Dourada só é o fim da história para quem não tem a maldição.
 		String passo = capitulo == 5 && !Maldicao.estaAmaldicoado(player) ? "6" : String.valueOf(capitulo);
+		if (capitulo == 2 && TempoDaCura.curandoPerto(player)) {
+			passo = "curando"; // a poção e a maçã já foram: agora é esperar
+		}
 		MutableComponent pagina = titulo("agora").append(texto("pacoca.caderno.agora." + passo));
 		Capitulos.achar(player, capitulo).ifPresent(dialogo -> pagina.append("\n\n").append(
 				texto("pacoca.caderno.reler").withStyle(estilo -> estilo

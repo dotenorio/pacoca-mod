@@ -12,6 +12,13 @@ repositories {
 }
 
 loom {
+	// Sem isto, cada runClient sorteia um nome novo (Player812, Player997...). O Minecraft guarda as conquistas
+	// pelo nome, então a história da Paçoca voltava ao começo toda vez que o jogo era reaberto.
+	runs {
+		client {
+			programArgs "--username", "Player812"
+		}
+	}
 
 	mods {
 		"pacoca" {

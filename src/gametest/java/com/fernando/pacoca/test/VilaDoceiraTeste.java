@@ -19,14 +19,19 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.client.gui.screens.dialog.DialogScreen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.monster.zombie.ZombieVillager;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -106,6 +111,17 @@ public class VilaDoceiraTeste implements FabricClientGameTest {
 				jogador(s).setRespawnPosition(null, false);
 				jogador(s).getInventory().add(new ItemStack(Items.IRON_INGOT, 5));
 			});
+			// Um zumbi dentro da casa e a porta aberta: ao renascer, ele não pode estar lá esperando.
+			BlockPos porta = server.computeOnServer(s -> VilaDoceira.naPlanta(doceria(s, centro), 1, 1, 4));
+			BlockPos meio = server.computeOnServer(s -> VilaDoceira.naPlanta(doceria(s, centro), 4, 1, 4));
+			server.runOnServer(s -> {
+				BlockState estado = s.overworld().getBlockState(porta);
+				((DoorBlock) estado.getBlock()).setOpen(null, s.overworld(), estado, porta, true);
+			});
+			server.runCommand("summon zombie %d %d %d".formatted(meio.getX(), meio.getY(), meio.getZ()));
+			context.waitTicks(2);
+			verdade(server, NOME, "tem um zumbi na casa e a porta está aberta",
+					s -> zumbisNaCasa(s, centro) == 1 && s.overworld().getBlockState(porta).getValue(DoorBlock.OPEN));
 			irPara(server, centro, 40, 30, 40);
 			server.runCommand("kill @a");
 			context.waitTicks(10);
@@ -114,6 +130,31 @@ public class VilaDoceiraTeste implements FabricClientGameTest {
 			context.setScreen(() -> null);
 			verdade(server, NOME, "quem morre sem cama renasce dentro da Doceria",
 					s -> jogador(s).isAlive() && VilaDoceira.porDentro(doceria(s, centro)).isInside(jogador(s).blockPosition()));
+			verdade(server, NOME, "ao renascer, a porta fecha e o zumbi some, mas a Benedita fica",
+					s -> zumbisNaCasa(s, centro) == 0 && !s.overworld().getBlockState(porta).getValue(DoorBlock.OPEN)
+							&& benedita(s, centro) != null);
+			verdade(server, NOME, "criatura não machuca a Benedita, jogador sim", s -> {
+				ZombieVillager benedita = benedita(s, centro);
+				float antes = benedita.getHealth();
+				Zombie zumbi = new Zombie(s.overworld());
+				benedita.hurtServer(s.overworld(), s.overworld().damageSources().mobAttack(zumbi), 5);
+				boolean protegida = benedita.getHealth() == antes;
+				benedita.hurtServer(s.overworld(), s.overworld().damageSources().playerAttack(jogador(s)), 3);
+				return protegida && benedita.getHealth() < antes;
+			});
+			// Maçã na mão, longe demais para dar a ela e sem poção: explica, em vez de dizer "só doces!".
+			server.runOnServer(s -> jogador(s).setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.GOLDEN_APPLE)));
+			server.runCommand("execute as @a at @s run tp @s ~ ~ ~ ~ -90"); // olha para o teto
+			context.waitTicks(3);
+			context.getInput().pressKey(o -> o.keyUse);
+			context.waitTicks(3);
+			String aviso = aviso(context);
+			if (!aviso.equals("pacoca.cura.falta_pocao")) {
+				throw new AssertionError("Com a maçã na mão, perto da cela, devia explicar a poção. Aviso: " + aviso);
+			}
+			System.out.println("[" + NOME + "] ok: a maçã sem a poção explica o que falta");
+			server.runOnServer(s -> jogador(s).setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY));
+			verdade(server, NOME, "o baú tem duas poções", s -> pocoesNoBau(s, centro) == 2);
 			verdade(server, NOME, "morrer não derruba os itens", s -> jogador(s).getInventory().countItem(Items.IRON_INGOT) == 5);
 
 			// Dá para chegar à porta por pelo menos uma das ruas, sem degrau de mais de um bloco. (Numa encosta, a
@@ -165,6 +206,43 @@ public class VilaDoceiraTeste implements FabricClientGameTest {
 			context.takeScreenshot("28-chat-depois-da-cura");
 			limparTela(context);
 		}
+	}
+
+	/** A chave do texto que está em cima da barra de itens. O campo é privado no jogo, então lemos por reflexão. */
+	private static String aviso(ClientGameTestContext context) {
+		return context.computeOnClient(mc -> {
+			try {
+				var campo = mc.gui.hud.getClass().getDeclaredField("overlayMessageString");
+				campo.setAccessible(true);
+				return campo.get(mc.gui.hud) instanceof Component texto && texto.getContents() instanceof TranslatableContents chave
+						? chave.getKey() : "nenhum";
+			} catch (ReflectiveOperationException e) {
+				throw new AssertionError(e);
+			}
+		});
+	}
+
+	private static ZombieVillager benedita(MinecraftServer server, BlockPos centro) {
+		return server.overworld().getEntitiesOfClass(ZombieVillager.class, AABB.of(VilaDoceira.porDentro(doceria(server, centro))).inflate(1))
+				.stream().filter(z -> z.getCustomName() != null).findFirst().orElse(null);
+	}
+
+	/** Zumbis comuns: a Dona Benedita (ZombieVillager) também é um Zombie, então a tiramos da conta. */
+	private static long zumbisNaCasa(MinecraftServer server, BlockPos centro) {
+		return server.overworld().getEntitiesOfClass(Zombie.class, AABB.of(VilaDoceira.porDentro(doceria(server, centro))).inflate(1))
+				.stream().filter(z -> !(z instanceof ZombieVillager)).count();
+	}
+
+	private static int pocoesNoBau(MinecraftServer server, BlockPos centro) {
+		int total = 0;
+		for (BlockPos pos : blocos(VilaDoceira.porDentro(doceria(server, centro)))) {
+			if (server.overworld().getBlockEntity(pos) instanceof ChestBlockEntity bau) {
+				for (int i = 0; i < bau.getContainerSize(); i++) { // olhar um espaço já sorteia o que tem no baú
+					total += bau.getItem(i).is(Items.SPLASH_POTION) ? bau.getItem(i).getCount() : 0;
+				}
+			}
+		}
+		return total;
 	}
 
 	private static StructureStart vila(MinecraftServer server, BlockPos centro) {

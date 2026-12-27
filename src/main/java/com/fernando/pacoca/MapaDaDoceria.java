@@ -2,8 +2,13 @@ package com.fernando.pacoca;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -63,6 +68,14 @@ public final class MapaDaDoceria {
 	private static final int MEDIA = 1500;
 	private static final int LONGE = 3000;
 
+	/**
+	 * 2 segundos, e só com o mundo já carregado na tela do jogador. O texto do chat dura 10 segundos, e os recados
+	 * do mapa gastavam esse tempo na tela de carregamento e atrás da carta do capítulo 1 (que pausa o jogo).
+	 */
+	private static final int ESPERA_DO_RECADO = 2 * 20;
+	/** Os recados que cada jogador recém-chegado ainda vai receber. */
+	private static final Map<UUID, List<Component>> RECADOS = new HashMap<>();
+
 	private MapaDaDoceria() {
 	}
 
@@ -72,6 +85,17 @@ public final class MapaDaDoceria {
 	 */
 	public static void initialize() {
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> darMapaSeForNovo(handler.player));
+		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			if (RECADOS.isEmpty()) {
+				return; // quase sempre
+			}
+			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+				if (player.tickCount >= ESPERA_DO_RECADO && player.connection.hasClientLoaded() && RECADOS.containsKey(player.getUUID())) {
+					RECADOS.remove(player.getUUID()).forEach(player::sendSystemMessage);
+				}
+			}
+		});
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> RECADOS.clear());
 	}
 
 	/** Dá o mapa, se o jogador ainda não ganhou um. Chamado toda vez que ele entra no mundo. */
@@ -88,15 +112,17 @@ public final class MapaDaDoceria {
 		BlockPos doceria = encontrarDoceria(level, player.blockPosition());
 		if (doceria == null) {
 			PacocaMod.LOGGER.info("Nenhuma Doceria perto de {}: {} fica sem mapa.", player.blockPosition(), player.getName().getString());
-			player.sendSystemMessage(Component.translatable("pacoca.mapa_da_doceria.nao_achou").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+			RECADOS.put(player.getUUID(), List.of(
+					Component.translatable("pacoca.mapa_da_doceria.nao_achou").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC)));
 			return;
 		}
 
 		double distancia = distancia(player.blockPosition(), doceria);
 		player.getInventory().add(criarMapa(level, doceria));
 		player.getInventory().add(new ItemStack(ModItems.PACOCA, pacocasParaAViagem(distancia)));
-		player.sendSystemMessage(Component.translatable("pacoca.mapa_da_doceria.ganhou").withStyle(ChatFormatting.LIGHT_PURPLE));
-		player.sendSystemMessage(frase(distancia).copy().withStyle(ChatFormatting.LIGHT_PURPLE));
+		RECADOS.put(player.getUUID(), List.of(
+				Component.translatable("pacoca.mapa_da_doceria.ganhou").withStyle(ChatFormatting.LIGHT_PURPLE),
+				frase(distancia).copy().withStyle(ChatFormatting.LIGHT_PURPLE)));
 	}
 
 	/** Quanto mais longe a vila, mais paçocas: a maldição não deixa comer o que se acha no caminho. */

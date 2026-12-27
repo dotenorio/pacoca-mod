@@ -112,6 +112,9 @@ public final class Maldicao {
 	public static void recusouComida(Player player, ItemStack stack) {
 		// Só o servidor avisa; o cliente também cancela a mordida, mas ficaria com a mensagem repetida.
 		if (player instanceof ServerPlayer serverPlayer) {
+			if (TempoDaCura.explicouAMaca(serverPlayer, stack)) {
+				return;
+			}
 			String chave = ComidaFit.eComidaFit(stack) ? "pacoca.maldicao.chega_de_fit" : "pacoca.maldicao.so_doces";
 			serverPlayer.sendOverlayMessage(Component.translatable(chave, ComidaFit.POR_DIA).withStyle(ChatFormatting.LIGHT_PURPLE));
 		}

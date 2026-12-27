@@ -8,10 +8,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -76,8 +78,22 @@ public class EsteiraBlock extends HorizontalDirectionalBlock {
 	/** Botão direito liga ou desliga. "cycle" troca o valor da propriedade (false vira true e vice-versa). */
 	@Override
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+		ligarOuDesligar(level, pos, player);
+		return InteractionResult.SUCCESS;
+	}
+
+	/** Com comida na mão e a esteira ligada: PASS = "não é comigo", e o jogo segue para comer o item. */
+	@Override
+	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+			InteractionHand hand, BlockHitResult hit) {
+		return PainelDaEsteira.querComer(stack, state) ? InteractionResult.PASS
+				: super.useItemOn(stack, state, level, pos, player, hand, hit);
+	}
+
+	/** Troca ligada/desligada. Só no servidor: ele avisa o cliente sozinho. */
+	static void ligarOuDesligar(Level level, BlockPos pos, Player player) {
 		if (!level.isClientSide()) {
-			BlockState novo = state.cycle(LIGADA);
+			BlockState novo = level.getBlockState(pos).cycle(LIGADA);
 			level.setBlockAndUpdate(pos, novo);
 			boolean ligada = novo.getValue(LIGADA);
 			level.playSound(null, pos, ligada ? SoundEvents.STONE_BUTTON_CLICK_ON : SoundEvents.STONE_BUTTON_CLICK_OFF,
@@ -86,7 +102,6 @@ public class EsteiraBlock extends HorizontalDirectionalBlock {
 				serverPlayer.sendOverlayMessage(Component.translatable(ligada ? "pacoca.esteira.ligada" : "pacoca.esteira.desligada"));
 			}
 		}
-		return InteractionResult.SUCCESS;
 	}
 
 	/** Ao colocar: o painel fica do lado para onde o jogador está olhando, então ele sobe e já corre para o painel. */
