@@ -14,6 +14,8 @@ import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.client.gui.screens.dialog.DialogScreen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -96,6 +98,23 @@ public class VilaDoceiraTeste implements FabricClientGameTest {
 				BlockPos renasce = BlockPos.containing(jogador(s).findRespawnPositionAndUseSpawnBlock(true, TeleportTransition.DO_NOTHING).position());
 				return VilaDoceira.porDentro(doceria(s, centro)).isInside(renasce);
 			});
+
+			// Morrer sem cama (quebrada ou bloqueada), longe dali: volta para dentro da Doceria, com os itens.
+			verdade(server, NOME, "a Doceria virou o início do mundo",
+					s -> VilaDoceira.porDentro(doceria(s, centro)).isInside(s.getRespawnData().pos()));
+			server.runOnServer(s -> {
+				jogador(s).setRespawnPosition(null, false);
+				jogador(s).getInventory().add(new ItemStack(Items.IRON_INGOT, 5));
+			});
+			irPara(server, centro, 40, 30, 40);
+			server.runCommand("kill @a");
+			context.waitTicks(10);
+			context.runOnClient(mc -> mc.player.respawn());
+			context.waitTicks(20);
+			context.setScreen(() -> null);
+			verdade(server, NOME, "quem morre sem cama renasce dentro da Doceria",
+					s -> jogador(s).isAlive() && VilaDoceira.porDentro(doceria(s, centro)).isInside(jogador(s).blockPosition()));
+			verdade(server, NOME, "morrer não derruba os itens", s -> jogador(s).getInventory().countItem(Items.IRON_INGOT) == 5);
 
 			// Dá para chegar à porta por pelo menos uma das ruas, sem degrau de mais de um bloco. (Numa encosta, a
 			// saída que dá para o paredão não tem jeito.)

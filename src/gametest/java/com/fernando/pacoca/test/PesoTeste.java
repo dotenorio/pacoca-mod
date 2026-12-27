@@ -39,9 +39,15 @@ public class PesoTeste implements FabricClientGameTest {
 			conferir(context, server, 50, "no meio do ideal");
 			print(context, "08-peso-ideal");
 
+			if (server.computeOnServer(s -> jogador(s).entityTags().contains("pacoca.lembrou_doce"))) {
+				throw new AssertionError("O lembrete do doce só devia vir depois de comer um");
+			}
 			// 8 Pés de Moleque (4 cada) = +32 → 82, já na faixa "muito acima".
 			comer(server, ModItems.PE_DE_MOLEQUE, 8);
 			conferir(context, server, 82, "depois de 8 pés de moleque");
+			if (!server.computeOnServer(s -> jogador(s).entityTags().contains("pacoca.lembrou_doce"))) {
+				throw new AssertionError("O primeiro doce devia trazer o lembrete");
+			}
 			print(context, "09-peso-muito-acima");
 
 			// Correr 1.200 blocos (1 a cada 200 → -6), nadar 250 (1 a cada 125 → -2) e pular 40 vezes (-1): 82 - 9 = 73.

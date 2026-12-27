@@ -57,7 +57,11 @@ public final class MapaDaDoceria {
 	/** Zoom do mapa: 2 é o mesmo dos mapas do cartógrafo (cada pixel = 4 blocos). */
 	private static final byte ZOOM = 2;
 
-	private static final int PACOCAS_PARA_A_VIAGEM = 4;
+
+	// Até quantos blocos a vila conta como perto, média e longe. Acima disso, muito longe.
+	private static final int PERTO = 500;
+	private static final int MEDIA = 1500;
+	private static final int LONGE = 3000;
 
 	private MapaDaDoceria() {
 	}
@@ -88,10 +92,16 @@ public final class MapaDaDoceria {
 			return;
 		}
 
+		double distancia = distancia(player.blockPosition(), doceria);
 		player.getInventory().add(criarMapa(level, doceria));
-		player.getInventory().add(new ItemStack(ModItems.PACOCA, PACOCAS_PARA_A_VIAGEM));
+		player.getInventory().add(new ItemStack(ModItems.PACOCA, pacocasParaAViagem(distancia)));
 		player.sendSystemMessage(Component.translatable("pacoca.mapa_da_doceria.ganhou").withStyle(ChatFormatting.LIGHT_PURPLE));
-		player.sendSystemMessage(frase(distancia(player.blockPosition(), doceria)).copy().withStyle(ChatFormatting.LIGHT_PURPLE));
+		player.sendSystemMessage(frase(distancia).copy().withStyle(ChatFormatting.LIGHT_PURPLE));
+	}
+
+	/** Quanto mais longe a vila, mais paçocas: a maldição não deixa comer o que se acha no caminho. */
+	static int pacocasParaAViagem(double distancia) {
+		return distancia <= MEDIA ? 4 : distancia <= LONGE ? 6 : 8;
 	}
 
 	/** Monta o item: um mapa centrado na Doceria, com o terreno já desenhado e um X vermelho. */
@@ -210,7 +220,7 @@ public final class MapaDaDoceria {
 
 	/** Quão longe fica a vila, em blocos arredondados, com uma frase para cada faixa de distância. */
 	static Component frase(double distancia) {
-		String faixa = distancia <= 500 ? "perto" : distancia <= 1500 ? "media" : distancia <= 3000 ? "longe" : "muito_longe";
+		String faixa = distancia <= PERTO ? "perto" : distancia <= MEDIA ? "media" : distancia <= LONGE ? "longe" : "muito_longe";
 		int passo = distancia < 1000 ? 50 : 100;
 		long arredondada = Math.max(1, Math.round(distancia / passo)) * passo;
 		return Component.translatable("pacoca.mapa_da_doceria.distancia." + faixa, arredondada);

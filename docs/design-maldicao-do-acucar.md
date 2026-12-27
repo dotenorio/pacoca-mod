@@ -9,6 +9,9 @@ A segunda grande parte do mod. Os 9 passos da "Ordem de implementação" (no fim
   e entre 300 e 5.300 nos extremos. O mapa anda até 1.000 blocos a mais para apontar uma em terreno plano.
 - O jogador **começa com peso 75**. Correr na rua queima 1 a cada 200 blocos e nadar, 1 a cada 125: quem emagrece
   rápido é quem usa os aparelhos.
+- **Morrer** não derruba os itens (o mundo com a maldição já abre com `keep_inventory` ligado), e a Doceria vira o
+  início do mundo: quem perde a cama renasce lá.
+- **Paçocas da viagem:** 4 até 1.500 blocos, 6 até 3.000 e 8 acima disso.
 - O peso ideal só dá saúde **no dia em que o jogador treinou**.
 - **Curar a Dona Benedita já dá 20%** (Iniciante). Ela explica o que fazer e o que juntar, e cada título novo diz
   os materiais do próximo.

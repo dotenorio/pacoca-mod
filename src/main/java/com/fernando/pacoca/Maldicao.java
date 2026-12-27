@@ -1,5 +1,10 @@
 package com.fernando.pacoca;
 
+import com.mojang.serialization.Codec;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.gamerules.GameRules;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
@@ -56,7 +61,24 @@ public final class Maldicao {
 			.initializer(() -> false)
 			.syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.targetOnly()));
 
+	/** Marca salva no mundo: já ligamos o "manter inventário" nele. */
+	private static final AttachmentType<Boolean> LIGOU_MANTER_INVENTARIO = AttachmentRegistry.create(
+			PacocaMod.id("ligou_manter_inventario"), builder -> builder.persistent(Codec.BOOL));
+
+	/**
+	 * Com a maldição, morrer não derruba os itens: juntar material pesado e lento já é difícil. Só na primeira vez
+	 * que o mundo abre: quem preferir perder tudo usa /gamerule keep_inventory false, e a escolha fica.
+	 */
+	private static void ligarManterInventario(MinecraftServer server) {
+		ServerLevel mundo = server.overworld();
+		if (server.getGameRules().get(MALDICAO_DO_ACUCAR) && !mundo.getAttachedOrElse(LIGOU_MANTER_INVENTARIO, false)) {
+			server.getGameRules().set(GameRules.KEEP_INVENTORY, true, server);
+			mundo.setAttached(LIGOU_MANTER_INVENTARIO, true);
+		}
+	}
+
 	public static void initialize() {
+		ServerLifecycleEvents.SERVER_STARTED.register(Maldicao::ligarManterInventario);
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			boolean ligada = server.getGameRules().get(MALDICAO_DO_ACUCAR);
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {

@@ -26,7 +26,8 @@ Uma história contada em conquistas (aba própria na tela de Progressos) e diál
 
 1. Pegue uma paçoca: começa a lenda.
 2. No **bosque de cerejeiras** fica a **Vila Doceira**, que sempre tem uma **Doceria** (casinha de telhado
-   rosa, com um canavial ao lado). Ao entrar nela pela primeira vez, você passa a renascer ali. No baú estão o
+   rosa, com um canavial ao lado). Ao entrar nela pela primeira vez, você passa a renascer ali,
+   mesmo se depois perder a sua cama. No baú estão o
    *Caderno de Receitas da Vovó*, uma Maçã Dourada, uma Poção Arremessável de Fraqueza, mudas de cana,
    3 bolas de slime e 2 esmeraldas.
 3. Na cela de grades está a **Dona Benedita**, a última Doceira, transformada em aldeã zumbi.
@@ -47,8 +48,10 @@ Todo mundo novo já vem com ela. Para jogar sem, desligue em "Mais opções" ao 
 ou use `/gamerule pacoca:maldicao_do_acucar false`.
 O design completo está em [docs/design-maldicao-do-acucar.md](docs/design-maldicao-do-acucar.md).
 
-1. **Começo:** o jogador ganha o **Mapa da Doceria** (X vermelho numa Doceria próxima) e 4 paçocas,
+1. **Começo:** o jogador ganha o **Mapa da Doceria** (X vermelho numa Doceria próxima) e de 4 a 8 paçocas,
+   conforme a distância,
    já **Acima do peso** (75): um pouco lento. O chat diz a distância até a vila e explica a barra de peso.
+   Morrer não derruba os itens (`/gamerule keep_inventory false` desliga).
 2. **Só doces:** paçocas, pé de moleque, brigadeiro, biscoito, mel, torta de abóbora e bolo. O resto é recusado.
 3. **Peso (0 a 100, barra à direita, acima da fome):** doce engorda; treinar nos aparelhos emagrece
    rápido; correr (1 a cada 200 blocos), nadar (1 a cada 125) e pular emagrecem devagar.

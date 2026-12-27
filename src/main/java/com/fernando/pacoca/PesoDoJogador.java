@@ -147,6 +147,7 @@ public final class PesoDoJogador {
 		if (ganho != null) {
 			somar(player, ganho);
 			Conquistas.dar(player, "amaldicoado"); // o primeiro doce com a maldição
+			PassosDaHistoria.primeiroDoce(player);
 		}
 	}
 
