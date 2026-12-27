@@ -25,7 +25,7 @@ import net.minecraft.world.level.block.Block;
  *
  * | Faixa          | Efeito                                                       |
  * |----------------|--------------------------------------------------------------|
- * | Abaixo do peso | 3 corações a menos e bate mais fraco                         |
+ * | Abaixo do peso | 3 corações a menos, bate mais fraco e o treino não dá saúde  |
  * | Leve           | nada                                                         |
  * | Peso ideal     | um pouco mais rápido e mais forte, e regenera sozinho        |
  * | Acima do peso  | mais lento e pula mais baixo                                 |

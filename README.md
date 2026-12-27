@@ -34,6 +34,7 @@ Uma história contada em conquistas (aba própria na tela de Progressos) e diál
    Pelo vão no pilar da cela, arremesse a poção nela e dê a maçã dourada. Uma barra no alto da tela conta
    quanto falta para ela acordar; enquanto isso, plante as canas no canteiro livre ao lado da casa.
    Quando ela acordar, abra a cela com a alavanca da parede.
+   Perdido? O caderno é um livro: a página 2 diz o que fazer, e as receitas aparecem conforme a saúde sobe.
 4. Curada, ela volta a trabalhar na **Panela de Doces** e vende Paçoca Picante, bolo, maçã dourada,
    bolas de slime e, no nível Mestre, a **Paçoca Dourada**.
 
@@ -55,7 +56,7 @@ O design completo está em [docs/design-maldicao-do-acucar.md](docs/design-maldi
 2. **Só doces:** paçocas, pé de moleque, brigadeiro, biscoito, mel, torta de abóbora e bolo. O resto é recusado.
 3. **Peso (0 a 100, barra à direita, acima da fome):** doce engorda; treinar nos aparelhos emagrece
    rápido; correr (1 a cada 200 blocos), nadar (1 a cada 125) e pular emagrecem devagar.
-   Cada faixa tem efeitos: abaixo do peso perde corações, no peso ideal (40 a 60) fica mais rápido,
+   Cada faixa tem efeitos: abaixo do peso perde corações e o treino não dá saúde, no peso ideal (40 a 60) fica mais rápido,
    forte e regenera, acima do peso fica lento, e muito acima quebra vidro ao cair.
 4. **Saúde (0 a 100%, barra rosa à esquerda):** aparece ao curar a Dona Benedita, que já te deixa em 20%.
    Sobe treinando e comendo comida fit; ficar no peso ideal também conta, mas só no dia em que você treinou.

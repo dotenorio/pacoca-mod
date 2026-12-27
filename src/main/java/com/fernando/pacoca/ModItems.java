@@ -7,6 +7,7 @@ import com.fernando.pacoca.treino.AparelhoItem;
 import com.fernando.pacoca.treino.Aparelhos;
 
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -232,7 +233,9 @@ public final class ModItems {
 	public static final ReceitaDaVovoItem RECEITA_DA_VOVO = register(
 			"receita_da_vovo",
 			ReceitaDaVovoItem::new,
-			new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+			new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)
+					// Sem isto, o jogo escreveria "por ... / Original" embaixo do nome, como num livro assinado.
+					.component(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT.withHidden(DataComponents.WRITTEN_BOOK_CONTENT, true)));
 
 	/**
 	 * Registra um item no registro global do jogo.

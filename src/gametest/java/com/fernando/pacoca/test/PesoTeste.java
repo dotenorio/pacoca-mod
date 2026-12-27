@@ -3,6 +3,9 @@ package com.fernando.pacoca.test;
 import com.fernando.pacoca.FaixaDePeso;
 import com.fernando.pacoca.ModItems;
 import com.fernando.pacoca.PesoDoJogador;
+import com.fernando.pacoca.SaudeDoJogador;
+import com.fernando.pacoca.treino.Aparelhos;
+import com.fernando.pacoca.treino.Treino;
 
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -11,8 +14,11 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 /**
  * Testa a barra de peso: começa em 75, doce faz subir, correr e pular fazem descer,
@@ -60,11 +66,42 @@ public class PesoTeste implements FabricClientGameTest {
 			});
 			conferir(context, server, 73, "depois de correr, nadar e pular");
 
+			// Magro demais: o treino não dá saúde e o doce entra mesmo de barriga cheia. No peso ideal é o contrário.
+			for (int peso : new int[] {10, 50}) {
+				boolean magro = peso == 10;
+				server.runOnServer(s -> {
+					PesoDoJogador.set(jogador(s), peso);
+					jogador(s).getFoodData().setFoodLevel(20);
+					// Com reserva: recuperar os corações que o magro perdeu gasta fome, e a barriga deixaria de estar cheia.
+					jogador(s).getFoodData().setSaturation(20);
+				});
+				double antes = server.computeOnServer(s -> SaudeDoJogador.get(jogador(s)));
+				server.runOnServer(s -> Treino.repeticao(jogador(s), magro ? Aparelhos.SUPINO : Aparelhos.REMO));
+				boolean deuSaude = server.computeOnServer(s -> SaudeDoJogador.get(jogador(s))) > antes;
+				if (deuSaude == magro) {
+					throw new AssertionError("Com peso " + peso + ", treinar deu saúde: " + deuSaude);
+				}
+				context.waitTicks(5);
+				// No servidor e no cliente: se os dois discordarem, a mordida começa e some.
+				boolean noServidor = server.computeOnServer(s -> podeComerBiscoito(jogador(s)));
+				boolean noCliente = context.computeOnClient(mc -> podeComerBiscoito(mc.player));
+				if (noServidor != magro || noCliente != magro) {
+					throw new AssertionError("Com peso " + peso + " e barriga cheia, comer doce: servidor " + noServidor + ", cliente " + noCliente);
+				}
+			}
+			System.out.println("[PesoTeste] ok: magro não ganha saúde e pode comer doce de barriga cheia");
+
 			// O peso nunca passa de 100: comer além disso não estoura a barra.
 			server.runOnServer(s -> PesoDoJogador.set(jogador(s), 98));
 			comer(server, ModItems.PACOCA_DOURADA, 1);
 			conferir(context, server, 100, "no limite de 100");
 		}
+	}
+
+	private static boolean podeComerBiscoito(Player player) {
+		// A paçoca não serve aqui: ela sempre pode ser comida de barriga cheia. O biscoito, só por quem está magro.
+		ItemStack biscoito = new ItemStack(Items.COOKIE);
+		return biscoito.get(DataComponents.CONSUMABLE).canConsume(player, biscoito);
 	}
 
 	private static ServerPlayer jogador(MinecraftServer server) {

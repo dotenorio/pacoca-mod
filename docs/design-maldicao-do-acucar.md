@@ -52,7 +52,7 @@ Uma barra nova no HUD, de 0 a 100:
 
 | Faixa  | Estado          | Efeitos                                                        |
 |--------|-----------------|----------------------------------------------------------------|
-| 0–19   | Abaixo do peso  | Fraqueza, menos corações máximos                               |
+| 0–19   | Abaixo do peso  | Fraqueza, menos corações máximos, treino não dá saúde          |
 | 20–39  | Leve            | Nenhum                                                         |
 | 40–60  | **Peso ideal**  | Bônus: Velocidade e Força leves, regenera mais rápido          |
 | 61–80  | Acima do peso   | Lentidão I, pulo mais baixo                                    |
@@ -60,7 +60,8 @@ Uma barra nova no HUD, de 0 a 100:
 
 - **Sobe:** comendo doce (cada doce tem seu "peso").
 - **Desce:** fazendo exercício (principalmente treinar nas máquinas; correr, nadar e pular queimam pouco).
-- Exercício gasta fome: esse é o ciclo doce → peso → treino → fome → doce.
+- Exercício gasta fome: esse é o ciclo doce → peso → treino → fome → doce. Queimar 1 de peso treinando custa
+  cerca de meia coxinha, nos aparelhos e na esteira (`Treino.FOME_POR_PESO`); a Garrafinha corta pela metade.
 
 ## 3. Saúde (a progressão)
 
@@ -98,7 +99,7 @@ Quatro estilos, cada um com seus blocos/máquinas:
 
 ### Treino Funcional (estilo CrossFit)
 - **Kettlebell**, **Caixa de Salto** (box jump), **Corda Naval**, **Pneu** para virar.
-- Treinos rápidos e intensos: queimam mais peso, mas dão muito mais fome.
+- Treinos rápidos e intensos: queimam peso mais rápido, e a fome também vem mais rápido.
 
 ### Prova Híbrida (estilo Hyrox)
 - A grande prova do mod: um percurso com **corrida entre estações** (empurrar trenó, remo,
@@ -120,7 +121,9 @@ Quatro estilos, cada um com seus blocos/máquinas:
 
 ## 6. Comida fit
 
-As receitas aparecem no **Caderno de Receitas da Vovó** conforme a saúde sobe:
+O **Caderno de Receitas da Vovó** é um livro de verdade (botão direito abre): capa, o que fazer agora (com um link
+para reler a história), os doces, as receitas fit e a academia. As páginas são montadas na hora por `CadernoDaVovo`,
+e as que a saúde ainda não liberou aparecem "grudadas". As receitas fit, conforme a saúde sobe:
 
 - Paçoca Fit (amendoim sem açúcar)
 - Salada de Frutas

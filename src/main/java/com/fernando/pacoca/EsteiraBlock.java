@@ -10,6 +10,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -47,6 +48,7 @@ public class EsteiraBlock extends HorizontalDirectionalBlock {
 	 * Quanto a lona empurra por tick. O atrito do chão "come" parte da velocidade a cada tick, então o
 	 * empurrão se acumula até uns 0,28 bloco/tick, que é a velocidade de quem está correndo (5,6 blocos/s).
 	 * Resultado: correndo, você fica no lugar; andando, vai para trás devagar.
+	 * Isso vale para a velocidade normal; quem é mais lento ou mais rápido muda a lona junto (velocidadeDe).
 	 */
 	private static final double VELOCIDADE_DA_LONA = 0.125;
 
@@ -106,11 +108,26 @@ public class EsteiraBlock extends HorizontalDirectionalBlock {
 	public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
 		if (state.getValue(LIGADA) && !entity.isShiftKeyDown()) {
 			Direction frente = state.getValue(FACING);
+			double velocidade = VELOCIDADE_DA_LONA * velocidadeDe(entity);
 			// getStepX/Z: -1, 0 ou 1 conforme o lado. O sinal de menos inverte: a lona anda para trás.
-			Vec3 empurrao = new Vec3(-frente.getStepX(), 0, -frente.getStepZ()).scale(VELOCIDADE_DA_LONA);
+			Vec3 empurrao = new Vec3(-frente.getStepX(), 0, -frente.getStepZ()).scale(velocidade);
 			entity.setDeltaMovement(entity.getDeltaMovement().add(empurrao));
 		}
 		super.stepOn(level, pos, state, entity);
+	}
+
+	/**
+	 * A velocidade do jogador comparada com a normal: 1 = normal, 0,7 = 30% mais lento (muito acima do peso),
+	 * 1,1 = 10% mais rápido (peso ideal). Conta tudo que mexe nela: peso, tênis, poções. Assim, correndo, qualquer
+	 * um fica no lugar: a lona não joga o pesado para fora nem deixa o rápido bater no painel (bater para a corrida).
+	 */
+	private static double velocidadeDe(Entity entity) {
+		if (!(entity instanceof Player player)) {
+			return 1;
+		}
+		double velocidade = player.getAttributeValue(Attributes.MOVEMENT_SPEED) / player.getAttributeBaseValue(Attributes.MOVEMENT_SPEED);
+		// Correr já soma 30% nessa conta. Tiramos, senão a lona aceleraria junto com a corrida e ninguém a venceria.
+		return player.isSprinting() ? velocidade / 1.3 : velocidade;
 	}
 
 	/** O jogador está em pé numa esteira ligada? Usado pelo PesoDoJogador para contar o treino. */

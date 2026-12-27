@@ -58,11 +58,40 @@ public class EsteiraTeste implements FabricClientGameTest {
 			System.out.println("[EsteiraTeste] ok: desligada não leva, botão direito liga");
 			server.runCommand("setblock 3 -60 0 pacoca:esteira[facing=north,ligada=true]");
 
+			// Barriga cheia e sem saturação (a reserva escondida), para medir a fome que o treino dá.
+			server.runOnServer(s -> {
+				jogador(s).getFoodData().setFoodLevel(20);
+				jogador(s).getFoodData().setSaturation(0);
+			});
 			// Rodada 1: descalço.
-			double semTenis = correrNaEsteira(context, server);
+			double semTenis = correrNaEsteira(context, server, 60);
 			System.out.println("[EsteiraTeste] queimou sem tênis: " + semTenis);
 			if (semTenis < 0.5) {
 				throw new AssertionError("Correr 5 s na esteira devia queimar pelo menos 0,5 de peso, queimou " + semTenis);
+			}
+
+			// Pesado, o jogador corre mais devagar (15% ou 30%), e a lona tem que acompanhar: ele fica em cima e
+			// queima o mesmo. 95 = muito acima do peso; 75 = o peso em que todo mundo começa; 50 = ideal, mais rápido.
+			for (int peso : new int[] {95, 75, 50}) {
+				double queimou = correrNaEsteira(context, server, peso);
+				System.out.println("[EsteiraTeste] queimou com peso " + peso + ": " + queimou);
+				// 0,0105 por tick, correndo o tempo todo: 1,05. Quem cai e sobe de volta queima bem menos.
+				if (queimou < 0.9 || queimou > 1.2) {
+					throw new AssertionError("Com peso " + peso + " devia queimar uns 1,05, queimou " + queimou);
+				}
+			}
+			// Quatro rodadas queimaram uns 4 de peso: umas duas coxinhas (4 pontos) a menos.
+			int fome = server.computeOnServer(s -> jogador(s).getFoodData().getFoodLevel());
+			System.out.println("[EsteiraTeste] fome depois de 4 rodadas: " + fome);
+			if (fome > 17 || fome < 13) {
+				throw new AssertionError("Quatro rodadas na esteira deviam deixar a fome perto de 16, ficou " + fome);
+			}
+			// Mas parado, mesmo pesado, a lona leva embora.
+			server.runOnServer(s -> PesoDoJogador.set(jogador(s), 95));
+			server.runCommand("tp @a 0.5 -59.75 0.6 180 0");
+			context.waitTicks(40);
+			if (server.computeOnServer(s -> jogador(s).blockPosition().equals(new BlockPos(0, -60, 0)))) {
+				throw new AssertionError("Parado na esteira ligada, o jogador devia ser levado para trás");
 			}
 
 			// Treinar na esteira também dá saúde (0,5% para cada 1 de peso queimado nela).
@@ -90,7 +119,7 @@ public class EsteiraTeste implements FabricClientGameTest {
 
 			// Rodada 2: de tênis.
 			server.runOnServer(s -> jogador(s).setItemSlot(EquipmentSlot.FEET, new ItemStack(ModItems.TENIS_DE_CORRIDA)));
-			double comTenis = correrNaEsteira(context, server);
+			double comTenis = correrNaEsteira(context, server, 60);
 			System.out.println("[EsteiraTeste] queimou com tênis: " + comTenis);
 			if (comTenis < semTenis * 1.3) {
 				throw new AssertionError("Com o tênis devia queimar bem mais: " + comTenis + " contra " + semTenis);
@@ -128,13 +157,12 @@ public class EsteiraTeste implements FabricClientGameTest {
 	}
 
 	/**
-	 * Põe o jogador no meio da esteira olhando para o painel, peso 60, e corre por 5 s.
+	 * Põe o jogador no meio da esteira olhando para o painel, com este peso, e corre por 5 s.
 	 * Devolve quanto peso queimou. Também confere que ele continuou em cima da esteira.
 	 */
-	private static double correrNaEsteira(ClientGameTestContext context, TestServerContext server) {
+	private static double correrNaEsteira(ClientGameTestContext context, TestServerContext server, int peso) {
 		server.runOnServer(s -> {
-			PesoDoJogador.set(jogador(s), 60);
-			jogador(s).getFoodData().setFoodLevel(20); // com fome o jogador não consegue correr
+			PesoDoJogador.set(jogador(s), peso);
 		});
 		server.runCommand("tp @a 0.5 -59.75 0.6 180 0"); // rotação 180 = olhando para o norte
 		context.waitTicks(10);
@@ -152,7 +180,7 @@ public class EsteiraTeste implements FabricClientGameTest {
 			throw new AssertionError("O jogador saiu da esteira: " + onde);
 		}
 		context.waitTicks(5); // o resto que ficou acumulado é aplicado na próxima conta
-		return 60 - server.computeOnServer(s -> PesoDoJogador.get(jogador(s)));
+		return peso - server.computeOnServer(s -> PesoDoJogador.get(jogador(s)));
 	}
 
 	private static void limparTela(ClientGameTestContext context) {

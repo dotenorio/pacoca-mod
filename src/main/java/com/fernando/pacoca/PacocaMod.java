@@ -1,13 +1,11 @@
 package com.fernando.pacoca;
 
-import java.util.function.Supplier;
 
 import com.fernando.pacoca.treino.ProvaHibrida;
 import com.fernando.pacoca.treino.RelogioEsportivo;
 import com.fernando.pacoca.treino.Treino;
 
 import net.fabricmc.api.ModInitializer;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -46,21 +44,6 @@ public class PacocaMod implements ModInitializer {
 		Capitulos.initialize(); // depois da saúde e da prova: se dois capítulos saem juntos, abre só o último
 		ComandosDaMaldicao.initialize();
 		LOGGER.info("Paçoca carregada! Bom apetite.");
-	}
-
-	/**
-	 * Quem é o jogador desta tela, para código comum que roda no cliente (ex.: tooltips).
-	 * No servidor fica "() -> null"; o PacocaModClient troca por "() -> Minecraft.getInstance().player".
-	 * Supplier<Player> é o mesmo que () => Player no TS.
-	 */
-	private static Supplier<Player> jogadorDoCliente = () -> null;
-
-	public static void definirJogadorDoCliente(Supplier<Player> fornecedor) {
-		jogadorDoCliente = fornecedor;
-	}
-
-	public static Player jogadorDoCliente() {
-		return jogadorDoCliente.get();
 	}
 
 	/** Atalho para criar um ID "pacoca:<path>". */

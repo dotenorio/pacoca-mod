@@ -30,7 +30,7 @@ import net.minecraft.world.level.block.Block;
  *
  *  - respeita o tempo mínimo entre repetições (não adianta clicar feito louco);
  *  - queima peso e dá saúde (só com a maldição);
- *  - gasta fome (o funcional gasta muito mais);
+ *  - gasta fome (é o que faz o jogador voltar a comer doce);
  *  - conta a repetição (para as conquistas e a Prova Híbrida);
  *  - toca um som, solta umas gotinhas de suor e mostra a contagem.
  *
@@ -44,6 +44,8 @@ public final class Treino {
 	private static final double BONUS_DO_STRAP = 1.25;
 	private static final double BONUS_DO_CINTO = 1.25;
 	private static final float FOME_COM_GARRAFINHA = 0.5f;
+	/** Exaustão gasta para cada 1 de peso queimado treinando (4 de exaustão = 1 ponto de fome = meia coxinha). */
+	public static final float FOME_POR_PESO = 4f;
 
 	/**
 	 * Quantas repetições o jogador já fez em cada aparelho, desde sempre: { "rack": 37, "supino": 12 }.
@@ -76,6 +78,12 @@ public final class Treino {
 		return todas == null ? 0 : todas.getOrDefault(aparelho.id(), 0);
 	}
 
+	/** Fome do treino, nos aparelhos e na esteira. A Garrafinha na outra mão corta pela metade. */
+	public static void gastarFome(ServerPlayer player, float exaustao) {
+		boolean garrafinha = player.getItemBySlot(EquipmentSlot.OFFHAND).is(ModItems.GARRAFINHA);
+		player.causeFoodExhaustion(exaustao * (garrafinha ? FOME_COM_GARRAFINHA : 1f));
+	}
+
 	/**
 	 * Faz uma repetição. Devolve false se ainda está cedo demais (tempo mínimo entre repetições).
 	 * Quem chama: o AparelhoBlock (clique), o AparelhoItem (halteres/kettlebell) e o tick (rack e caixa).
@@ -103,8 +111,7 @@ public final class Treino {
 			PesoDoJogador.somar(player, -queima);
 			SaudeDoJogador.treinou(player, queima);
 		}
-		boolean garrafinha = player.getItemBySlot(EquipmentSlot.OFFHAND).is(ModItems.GARRAFINHA);
-		player.causeFoodExhaustion(aparelho.fome() * (garrafinha ? FOME_COM_GARRAFINHA : 1f));
+		gastarFome(player, aparelho.fome());
 		RelogioEsportivo.esforco(player, aparelho.estilo() == Aparelho.Estilo.FUNCIONAL ? 6 : 4);
 
 		// Som e suor. playSound(null, ...) = todo mundo por perto ouve.
@@ -113,7 +120,7 @@ public final class Treino {
 		player.level().sendParticles(ParticleTypes.SPLASH, player.getX(), player.getY() + 1.6, player.getZ(), 6, 0.25, 0.1, 0.25, 0.1);
 
 		// A Prova Híbrida usa os aparelhos como estações; durante a prova, a mensagem é a dela.
-		if (!ProvaHibrida.repeticao(player, aparelho)) {
+		if (!ProvaHibrida.repeticao(player, aparelho) && !SaudeDoJogador.fracoDemais(player)) { // fraco: fica o aviso dele
 			Component nome = Component.translatable(aparelho.chaveDoNome()).withStyle(ChatFormatting.GOLD);
 			if (aparelho.contaDistancia()) {
 				player.sendOverlayMessage(Component.translatable("pacoca.treino.distancia", nome, distancia(player, total * aparelho.metrosPorRep())));

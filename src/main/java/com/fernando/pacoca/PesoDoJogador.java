@@ -138,6 +138,11 @@ public final class PesoDoJogador {
 		set(player, get(player) + quanto);
 	}
 
+	/** Este item faz o jogador engordar? */
+	public static boolean engorda(ItemStack comida) {
+		return PESO_DOS_DOCES.containsKey(comida.getItem());
+	}
+
 	/** Chamado pelo ConsumableMixin quando o jogador termina de comer ou beber algo. */
 	public static void comeu(ServerPlayer player, ItemStack comida) {
 		if (!Maldicao.estaAmaldicoado(player)) {
@@ -175,6 +180,11 @@ public final class PesoDoJogador {
 		if (player.getItemBySlot(EquipmentSlot.FEET).is(ModItems.TENIS_DE_CORRIDA)) {
 			corrida *= BONUS_DO_TENIS;
 			treino *= BONUS_DO_TENIS;
+		}
+		if (treino > 0) {
+			// O jogo cobra fome por distância, e na esteira ninguém sai do lugar: cobramos nós.
+			// Sem o bônus do tênis: com ele se queima mais pelo mesmo cansaço.
+			Treino.gastarFome(player, (float) (QUEIMA_POR_TICK_NA_ESTEIRA * Treino.FOME_POR_PESO));
 		}
 
 		double queima = antes.queimaAcumulada()

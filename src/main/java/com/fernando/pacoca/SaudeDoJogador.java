@@ -182,8 +182,17 @@ public final class SaudeDoJogador {
 		if (pesoQueimado <= 0) {
 			return; // correr na rua também passa por aqui, com 0 de treino
 		}
+		if (fracoDemais(player)) {
+			player.sendOverlayMessage(Component.translatable("pacoca.treino.fraco").withStyle(ChatFormatting.RED));
+			return;
+		}
 		player.setAttached(DIA_DO_ULTIMO_TREINO, ComidaFit.hoje(player));
 		somar(player, pesoQueimado * SAUDE_POR_PESO_TREINADO);
+	}
+
+	/** Abaixo do peso, o treino não dá saúde: o jogador precisa comer um doce antes. */
+	public static boolean fracoDemais(Player player) {
+		return Maldicao.estaAmaldicoado(player) && FaixaDePeso.de(PesoDoJogador.get(player)) == FaixaDePeso.ABAIXO_DO_PESO;
 	}
 
 	public static boolean treinouHoje(ServerPlayer player) {
