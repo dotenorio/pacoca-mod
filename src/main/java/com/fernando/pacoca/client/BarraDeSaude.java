@@ -7,7 +7,6 @@ import com.fernando.pacoca.SaudeDoJogador;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudStatusBarHeightRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
@@ -45,7 +44,7 @@ public final class BarraDeSaude {
 		return BarraDePeso.aparece(player) && SaudeDoJogador.get(player) > 0;
 	}
 
-	private static void desenhar(GuiGraphicsExtractor graphics, DeltaTracker delta) {
+	private static void desenhar(GuiGraphicsExtractor graphics) {
 		Player player = Minecraft.getInstance().player;
 		if (player == null || !aparece(player)) {
 			return;

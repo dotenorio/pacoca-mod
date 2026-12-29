@@ -25,7 +25,7 @@ import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.StructureManager;
-import net.minecraft.world.level.biome.BiomeResolver;
+import net.minecraft.world.level.biome.NoiseBiomeResolver;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
@@ -171,7 +171,7 @@ public final class MapaDaDoceria {
 			return null; // este mundo não tem o bioma (ex.: superplano)
 		}
 
-		BiomeResolver biomas = level.getChunkSource().getGenerator().getBiomeSource().createUncachedResolver(gerador.randomState());
+		NoiseBiomeResolver biomas = level.getChunkSource().getGenerator().getBiomeSource().createUncachedResolver(gerador.randomState());
 		int chunkX = SectionPos.blockToSectionCoord(origem.getX());
 		int chunkZ = SectionPos.blockToSectionCoord(origem.getZ());
 		int aneis = RAIO_DE_BUSCA / 16 / grade.spacing();
@@ -214,7 +214,7 @@ public final class MapaDaDoceria {
 		for (int dx = -24; dx <= 24; dx += 24) {
 			for (int dz = -24; dz <= 24; dz += 24) {
 				// Calcula a altura pela seed, sem gerar o terreno.
-				int altura = level.getChunkSource().getGenerator().getBaseHeight(centro.getX() + dx, centro.getZ() + dz,
+				int altura = level.getChunkSource().getGenerator().getFirstFreeHeight(centro.getX() + dx, centro.getZ() + dz,
 						Heightmap.Types.WORLD_SURFACE_WG, level, randomState);
 				menor = Math.min(menor, altura);
 				maior = Math.max(maior, altura);
@@ -237,7 +237,7 @@ public final class MapaDaDoceria {
 		// STRUCTURE_STARTS: só "planeja" a vila (quais casas e onde), sem gerar os blocos. Bem mais leve.
 		ChunkAccess access = level.getChunk(chunk.x(), chunk.z(), ChunkStatus.STRUCTURE_STARTS);
 		StructureStart inicio = estruturas.getStartForStructure(vila, access);
-		if (inicio == null || !inicio.isValid()) {
+		if (inicio == null || inicio.getPieces().isEmpty()) {
 			return null;
 		}
 		PoolElementStructurePiece doceria = VilaDoceira.acharDoceria(inicio);

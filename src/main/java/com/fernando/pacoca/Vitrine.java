@@ -6,6 +6,7 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.ParseContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -93,13 +94,15 @@ public final class Vitrine {
 	/**
 	 * Roda um comando como se o jogador tivesse digitado, sem encher o chat com as respostas.
 	 *
-	 * Usamos o dispatcher direto (e não performPrefixedCommand) porque, quando um comando roda outro, o jogo
+	 * Lemos o comando e rodamos na mão (e não com performPrefixedCommand) porque, quando um comando roda outro, o jogo
 	 * põe o de dentro numa fila e só executa depois que o de fora termina. Seria como um setTimeout(fn, 0)
-	 * no Node: o "fill" de ar rodaria depois da academia montada e apagaria tudo. O dispatcher roda na hora.
+	 * no Node: o "fill" de ar rodaria depois da academia montada e apagaria tudo. O executeAll roda na hora.
 	 */
 	private static void rodar(CommandSourceStack fonte, String comando) {
 		try {
-			fonte.getServer().getCommands().getDispatcher().execute(comando, fonte.withSuppressedOutput());
+			CommandSourceStack quieta = fonte.withSuppressedOutput();
+			fonte.getServer().getCommands().parseBox().parse(comando, ParseContext.of(quieta)).unpack()
+					.executeAll(quieta, (contexto, deuCerto, resultado) -> { });
 		} catch (CommandSyntaxException e) {
 			// Por exemplo "No blocks were filled" quando a área já estava limpa: não é problema.
 			PacocaMod.LOGGER.info("Vitrine: o comando \"{}\" falhou: {}", comando, e.getMessage());

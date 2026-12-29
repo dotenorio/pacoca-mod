@@ -1,6 +1,6 @@
 package com.fernando.pacoca;
 
-import com.mojang.brigadier.arguments.DoubleArgumentType;
+import net.minecraft.commands.arguments.DoubleArgument;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
@@ -8,6 +8,7 @@ import java.util.List;
 
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -40,12 +41,12 @@ public final class ComandosDaMaldicao {
 	public static void initialize() {
 		CommandRegistrationCallback.EVENT.register((dispatcher, contexto, ambiente) -> dispatcher.register(
 				Commands.literal("pacoca")
-						.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)) // o mesmo nível do /gamerule
+						.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS)) // o mesmo nível do /gamerule
 						.then(Commands.literal("peso")
-								.then(Commands.argument("valor", DoubleArgumentType.doubleArg(0, 100))
+								.then(Commands.argument("valor", DoubleArgument.doubleArg(0, 100))
 										.executes(ComandosDaMaldicao::mudarPeso)))
 						.then(Commands.literal("saude")
-								.then(Commands.argument("valor", DoubleArgumentType.doubleArg(0, 100))
+								.then(Commands.argument("valor", DoubleArgument.doubleArg(0, 100))
 										.executes(ComandosDaMaldicao::mudarSaude)))
 						.then(Commands.literal("academia")
 								.executes(ComandosDaMaldicao::montarAcademia))
@@ -56,14 +57,14 @@ public final class ComandosDaMaldicao {
 	// "throws CommandSyntaxException": getPlayerOrException pode falhar (ex.: comando rodado pelo console).
 	private static int mudarPeso(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
 		ServerPlayer player = ctx.getSource().getPlayerOrException();
-		PesoDoJogador.set(player, DoubleArgumentType.getDouble(ctx, "valor"));
+		PesoDoJogador.set(player, DoubleArgument.getDouble(ctx, "valor"));
 		ctx.getSource().sendSuccess(() -> Component.translatable("pacoca.comando.peso", Math.round(PesoDoJogador.get(player))), false);
 		return 1; // comandos devolvem um número ("quantas coisas deram certo")
 	}
 
 	private static int mudarSaude(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
 		ServerPlayer player = ctx.getSource().getPlayerOrException();
-		SaudeDoJogador.set(player, DoubleArgumentType.getDouble(ctx, "valor"));
+		SaudeDoJogador.set(player, DoubleArgument.getDouble(ctx, "valor"));
 		ctx.getSource().sendSuccess(() -> Component.translatable("pacoca.comando.saude", (int) SaudeDoJogador.get(player)), false);
 		return 1;
 	}

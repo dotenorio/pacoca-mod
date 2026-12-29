@@ -1,10 +1,11 @@
 package com.fernando.pacoca;
 
+import com.fernando.pacoca.mixin.PoiTypesInvoker;
 import com.google.common.collect.ImmutableSet;
 
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
-import net.fabricmc.fabric.api.object.builder.v1.world.poi.PoiHelper;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -32,9 +33,10 @@ public final class ModVillagers {
 	public static final ResourceKey<PoiType> PANELA_POI_KEY =
 			ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, PacocaMod.id("panela_de_doces"));
 
-	// (id, quantos aldeões podem usar ao mesmo tempo, distância de busca, blocos)
-	public static final PoiType PANELA_POI =
-			PoiHelper.register(PacocaMod.id("panela_de_doces"), 1, 1, ModBlocks.PANELA_DE_DOCES);
+	// (id, blocos, quantos aldeões podem usar ao mesmo tempo, distância de busca)
+	public static final Holder<PoiType> PANELA_POI =
+			PoiTypesInvoker.pacoca$register(PANELA_POI_KEY,
+					ImmutableSet.copyOf(ModBlocks.PANELA_DE_DOCES.getStateDefinition().getPossibleStates()), 1, 1);
 
 	public static final ResourceKey<VillagerProfession> DOCEIRO_KEY =
 			ResourceKey.create(Registries.VILLAGER_PROFESSION, PacocaMod.id("doceiro"));

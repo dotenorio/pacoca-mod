@@ -9,7 +9,6 @@ import com.fernando.pacoca.PesoDoJogador;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudStatusBarHeightRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -69,7 +68,7 @@ public final class BarraDePeso {
 		return mc.gameMode != null && mc.gameMode.canHurtPlayer() && player == mc.player && Maldicao.estaAmaldicoado(player);
 	}
 
-	private static void desenhar(GuiGraphicsExtractor graphics, DeltaTracker delta) {
+	private static void desenhar(GuiGraphicsExtractor graphics) {
 		Player player = Minecraft.getInstance().player;
 		if (player == null || !aparece(player)) {
 			return;

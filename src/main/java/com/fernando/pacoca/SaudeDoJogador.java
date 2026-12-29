@@ -14,7 +14,6 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -159,7 +158,7 @@ public final class SaudeDoJogador {
 	public static void set(ServerPlayer player, double saude) {
 		TituloDeSaude antes = titulo(player);
 		double maximo = podeQuebrarAMaldicao(player) ? MAXIMO : MAXIMO_COM_A_MALDICAO;
-		player.setAttached(SAUDE, Mth.clamp(saude, 0, maximo));
+		player.setAttached(SAUDE, Math.clamp(saude, 0, maximo));
 		TituloDeSaude depois = titulo(player);
 		if (depois.aPartirDe > antes.aPartirDe) {
 			subiuDeTitulo(player, depois);

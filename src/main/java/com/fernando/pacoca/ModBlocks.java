@@ -16,7 +16,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -39,7 +39,7 @@ public final class ModBlocks {
 			BlockBehaviour.Properties.of()
 					.mapColor(MapColor.SAND)  // cor no mapa
 					.strength(0.5f)           // dureza parecida com a da areia
-					.sound(SoundType.SAND));  // som de passos/quebra
+					.sound(BlockSoundSets.SAND));  // som de passos/quebra
 
 	// Bancada de trabalho do Doceiro. Para o jogo ela é um bloco comum; quem a transforma em
 	// "local de trabalho" é o registro de POI em ModVillagers.
@@ -49,7 +49,7 @@ public final class ModBlocks {
 			BlockBehaviour.Properties.of()
 					.mapColor(MapColor.COLOR_ORANGE)
 					.strength(2.0f)
-					.sound(SoundType.COPPER)
+					.sound(BlockSoundSets.COPPER)
 					.noOcclusion()             // não é um cubo cheio: não esconder as faces dos vizinhos
 					.lightLevel(state -> 6)); // brilho fraquinho do doce quente
 
@@ -60,7 +60,7 @@ public final class ModBlocks {
 			BlockBehaviour.Properties.of()
 					.mapColor(MapColor.COLOR_GRAY)
 					.strength(2.5f)
-					.sound(SoundType.METAL)
+					.sound(BlockSoundSets.METAL)
 					.noOcclusion());
 
 	// ---------- Academia e Treino Funcional (passo 7) ----------
@@ -101,7 +101,7 @@ public final class ModBlocks {
 	public static final Block PORTICO_DA_PROVA = register(
 			"portico_da_prova",
 			PorticoBlock::new,
-			BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2.5f).sound(SoundType.METAL).noOcclusion());
+			BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2.5f).sound(BlockSoundSets.METAL).noOcclusion());
 
 	/**
 	 * Registra um aparelho. "colisao" null = a colisão é igual ao formato.
@@ -114,7 +114,7 @@ public final class ModBlocks {
 				BlockBehaviour.Properties.of()
 						.mapColor(MapColor.COLOR_GRAY)
 						.strength(2.5f)
-						.sound(ficha == Aparelhos.CAIXA_DE_SALTO ? SoundType.WOOD : SoundType.METAL)
+						.sound(ficha == Aparelhos.CAIXA_DE_SALTO ? BlockSoundSets.WOOD : BlockSoundSets.METAL)
 						.noOcclusion());
 	}
 

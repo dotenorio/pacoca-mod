@@ -86,8 +86,8 @@ public final class VilaDoceira {
 
 	/** A Doceria em volta deste ponto, ou null se ele não estiver dentro da casa. É barato: o chunk já guarda isso. */
 	public static @Nullable PoolElementStructurePiece doceriaEm(ServerLevel level, BlockPos onde) {
-		StructureStart vila = level.structureManager().getStructureWithPieceAt(onde, estrutura -> estrutura.is(VILA));
-		if (!vila.isValid()) {
+		@Nullable StructureStart vila = level.structureManager().getStructureWithPieceAt(onde, estrutura -> estrutura.is(VILA));
+		if (vila == null) {
 			return null;
 		}
 		PoolElementStructurePiece doceria = acharDoceria(vila);

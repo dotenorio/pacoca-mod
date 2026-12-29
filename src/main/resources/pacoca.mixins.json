@@ -6,6 +6,7 @@
     "ConsumableMixin",
     "CraftingMenuMixin",
     "LivingEntityMixin",
+    "PoiTypesInvoker",
     "VillagerMixin",
     "VillagerProfessionMixin",
     "ZombieVillagerAccessor"

@@ -6,7 +6,6 @@ import com.fernando.pacoca.SaudeDoJogador;
 import com.fernando.pacoca.treino.RelogioEsportivo;
 
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -34,7 +33,7 @@ public final class RelogioHud {
 		HudElementRegistry.addLast(PacocaMod.id("relogio_esportivo"), RelogioHud::desenhar);
 	}
 
-	private static void desenhar(GuiGraphicsExtractor graphics, DeltaTracker delta) {
+	private static void desenhar(GuiGraphicsExtractor graphics) {
 		Minecraft mc = Minecraft.getInstance();
 		Player player = mc.player;
 		if (player == null || !BarraDePeso.aparece(player) || !RelogioEsportivo.temRelogio(player)) {

@@ -14,7 +14,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.ServerStatsCounter;
 import net.minecraft.stats.Stats;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -131,7 +130,7 @@ public final class PesoDoJogador {
 
 	/** Muda o peso (só no servidor), sempre preso entre 0 e 100. O Fabric avisa o cliente sozinho. */
 	public static void set(ServerPlayer player, double peso) {
-		player.setAttached(PESO, Mth.clamp(peso, MINIMO, MAXIMO));
+		player.setAttached(PESO, Math.clamp(peso, MINIMO, MAXIMO));
 	}
 
 	public static void somar(ServerPlayer player, double quanto) {
