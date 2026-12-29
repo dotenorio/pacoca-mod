@@ -83,17 +83,13 @@ for (const [nome, pai, icone, frame, rewards] of conquistas) {
 }
 
 // ---------- O capítulo final da lenda ----------
-const paragrafo = (texto) => ({ type: 'minecraft:plain_message', contents: texto, width: 300 });
+// Os textos ficam nos arquivos de idioma (assets/pacoca/lang), como os dos outros capítulos (gerar-lore.js).
+const capitulo6 = (parte) => ({ translate: `pacoca.lenda.capitulo_6.${parte}` });
 escrever('pacoca/dialog/lenda/capitulo_6.json', {
   type: 'minecraft:notice',
-  title: { text: 'Vida Nova', color: 'green', bold: true },
-  body: [
-    paragrafo('Você respira fundo e sente: o açúcar não manda mais em você.'),
-    paragrafo('A Maldição do Açúcar se desfaz como paçoca na boca. Você pode comer o que quiser de novo.'),
-    paragrafo('Dona Benedita aparece com o caderno da vovó aberto numa página nova: "Doceria Fit". Ela sorri: "Doce também é cuidar da gente."'),
-    paragrafo('Fim da Maldição do Açúcar. A Doceria agora vende as receitas fit.'),
-  ],
-  action: { label: 'Vida nova!', width: 250 },
+  title: { ...capitulo6('titulo'), color: 'green', bold: true },
+  body: [1, 2, 3, 4].map((n) => ({ type: 'minecraft:plain_message', contents: capitulo6(n), width: 300 })),
+  action: { label: capitulo6('botao'), width: 250 },
 });
 fs.writeFileSync(D + 'pacoca/function/lenda/capitulo_6.mcfunction',
   '# Capítulo 6: Vida Nova (fim da Maldição do Açúcar)\n# Chamado pela recompensa da conquista lenda/vida_nova; @s é o jogador que a ganhou.\n'

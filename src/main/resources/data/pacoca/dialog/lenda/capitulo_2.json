@@ -1,34 +1,44 @@
 {
   "type": "minecraft:notice",
   "title": {
-    "text": "O Caderno da Vovó",
+    "translate": "pacoca.lenda.capitulo_2.titulo",
     "color": "gold",
     "bold": true
   },
   "body": [
     {
       "type": "minecraft:plain_message",
-      "contents": "As páginas estão manchadas de açúcar. Na última, uma letra tremida:",
+      "contents": {
+        "translate": "pacoca.lenda.capitulo_2.1"
+      },
       "width": 300
     },
     {
       "type": "minecraft:plain_message",
-      "contents": "\"Minha filha Benedita foi mordida. Não tive coragem... tranquei ela atrás das grades da doceria. Se alguém achar este caderno: a fraqueza e a maçã dourada ainda podem salvá-la.\"",
+      "contents": {
+        "translate": "pacoca.lenda.capitulo_2.2"
+      },
       "width": 300
     },
     {
       "type": "minecraft:plain_message",
-      "contents": "No mesmo baú havia duas Poções Arremessáveis de Fraqueza (uma é de reserva) e uma Maçã Dourada.",
+      "contents": {
+        "translate": "pacoca.lenda.capitulo_2.3"
+      },
       "width": 300
     },
     {
       "type": "minecraft:plain_message",
-      "contents": "Dica: pelo vão no pilar da cela, arremesse a poção na Dona Benedita e dê a maçã dourada a ela. Só abra a porta depois que ela acordar. Cuidado: ela ainda morde!",
+      "contents": {
+        "translate": "pacoca.lenda.capitulo_2.4"
+      },
       "width": 300
     }
   ],
   "action": {
-    "label": "Vou salvá-la",
+    "label": {
+      "translate": "pacoca.lenda.capitulo_2.botao"
+    },
     "width": 250
   }
 }

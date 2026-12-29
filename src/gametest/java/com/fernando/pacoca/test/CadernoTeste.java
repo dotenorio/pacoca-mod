@@ -100,7 +100,7 @@ public class CadernoTeste implements FabricClientGameTest {
 		}
 	}
 
-	private static void trocarIdioma(ClientGameTestContext context, String lingua) {
+	static void trocarIdioma(ClientGameTestContext context, String lingua) {
 		context.runOnClient(mc -> {
 			mc.getLanguageManager().setSelected(lingua);
 			mc.options.languageCode = lingua;

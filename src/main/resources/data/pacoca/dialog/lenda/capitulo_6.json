@@ -1,34 +1,44 @@
 {
   "type": "minecraft:notice",
   "title": {
-    "text": "Vida Nova",
+    "translate": "pacoca.lenda.capitulo_6.titulo",
     "color": "green",
     "bold": true
   },
   "body": [
     {
       "type": "minecraft:plain_message",
-      "contents": "Você respira fundo e sente: o açúcar não manda mais em você.",
+      "contents": {
+        "translate": "pacoca.lenda.capitulo_6.1"
+      },
       "width": 300
     },
     {
       "type": "minecraft:plain_message",
-      "contents": "A Maldição do Açúcar se desfaz como paçoca na boca. Você pode comer o que quiser de novo.",
+      "contents": {
+        "translate": "pacoca.lenda.capitulo_6.2"
+      },
       "width": 300
     },
     {
       "type": "minecraft:plain_message",
-      "contents": "Dona Benedita aparece com o caderno da vovó aberto numa página nova: \"Doceria Fit\". Ela sorri: \"Doce também é cuidar da gente.\"",
+      "contents": {
+        "translate": "pacoca.lenda.capitulo_6.3"
+      },
       "width": 300
     },
     {
       "type": "minecraft:plain_message",
-      "contents": "Fim da Maldição do Açúcar. A Doceria agora vende as receitas fit.",
+      "contents": {
+        "translate": "pacoca.lenda.capitulo_6.4"
+      },
       "width": 300
     }
   ],
   "action": {
-    "label": "Vida nova!",
+    "label": {
+      "translate": "pacoca.lenda.capitulo_6.botao"
+    },
     "width": 250
   }
 }

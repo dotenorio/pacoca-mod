@@ -3,10 +3,14 @@
 	"id": "pacoca",
 	"version": "${version}",
 	"name": "Paçoca",
-	"description": "Adiciona a paçoca ao Minecraft: um docinho que dá Velocidade ao ser comido.",
+	"description": "Brazilian peanut candy, a cursed village of candy makers and a gym to break the Sugar Curse.",
 	"authors": [
 		"Fernando"
 	],
+	"contact": {
+		"sources": "https://github.com/dotenorio/pacoca-mod",
+		"issues": "https://github.com/dotenorio/pacoca-mod/issues"
+	},
 	"license": "MIT",
 	"icon": "assets/pacoca/icon.png",
 	"environment": "*",

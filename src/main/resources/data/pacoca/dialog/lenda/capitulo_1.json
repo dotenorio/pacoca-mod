@@ -1,34 +1,44 @@
 {
   "type": "minecraft:notice",
   "title": {
-    "text": "A Lenda da Paçoca",
+    "translate": "pacoca.lenda.capitulo_1.titulo",
     "color": "gold",
     "bold": true
   },
   "body": [
     {
       "type": "minecraft:plain_message",
-      "contents": "Dizem os mais velhos que, no bosque rosa das cerejeiras, havia uma vila que só fazia doces.",
+      "contents": {
+        "translate": "pacoca.lenda.capitulo_1.1"
+      },
       "width": 300
     },
     {
       "type": "minecraft:plain_message",
-      "contents": "Os Doceiros mexiam a Panela dia e noite, e o bosque inteiro cheirava a amendoim torrado.",
+      "contents": {
+        "translate": "pacoca.lenda.capitulo_1.2"
+      },
       "width": 300
     },
     {
       "type": "minecraft:plain_message",
-      "contents": "Até que os zumbis vieram e os Doceiros sumiram, um por um. Sem eles, o açúcar azedou e virou maldição: quem prova um doce não quer comer mais nada, e fica cada dia mais pesado. Como você.",
+      "contents": {
+        "translate": "pacoca.lenda.capitulo_1.3"
+      },
       "width": 300
     },
     {
       "type": "minecraft:plain_message",
-      "contents": "Dessa época só sobraram estas paçocas e um mapa velho, com um X vermelho. Siga o X até o bosque rosa e procure a casinha com um canavial cercado ao lado. Se alguém sabe quebrar a maldição, está lá.",
+      "contents": {
+        "translate": "pacoca.lenda.capitulo_1.4"
+      },
       "width": 300
     }
   ],
   "action": {
-    "label": "Continuar",
+    "label": {
+      "translate": "pacoca.lenda.capitulo_1.botao"
+    },
     "width": 250
   }
 }

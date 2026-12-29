@@ -1,29 +1,37 @@
 {
   "type": "minecraft:notice",
   "title": {
-    "text": "Mestre Paçoqueiro",
+    "translate": "pacoca.lenda.capitulo_5_amaldicoado.titulo",
     "color": "gold",
     "bold": true
   },
   "body": [
     {
       "type": "minecraft:plain_message",
-      "contents": "Você sente o poder do amendoim dourado correndo pelas veias.",
+      "contents": {
+        "translate": "pacoca.lenda.capitulo_5_amaldicoado.1"
+      },
       "width": 300
     },
     {
       "type": "minecraft:plain_message",
-      "contents": "Dona Benedita enxuga uma lágrima no avental: \"A vovó ia ficar orgulhosa.\"",
+      "contents": {
+        "translate": "pacoca.lenda.capitulo_5_amaldicoado.2"
+      },
       "width": 300
     },
     {
       "type": "minecraft:plain_message",
-      "contents": "\"O segredo da família já fez a parte dele. Agora falta a sua: treine até virar Atleta, complete a Prova Híbrida e chegue aos 100% de saúde. Aí a maldição quebra!\"",
+      "contents": {
+        "translate": "pacoca.lenda.capitulo_5_amaldicoado.3"
+      },
       "width": 300
     }
   ],
   "action": {
-    "label": "Bora treinar!",
+    "label": {
+      "translate": "pacoca.lenda.capitulo_5_amaldicoado.botao"
+    },
     "width": 250
   }
 }

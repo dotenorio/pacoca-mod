@@ -1,29 +1,37 @@
 {
   "type": "minecraft:notice",
   "title": {
-    "text": "Negócio Doce",
+    "translate": "pacoca.lenda.capitulo_4.titulo",
     "color": "gold",
     "bold": true
   },
   "body": [
     {
       "type": "minecraft:plain_message",
-      "contents": "\"Paçoca Picante saindo! Receita do meu avô, com pó de blaze de verdade.\"",
+      "contents": {
+        "translate": "pacoca.lenda.capitulo_4.1"
+      },
       "width": 300
     },
     {
       "type": "minecraft:plain_message",
-      "contents": "\"Continue comprando e vendendo comigo. Quando eu virar Mestre, te vendo a Paçoca Dourada: 12 esmeraldas e 4 barras de ouro.\"",
+      "contents": {
+        "translate": "pacoca.lenda.capitulo_4.2"
+      },
       "width": 300
     },
     {
       "type": "minecraft:plain_message",
-      "contents": "\"E nada de moleza: treine todo dia! A Paçoca Dourada é o segredo da família, mas quem quebra a maldição é você.\"",
+      "contents": {
+        "translate": "pacoca.lenda.capitulo_4.3"
+      },
       "width": 300
     }
   ],
   "action": {
-    "label": "Fechado!",
+    "label": {
+      "translate": "pacoca.lenda.capitulo_4.botao"
+    },
     "width": 250
   }
 }
