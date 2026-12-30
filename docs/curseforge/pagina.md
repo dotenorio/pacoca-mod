@@ -1,4 +1,4 @@
-# Página do mod no CurseForge (aprovada em 29/12/2026)
+# Página do mod no CurseForge (aprovada em 30/12/2026)
 
 ## Campos
 
