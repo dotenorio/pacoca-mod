@@ -1,6 +1,6 @@
 # Novidades da Paçoca
 
-## 1.0.0 (aprovada no CurseForge em 29/12/2026)
+## 1.0.0 (aprovada no CurseForge em 30/12/2026)
 
 Primeira versão pública, para Minecraft Java 26.3 com Fabric.
 [Baixe no CurseForge](https://www.curseforge.com/minecraft/mc-mods/pacoca).
