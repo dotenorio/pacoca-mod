@@ -8,6 +8,7 @@
 		"Fernando"
 	],
 	"contact": {
+		"homepage": "https://www.curseforge.com/minecraft/mc-mods/pacoca",
 		"sources": "https://github.com/dotenorio/pacoca-mod",
 		"issues": "https://github.com/dotenorio/pacoca-mod/issues"
 	},
