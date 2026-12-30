@@ -1,5 +1,11 @@
 # Paçoca — meu primeiro mod de Minecraft
 
+## Baixar
+
+**[Baixe a Paçoca no CurseForge](https://www.curseforge.com/minecraft/mc-mods/pacoca)**
+
+Precisa do Minecraft Java 26.3, do Fabric Loader 0.20.1 ou mais novo e do Fabric API.
+
 | | |
 |---|---|
 | ![A Doceria](docs/prints/doceria.png) | ![Dentro da Doceria, com a Dona Benedita na cela](docs/prints/dentro-da-doceria.png) |

@@ -5,6 +5,7 @@
 | Campo | Valor |
 | --- | --- |
 | Name | Paçoca |
+| URL | https://www.curseforge.com/minecraft/mc-mods/pacoca |
 | Summary | Explore a cursed candy village, save the last Candy Maker and hit the gym to break the Sugar Curse. |
 | Class / Main category | Mods / Food |
 | Additional categories | Adventure and RPG; Structures |
